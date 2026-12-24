@@ -145,6 +145,41 @@ function drawFlag(f, r, ang, k, wt) {                                           
 }
 function ringPath(r) { const p = new Path2D; for (let i = r.i0; i < r.i1; i++) p.lineTo(X[i], Y[i]); p.closePath(); return p; }
 
+// ---------- alliances: one stripe per bloc, hatched where membership is suspended
+let blocs = null, blocWait = false; const NONE = '#c9ccd3', BAND = 16;
+async function loadBlocs() {
+  if (blocs || blocWait) return; blocWait = true;
+  try { const r = await fetch('alliances.json'); if (!r.ok) throw r.status; blocs = (await r.json()).blocs; } catch { blocWait = false; return; }
+  for (const k of C) {
+    const id = k.id === 'GUF' ? 'FRA' : k.id;
+    k.in = blocs.filter(b => b.members.includes(id)).map(b => ({ b })); k.out = blocs.filter(b => b.suspended[id]).map(b => ({ b, note: b.suspended[id] }));
+    k.also = blocs.filter(b => b.others[id]).map(b => ({ b, note: b.others[id] }));
+    k.stripes = blocs.flatMap(b => b.members.includes(id) ? [{ c: b.color }] : b.suspended[id] ? [{ c: b.color, off: true }] : []);
+    k.tile = k.stripes.length > 1 || k.stripes[0]?.off ? ctx.createPattern(stripeTile(k.stripes), 'repeat') : null;
+  }
+  legend(); $('key').open = innerWidth > 900; sync(); draw();
+}
+function stripeTile(st) {
+  const k = document.createElement('canvas'); k.width = BAND * st.length; k.height = BAND; const g = k.getContext('2d');
+  st.forEach((x, i) => { g.fillStyle = x.off ? NONE : x.c; g.fillRect(i * BAND, 0, BAND, BAND); if (x.off) { g.fillStyle = x.c; g.fillRect(i * BAND, 0, BAND, BAND * .5); } });
+  return k;
+}
+function blocFill(k, wt) {                                                        // stripes are pinned to the country and sized to it
+  if (!k.tile) return k.stripes?.[0]?.c || NONE;
+  const b = k.r.find(r => r.box)?.box; if (!b) return k.stripes[0].c;
+  const w = clamp(Math.sqrt(Math.min(b[2] - b[0], b[3] - b[1])) * 1.1, 2, 16) / BAND;
+  k.tile.setTransform(new DOMMatrix().translate((b[0] + b[2]) / 2, (b[1] + b[3]) / 2).rotate(45 + k.tl[2] * wt).scale(w)); return k.tile;
+}
+function legend() {
+  const box = $('keyList'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  const row = (name, bg) => { const l = el('li'), s = el('span', 'sw'); s.style.background = bg; l.append(s, name); return l; };
+  const hatch = c => `repeating-linear-gradient(45deg,${c} 0 3px,${NONE} 3px 6px)`; box.replaceChildren();
+  for (const [kind, title] of [['military', 'Defence pacts'], ['political', 'Political and economic']]) {
+    const ul = el('ul'); ul.append(...blocs.filter(b => b.kind === kind).map(b => row(b.name, b.color))); box.append(el('h3', '', title), ul);
+  }
+  const ul = el('ul'); ul.append(row('Suspended or disputed', hatch('#5b6270')), row('None of these', NONE)); box.append(el('h3', '', 'Other'), ul);
+}
+
 // ---------- painting
 const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join()})`;
 const offscreen = b => !b || b[2] < 0 || b[3] < 0 || b[0] > W || b[1] > H;
@@ -171,14 +206,14 @@ function paint() {
   seaLabels(wt, wg);
   const near = hover && new Set(hover.nb), ang = k => k.tl[2] * RAD * wt;
   for (const k of C) {
-    const f = fill === 'flags' && flag[k.id]; ctx.fillStyle = f ? f.avg : fill === 'cont' ? CONT[k.cont] : LAND;
+    const f = fill === 'flags' && flag[k.id]; ctx.fillStyle = f ? f.avg : fill === 'ally' ? blocFill(k, wt) : fill === 'cont' ? CONT[k.cont] : LAND;
     if (k.far) { ctx.globalAlpha = 1 - wg; ctx.fill(k.far); ctx.globalAlpha = 1; }
     ctx.fill(k.path);
     if (f) k.r.forEach((r, i) => {
       if (offscreen(r.box) || (wg && r.back) || (i && Math.max(r.box[2] - r.box[0], r.box[3] - r.box[1]) < 14)) return;
       ctx.save(); ctx.clip(i ? ringPath(r) : k.path); drawFlag(f, r, ang(k), k, i ? 0 : wt); ctx.restore();
     });
-    if (hover) { if (k === hover) { ctx.fillStyle = '#ffffffb8'; ctx.fill(k.path); } else if (near.has(k.id)) { ctx.fillStyle = '#ffffff5c'; ctx.fill(k.path); } }
+    if (hover) { if (k === hover) { ctx.fillStyle = '#ffffffb8'; ctx.fill(k.path); } else if (fill !== 'ally' && near.has(k.id)) { ctx.fillStyle = '#ffffff5c'; ctx.fill(k.path); } }
   }
   const lw = lerp(clamp(.55 * Math.sqrt(view.k), .55, 1.4), 1.9 * T.s, wt); ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineWidth = lw;
   ctx.stroke(paths.both); if (wt > 0) { ctx.globalAlpha = wt; ctx.stroke(paths.tp); } if (wt < 1) { ctx.globalAlpha = 1 - wt; ctx.stroke(paths.ge); }
@@ -217,7 +252,7 @@ function labels(wt, wg, ang) {
     ctx.save(); ctx.globalAlpha = al; ctx.translate(...q); ctx.rotate(ang(k)); ctx.font = `${s}px Andika, "Trebuchet MS", sans-serif`;
     k.lines.forEach((t, i) => {
       const b = s * (BASE + (i - (k.lines.length - 1) / 2) * PITCH);
-      if (fill === 'flags') { ctx.strokeStyle = '#fff'; ctx.lineWidth = s * .26; ctx.strokeText(t, 0, b); }
+      if (fill === 'flags' || fill === 'ally') { ctx.strokeStyle = '#fff'; ctx.lineWidth = s * .26; ctx.strokeText(t, 0, b); }
       ctx.fillStyle = '#000'; ctx.fillText(t, 0, b);
     });
     ctx.restore();
@@ -230,7 +265,7 @@ function draw() { if (!dirty) { dirty = true; requestAnimationFrame(paint); } }
 function sync() {
   const s = settled(); document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === (queued || (anim ? (anim.b ? to : from) : s))));
   document.querySelectorAll('[data-fill]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fill === fill));
-  $('from').textContent = NAMES[from]; $('to').textContent = NAMES[to]; $('u').value = Math.round(u * 1000); $('blurb').style.opacity = clamp(weight('topology') * 3 - 2);
+  $('from').textContent = NAMES[from]; $('to').textContent = NAMES[to]; $('u').value = Math.round(u * 1000); $('key').hidden = fill !== 'ally' || !blocs; $('blurb').style.opacity = fill === 'ally' ? 0 :  clamp(weight('topology') * 3 - 2);
 }
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
 function run(b) {
@@ -250,7 +285,7 @@ function go(mode) {
   queued = mode; if (anim) sync(); else run(u < .5 ? 0 : 1);
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { go(b.dataset.mode); history.replaceState(null, '', '#' + b.dataset.mode); });
-document.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => { fill = b.dataset.fill; if (fill === 'flags') loadFlags(); sync(); draw(); });
+document.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => { fill = b.dataset.fill; if (fill === 'flags') loadFlags(); if (fill === 'ally') loadBlocs(); setHover(null); sync(); draw(); });
 $('u').oninput = e => { anim = queued = null; hover = null; $('tip').hidden = true; u = e.target.value / 1000; sync(); draw(); };
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (NAMES[h]) go(h); });
 
@@ -285,7 +320,12 @@ function inspect(p) {
 }
 function setHover(k) {
   const t = $('tip'); t.hidden = !k; if (k === hover) return; hover = k; draw(); if (!k) return;
-  const b = document.createElement('b'); b.textContent = k.name; t.replaceChildren(b, k.nb.length ? 'Borders ' + k.nb.map(i => byId[i].name).sort((a, b) => a.localeCompare(b)).join(', ') : 'No land borders');
+  const b = document.createElement('b'); b.textContent = k.name; if (fill === 'ally' && k.in) return t.replaceChildren(b, ...allyText(k));
+  t.replaceChildren(b, k.nb.length ? 'Borders ' + k.nb.map(i => byId[i].name).sort((a, b) => a.localeCompare(b)).join(', ') : 'No land borders');
+}
+function allyText(k) {
+  const p = x => { const e = document.createElement('div'); e.textContent = x; return e; };
+  return [...(k.in.length ? [p(k.in.map(x => x.b.with ? `${x.b.name} (${x.b.with[k.id]})` : x.b.name).join(', '))] : k.out.length ? [] : [p('Not a member of any listed bloc')]), ...k.out.map(x => p(`${x.b.name}: ${x.note}`)), ...k.also.map(x => p(`${x.b.name}: ${x.note}`))];
 }
 $('aboutBtn').onclick = $('aboutClose').onclick = () => { const a = $('about'); a.hidden = !a.hidden; $('aboutBtn').setAttribute('aria-expanded', !a.hidden); if (a.hidden) $('aboutBtn').focus(); };
 

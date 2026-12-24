@@ -5,6 +5,7 @@ Source of truth between sessions. Update at the end of each phase.
 ## Done
 - Poster vectorised, turned north-up, matched to Natural Earth; morphs between topology, Equal Earth and globe.
 - Fills: poster green, continents, flags. Sea names. Hover lists neighbours. About panel lists changes from the poster.
+- Alliances colouring: striped by bloc, hatched where suspended or disputed, with a key and memberships on hover. Data in `docs/alliances.json` (checked 2026-12-24).
 - Live on GitHub Pages from `docs/` on `main`.
 
 ## Decisions
@@ -12,6 +13,8 @@ Source of truth between sessions. Update at the end of each phase.
 - Commit straight to `main`.
 - The topology has no rotation relative to the map (exactly a quarter turn from the poster).
 - Label sizes are settled in pixels per layout, then blended (`spot()` in `docs/main.js`), so nothing jumps.
+- Alliances (settled with the user): all blocs at once as stripes, no picker. Suspended members hatched; observers and partners on hover only. US bilateral allies have their own colour.
+- Alliances (our calls): bilateral treaties between countries sharing no other listed pact get one shared colour. Arab League, GCC, AU, EU and SADC defence clauses are not counted as defence pacts. Venezuela and Cuba (Rio Treaty), Armenia (CSTO), New Zealand (US) and Saudi Arabia (BRICS) are hatched. Official pages for ASEAN, Mercosur and BRICS could not be read, so those lists are from Wikipedia.
 
 ## How the code fits together
 - `docs/data.json`: `c[]` countries with `id, name, nb` (neighbour ids), `tl`/`gl` label places, and `r[]` rings. Ring 0 is the main shape. `r.b` holds one digit per segment: bit 1 = land border on the real map, bit 2 = land border on the topology.
@@ -47,13 +50,3 @@ Suggested steps:
 3. Export the neighbour per segment and check that every pair resolves to a drawn border.
 4. Draw the glow clipped inside each country so it hugs the border, and add a distinct treatment for conflict that does not rely on colour alone (red/green colour blindness). Check frame time during morphs.
 5. Show the reason and date on hover, and add a legend and an About note saying these are dated judgements.
-
-## Then: "Alliances" colouring
-Request: another option that colours countries by major political alliance (NATO etc.).
-
-- Take membership from each organisation's own member list, with the date checked. Do not rely on memory.
-- Settle with the user which blocs count. Candidates: military pacts only (NATO, CSTO and similar), or also political and economic blocs (EU, African Union, ASEAN, Arab League, GCC, Mercosur, BRICS).
-- Memberships overlap (most EU members are in NATO), so one colour per country is not enough for a mixed set. Options: pick one bloc at a time from a list, or stripe countries that belong to several. Recommended: a picker, with military pacts shown together by default.
-- Show suspended members, observers and partners differently from full members, or leave them out and say so.
-- Countries in no listed alliance need a neutral colour and a legend entry.
-- This is a per-country fill like Continents, so it needs no geometry changes and could be built first as the easier phase.
