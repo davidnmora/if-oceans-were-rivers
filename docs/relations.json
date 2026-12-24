@@ -1,5 +1,5 @@
 {
- "about": "Hand-editable. Keys are country ids from data.json in alphabetical order. rating: 1 hostile, 2 tense, 3 mixed, 4 good, 5 close. conflict: armed conflict with each other since December 2016, or null.",
+ "about": "Hand-editable. Keys are country ids from data.json in alphabetical order. rating: 1 hostile, 2 tense, 3 mixed, 4 good, 5 close. conflict: armed conflict with each other since December 2016, or null. For active conflicts, by is the side that strikes, or both.",
  "since": 2016,
  "pairs": {
   "AFG-CHN": {
@@ -36,7 +36,8 @@
     "years": "2017–2026",
     "active": true,
     "what": "Border battles since 2017; air strikes and ground fighting in 2025–2026",
-    "source": "https://www.longwarjournal.org/archives/2026/12/taliban-and-pakistan-exchange-airstrikes-following-militant-attack-in-southwest-pakistan.php"
+    "source": "https://www.longwarjournal.org/archives/2026/12/taliban-and-pakistan-exchange-airstrikes-following-militant-attack-in-southwest-pakistan.php",
+    "by": "both"
    }
   },
   "AFG-TJK": {
@@ -912,7 +913,8 @@
     "years": "2021–2026",
     "active": true,
     "what": "Border clash in 2021; Central African operation hit Chadian troops in October 2026",
-    "source": "https://streamlinefeed.co.ke/news/chad-protests-central-african-republic-military-operation-amid-disputed-border-incursion-claims"
+    "source": "https://streamlinefeed.co.ke/news/chad-protests-central-african-republic-military-operation-amid-disputed-border-incursion-claims",
+    "by": "CAF"
    }
   },
   "CAN-USA": {
@@ -1193,7 +1195,8 @@
     "years": "2018–2026",
     "active": true,
     "what": "Army clash in 2018; Rwandan forces fighting in eastern Congo with M23-led rebels",
-    "source": "https://www.aljazeera.com/news/2025/12/9/drc-accuses-rwanda-of-peace-deal-violations-as-m23-advances-in-the-east"
+    "source": "https://www.aljazeera.com/news/2025/12/9/drc-accuses-rwanda-of-peace-deal-violations-as-m23-advances-in-the-east",
+    "by": "both"
    }
   },
   "COD-SSD": {
@@ -1547,7 +1550,8 @@
     "years": "2026",
     "active": true,
     "what": "Reported Ethiopian drone strikes on Eritrean troops in Tigray, then shelling at Badme",
-    "source": "https://www.france24.com/en/live-news/20261008-ethiopia-drones-hit-eritrean-troops-in-tigray"
+    "source": "https://www.france24.com/en/live-news/20261008-ethiopia-drones-hit-eritrean-troops-in-tigray",
+    "by": "both"
    }
   },
   "ERI-SDN": {
@@ -2062,7 +2066,8 @@
     "years": "2018–2026",
     "active": true,
     "what": "Iranian missile and drone strikes on Kurdish opposition camps in Iraqi Kurdistan",
-    "source": "https://thenewregion.com/posts/7381"
+    "source": "https://thenewregion.com/posts/7381",
+    "by": "IRN"
    }
   },
   "IRN-PAK": {
@@ -2126,7 +2131,8 @@
     "years": "2026",
     "active": true,
     "what": "Saudi air strikes on armed groups in Iraq, July 2026; Iraq protested",
-    "source": "https://www.aljazeera.com/news/2026/7/29/iraq-calls-saudi-us-attacks-flagrant-violation-of-sovereignty"
+    "source": "https://www.aljazeera.com/news/2026/7/29/iraq-calls-saudi-us-attacks-flagrant-violation-of-sovereignty",
+    "by": "both"
    }
   },
   "IRQ-SYR": {
@@ -2172,7 +2178,8 @@
     "years": "2019–2026",
     "active": true,
     "what": "War and strikes, including 2024 and 2026; Israeli forces hold parts of south Lebanon",
-    "source": "https://www.aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit"
+    "source": "https://www.aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit",
+    "by": "both"
    }
   },
   "ISR-PSE": {
@@ -2186,7 +2193,8 @@
     "years": "2017–2026",
     "active": true,
     "what": "Gaza war and strikes, and military operations in the West Bank",
-    "source": "https://news.un.org/en/story/2026/12/1169019"
+    "source": "https://news.un.org/en/story/2026/12/1169019",
+    "by": "both"
    }
   },
   "ISR-SYR": {
@@ -2200,7 +2208,8 @@
     "years": "2017–2026",
     "active": true,
     "what": "Israeli air strikes and incursions; forces positioned inside southern Syria",
-    "source": "https://news.un.org/en/story/2026/12/1169019"
+    "source": "https://news.un.org/en/story/2026/12/1169019",
+    "by": "ISR"
    }
   },
   "ITA-SMR": {
@@ -2259,7 +2268,8 @@
     "years": "2023–2026",
     "active": true,
     "what": "Jordanian air strikes in southern Syria; Syria condemned the October 2026 strikes",
-    "source": "https://english.enabbaladi.net/archives/2026/10/syria-condemns-jordanian-strikes-plans-joint-security-panel/"
+    "source": "https://english.enabbaladi.net/archives/2026/10/syria-condemns-jordanian-strikes-plans-joint-security-panel/",
+    "by": "JOR"
    }
   },
   "KAZ-KGZ": {
@@ -2400,7 +2410,8 @@
     "years": "2020–2026",
     "active": true,
     "what": "DMZ gunfire in 2020; mines wounded Southern troops in September 2026, which the North denies laying",
-    "source": "https://www.koreajoongangdaily.com/korea/south-korea-clears-dmz-minefield-after-investigation-finds-north-korea-behind-blast-that-wounded-three-soldiers/12905558"
+    "source": "https://www.koreajoongangdaily.com/korea/south-korea-clears-dmz-minefield-after-investigation-finds-north-korea-behind-blast-that-wounded-three-soldiers/12905558",
+    "by": "PRK"
    }
   },
   "KWT-SAU": {
@@ -2554,7 +2565,8 @@
     "years": "2020–2026",
     "active": true,
     "what": "Fighting and drone strikes since the 1991 ceasefire broke down in 2020",
-    "source": "https://passblue.com/2026/11/10/what-happens-next-with-western-sahara-no-one-knows/"
+    "source": "https://passblue.com/2026/11/10/what-happens-next-with-western-sahara-no-one-knows/",
+    "by": "both"
    }
   },
   "MDA-ROU": {
@@ -2865,7 +2877,8 @@
     "years": "2025–2026",
     "active": true,
     "what": "Russian drones (2025) and cruise missiles (2026) hit Poland; Russia denies the missiles",
-    "source": "https://notesfrompoland.com/2026/11/25/russia-denies-its-missiles-hit-poland-and-accuses-warsaw-of-stoking-anti-russian-sentiment/"
+    "source": "https://notesfrompoland.com/2026/11/25/russia-denies-its-missiles-hit-poland-and-accuses-warsaw-of-stoking-anti-russian-sentiment/",
+    "by": "RUS"
    }
   },
   "POL-SVK": {
@@ -2933,7 +2946,8 @@
     "years": "2016–2026",
     "active": true,
     "what": "Russia-Ukraine war: Donbas fighting, then full-scale invasion from 2022",
-    "source": "https://aljazeera.com/news/2026/12/10/ukraine-us-and-europe-weigh-peace-talks-with-russia"
+    "source": "https://aljazeera.com/news/2026/12/10/ukraine-us-and-europe-weigh-peace-talks-with-russia",
+    "by": "both"
    }
   },
   "RWA-TZA": {
@@ -2965,7 +2979,8 @@
     "years": "2016–2026",
     "active": true,
     "what": "Saudi forces and the Houthis, who hold northern Yemen; the recognised government sides with Riyadh",
-    "source": "https://www.aljazeera.com/news/2026/9/8/saudi-houthi-fighting-in-yemen-escalates-what-happened-and-whats-next"
+    "source": "https://www.aljazeera.com/news/2026/9/8/saudi-houthi-fighting-in-yemen-escalates-what-happened-and-whats-next",
+    "by": "both"
    }
   },
   "SDN-SSD": {
@@ -2993,7 +3008,8 @@
     "years": "2026",
     "active": true,
     "what": "Sudanese army air and drone strikes inside Chad, reported by Chad",
-    "source": "https://www.aljazeera.com/amp/news/2026/8/28/chad-accuses-sudan-of-deadly-air-strike-near-shared-border"
+    "source": "https://www.aljazeera.com/amp/news/2026/8/28/chad-accuses-sudan-of-deadly-air-strike-near-shared-border",
+    "by": "SDN"
    }
   },
   "SOL-SOM": {
@@ -3025,7 +3041,8 @@
     "years": "2025–2026",
     "active": true,
     "what": "Ugandan and South Sudanese army clashes in the Kajo-Keji border area",
-    "source": "https://www.radiotamazuj.org/en/news/article/updf-sspdf-clash-over-kajo-keji-border-dispute"
+    "source": "https://www.radiotamazuj.org/en/news/article/updf-sspdf-clash-over-kajo-keji-border-dispute",
+    "by": "both"
    }
   },
   "SVK-UKR": {

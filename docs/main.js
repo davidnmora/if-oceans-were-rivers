@@ -1,6 +1,6 @@
 // Three layouts of the same vertices (poster, Equal Earth, orthographic globe); any two can be blended.
 {
-const $ = id => document.getElementById(id), cv = $('map'), ctx = cv.getContext('2d'), pulse = $('pulse'), px = pulse.getContext('2d');
+const $ = id => document.getElementById(id), cv = $('map'), ctx = cv.getContext('2d'), pulse = $('pulse'), px = pulse.getContext('2d'), fly = $('fly'), fx = fly.getContext('2d');
 const RAD = Math.PI / 180, LON0 = 11.5, GR = 800, K = 2700 / (2 * 2.7066);
 const NAMES = { topology: 'Topology', map: 'World map', globe: 'Globe' };
 const EXT = { topology: [850, 850], map: [1372, 672], globe: [822, 822] };   // half extents used to fit the view
@@ -9,10 +9,10 @@ const INK = '#0b1020';
 // The look: everything that is not map data. Each preset gives [sea, around the map, text and buttons, land in Relations]
 const PRESETS = { Slate: ['#3a4250', '#2a303b', '#d5d9e0', '#15181f'], Charcoal: ['#2f3135', '#1d1e21', '#dadad6', '#0f1012'], Mist: ['#c3c9d1', '#dfe3e8', '#2b3038', '#20242c'], Paper: ['#d8d2c4', '#ebe7dc', '#38342c', '#26231d'], Blue: ['#2c4c8f', '#1c3266', '#a0c887', '#1c2338'] };
 const CONTROLS = [['sea', 'Sea'], ['deep', 'Around the map'], ['ui', 'Text and buttons'], ['dark', 'Land in Relations'],
-  ['glowW', 'Glow width', .3, 2.5], ['glowA', 'Glow strength', .2, 1.6], ['stripe', 'Stripe width', .4, 2.5], ['line', 'Border width', 0, 3],
-  ['names', 'Country names', true], ['seaNames', 'Sea names', true], ['grid', 'Grid lines', true], ['pulse', 'Pulse active conflicts', true]];
+  ['glowW', 'Glow width', .3, 2.5], ['glowA', 'Glow strength', .2, 1.6], ['stripe', 'Stripe width', .4, 2.5], ['line', 'Border width', 0, 3], ['jag', 'Zigzag depth', 0, 3], ['flySize', 'Flying icon size', .5, 2], ['flySpeed', 'Flying speed', .2, 3], ['veil', 'Dim map under arcs', 0, .8],
+  ['names', 'Country names', true], ['seaNames', 'Sea names', true], ['grid', 'Grid lines', true], ['pulse', 'Pulse active conflicts', true], ['pulseRate', 'Pulse speed', .3, 3]];
 const preset = n => { const [sea, deep, ui, dark] = PRESETS[n]; return { sea, deep, ui, dark }; };
-const START = { ...preset('Slate'), glowW: 1, glowA: 1, stripe: 1, line: 1, names: true, seaNames: true, grid: true, pulse: true };
+const START = { ...preset('Slate'), glowW: 1, glowA: 1, stripe: 1, line: 1, jag: 1, flySize: 1, flySpeed: 1, veil: .3, names: true, seaNames: true, grid: true, pulse: true, pulseRate: 1 };
 let look = { ...START }; try { look = { ...START, ...JSON.parse(localStorage.getItem('look') || '{}') }; } catch {}
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), bright = h => { const [r, g, b] = rgb(h); return r * .299 + g * .587 + b * .114 > 140; };
 // Seas: name, place on the topology [x, y, degrees, size, radius of the river's curve], place on the map [lon, lat, size]
@@ -182,13 +182,15 @@ function blocFill(k, wt) {                                                      
   k.tile.setTransform(new DOMMatrix().translate((b[0] + b[2]) / 2, (b[1] + b[3]) / 2).rotate(45 + k.tl[2] * wt).scale(w)); return k.tile;
 }
 function legend(reopen = true) {
-  if (!(fill === 'ally' ? blocs : fill === 'rel' && rel)) return;
+  if (!hasKey()) return;
   const box = $('keyList'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
   const row = (name, bg) => { const l = el('li'), s = el('span', 'sw'); s.style.background = bg; l.append(s, name); return l; };
   const hatch = c => `repeating-linear-gradient(45deg,${c} 0 3px,${NONE} 3px 6px)`; box.replaceChildren(); if (reopen) $('key').open = innerWidth > 900;
+  if (ex && (over.attack || over.support)) flyKey(box, el);
+  if (fill !== 'ally' && fill !== 'rel') return;
   if (fill === 'rel') {
-    const zig = on => { const l = row('', 'none'); l.firstChild.className = 'sw zig' + (on ? ' on' : ''); l.append(on ? 'Armed conflict, active' : `Armed conflict since ${rel.since}`); return l; };
-    const ul = el('ul'); ul.append(...LEVELS.slice(1).map(l => row(l.name, `linear-gradient(90deg,${look.dark},${l.c})`)), zig(false), zig(true)); return box.append(el('h3', '', 'Relations across each border'), ul);
+    const zig = () => { const l = row('', 'none'); l.firstChild.className = 'sw zig'; l.append(`Armed conflict since ${rel.since}`); return l; }, now = el('li'); now.append(icon('attack'), 'Armed conflict, active');
+    const ul = el('ul'); ul.append(...LEVELS.slice(1).map(l => row(l.name, `linear-gradient(90deg,${look.dark},${l.c})`)), zig(), now); return box.append(el('h3', '', 'Relations across each border'), ul);
   }
   for (const [kind, title] of [['military', 'Defence pacts'], ['political', 'Political and economic']]) {
     const ul = el('ul'); ul.append(...blocs.filter(b => b.kind === kind).map(b => row(b.name, b.color))); box.append(el('h3', '', title), ul);
@@ -203,7 +205,8 @@ const pairOf = (a, b) => rel.pairs[a < b ? `${a}-${b}` : `${b}-${a}`];
 async function loadRel() {
   if (rel || relWait) return; relWait = true; let d;
   try { const r = await fetch('relations.json'); if (!r.ok) throw r.status; d = await r.json(); } catch { relWait = false; return; }
-  rel = d; jagged = new Uint8Array(N); jags = [];
+  rel = d; near = Object.entries(d.pairs).filter(([, v]) => v.conflict?.active).flatMap(([p, { conflict: c }]) => { const [a, b] = p.split('-').map(i => byId[i]), e = (a, b) => ({ a, b, kind: 'attack', near: true, active: true, lane: 1, mutual: c.by === 'both' }); return c.by === 'both' ? [e(a, b), e(b, a)] : c.by === a.id ? [e(a, b)] : [e(b, a)]; });
+  jagged = new Uint8Array(N); jags = [];
   for (const k of C) {
     k.glow = [];
     k.r.forEach((r, n) => {
@@ -217,7 +220,7 @@ async function loadRel() {
       k.glow.push(...G.map(x => ({ ...x, r }))); jags.push(...J.ge, ...J.tp.filter(x => !n || !jags.some(y => y.k === k && y.f === 'tp' && y.key === x.key)).map(x => ({ ...x, k })));
     });
   }
-  legend(); sync(); draw();
+  legend(); sync(); draw(); fleet();
 }
 const SOFT = [[1, .1], [.86, .13], [.72, .16], [.58, .2], [.44, .26], [.3, .36], [.17, .6]], FAST = [[1, .22], [.68, .36], [.32, .72]];   // stroke widths and strengths; fewer while morphing
 const small = () => clamp(Math.min(box.w, box.h) / 850, .5, 1);
@@ -233,17 +236,17 @@ function glow(k, wt, wg) {
   for (const [f, al] of settled() && !anim ? SOFT : FAST) for (const q in g) { const cls = q >> 3; ctx.globalAlpha = Math.min(1, al * look.glowA) * (cls === 3 ? 1 : cls === 2 ? wt : 1 - wt); ctx.strokeStyle = LEVELS[q & 7].c; ctx.lineWidth = w * f; ctx.stroke(g[q]); }
   ctx.restore();
 }
-function drawJags(wt, wg) {                                                       // a zigzag for armed conflict; the halo of active ones sits on its own canvas, which CSS pulses
+function drawJags(wt, wg) {                                                       // a zigzag for armed conflict; active ones also get a halo on its own canvas, which CSS pulses, and missiles, see exchanges
   px.setTransform(dpr, 0, 0, dpr, 0, 0); px.clearRect(0, 0, W, H); if (fill !== 'rel' || !rel) return;
   const z = clamp(Math.sqrt(view.k), 1, 2) * clamp(small() * 1.2, .6, 1);
   for (const { a, b, f, r, active } of jags) {
     const al = f === 'tp' ? wt : 1 - wt; if (al <= 0 || offscreen(r.box) || (wg && r.back)) continue;
     const pts = []; for (let i = a; i <= b; i++) { const j = i === r.i1 ? r.i0 : i; if (wg > .5 && Z[j] < 0) continue; pts.push([X[j], Y[j]]); }
     let len = 0; const at = pts.map((p, i) => len += i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0); if (len < 3) continue;
-    const n = Math.max(4, Math.round(len / (4.5 * z))), amp = Math.min(3.4 * z, len / n), p = new Path2D; let s = 1; p.moveTo(...pts[0]);
+    const n = Math.max(4, Math.round(len / (4.5 * z))), amp = Math.min(3.4 * z, len / n) * .55 * look.jag, p = new Path2D; let s = 1; p.moveTo(...pts[0]);
     for (let q = 1; q < n; q++) { const d = len * q / n; while (at[s] < d && s < at.length - 1) s++; const A = pts[s - 1], B = pts[s], L = at[s] - at[s - 1] || 1, t = (d - at[s - 1]) / L, o = q % 2 ? amp : -amp; p.lineTo(A[0] + (B[0] - A[0]) * t - (B[1] - A[1]) / L * o, A[1] + (B[1] - A[1]) * t + (B[0] - A[0]) / L * o); }
     p.lineTo(...pts.at(-1)); ctx.lineJoin = 'miter'; ctx.globalAlpha = al; ctx.strokeStyle = INK; ctx.lineWidth = 4.2 * z; ctx.stroke(p); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6 * z; ctx.stroke(p); ctx.globalAlpha = 1;
-    if (active) { px.lineJoin = 'round'; px.strokeStyle = '#ff2a2a'; for (const [wd, o] of [[11, .3], [6, .6], [2.4, 1]]) { px.globalAlpha = al * o; px.lineWidth = wd * z; px.stroke(p); } px.globalAlpha = al; px.strokeStyle = '#fff'; px.lineWidth = z; px.stroke(p); }
+    if (active) { px.lineJoin = 'round'; px.strokeStyle = '#ff2a2a'; for (const [wd, o] of [[13, .3], [7, .6], [2.4, 1]]) { px.globalAlpha = al * o; px.lineWidth = wd * z; px.stroke(p); } px.globalAlpha = al; px.strokeStyle = '#fff'; px.lineWidth = z; px.stroke(p); }
   }
 }
 function borderAt(k, p) {                                                         // the rated neighbour whose border is under the pointer
@@ -263,6 +266,77 @@ function relText(k, o) {
   b.textContent = k.name; const by = {}; for (const id of k.nb) { const d = pairOf(k.id, id); if (d) (by[d.rating] ??= []).push(byId[id].name); }
   const rows = Object.keys(by).map(l => { const e = p(''), h = document.createElement('span'); h.textContent = LEVELS[l].name + ': '; h.style.color = LEVELS[l].c; e.append(h, by[l].sort((a, b) => a.localeCompare(b)).join(', ')); return e; });
   return [b, ...(rows.length ? [...rows, p('Point at a border for the reason.', '#b9c3da')] : [p('No land borders')])];
+}
+
+// ---------- exchanges: attacks and support flying between countries, on a canvas of their own
+const KINDS = {
+  attack: { name: 'Attack', c: '#ff4a3d', out: 'Attacked', in: 'Attacked by', turn: true, d: 'M-8-2.3H3Q7.5-2 9 0Q7.5 2 3 2.3H-8ZM-8-2.3L-11-5.4H-7.4L-4-2.3ZM-8 2.3L-11 5.4H-7.4L-4 2.3Z' },
+  weapons: { name: 'Weapons', c: '#ffb233', out: 'Weapons to', in: 'Weapons from', d: 'M-7-6H7V6H-7Z', ink: 'M-7-2H7M-7 2H7M-3-6V6M3-6V6' },
+  milfund: { name: 'Military funding', c: '#cf9bff', out: 'Military funding to', in: 'Military funding from', d: 'M0-8L7-5.5V0Q6 6 0 9Q-6 6-7 0V-5.5Z', t: '$' },
+  fund: { name: 'Other funding', c: '#6fe08f', out: 'Funding to', in: 'Funding from', d: 'M7.5 0A7.5 7.5 0 1 1-7.5 0A7.5 7.5 0 1 1 7.5 0Z', t: '$' },
+  troops: { name: 'Troops', c: '#6fcbff', out: 'Troops to', in: 'Troops from', d: 'M-7 3Q-7.5-6.5 0-6.5Q7.5-6.5 7 3H9.5V5.5H-9.5V3Z' },
+};
+for (const k in KINDS) { const q = KINDS[k]; q.path = new Path2D(q.d); if (q.ink) q.lines = new Path2D(q.ink); }
+let ex = null, near = [], exWait = false, arcs = [], arc = null, flying = 0; const over = { attack: false, support: false }, shown = { attack: true, weapons: true, milfund: true, fund: true, troops: true, past: true };
+const hasKey = () => !!((ex && (over.attack || over.support)) || (fill === 'ally' ? blocs : fill === 'rel' && rel));
+const flies = () => !!((ex && (over.attack || over.support)) || (fill === 'rel' && rel));
+const isOn = e => e.near ? fill === 'rel' || over.attack : (e.kind === 'attack' ? over.attack : over.support && shown[e.kind]) && (shown.past || e.active);
+async function loadEx() {
+  if (ex || exWait) return; exWait = true;
+  try { const r = await fetch('exchanges.json'); if (!r.ok) throw r.status; ex = (await r.json()).entries.filter(e => byId[e.from] && byId[e.to]); } catch { exWait = false; return; }
+  const n = {}; for (const e of ex) { const p = e.from + e.to; e.lane = n[p] = (n[p] ?? -1) + 1; e.a = byId[e.from]; e.b = byId[e.to]; }
+  loadRel(); legend(); sync(); fleet();
+}
+const icon = k => { const c = document.createElement('canvas'); c.className = 'ico'; c.width = c.height = 44; const g = c.getContext('2d'); g.translate(22, 22); g.scale(1.8, 1.8); drawIcon(g, k); return c; };
+function flyKey(box, el) {
+  const ul = el('ul'), add = (k, name, icon) => { const li = el('li'), l = el('label'), i = el('input'); i.type = 'checkbox'; i.checked = shown[k]; i.onchange = () => { shown[k] = i.checked; fleet(); }; l.append(i, icon, name); li.append(l); ul.append(li); };
+  if (over.attack) { const li = el('li'); li.append(icon('attack'), 'Attack, or active fighting between neighbours'); ul.append(li); }
+  if (over.support) for (const k of ['weapons', 'milfund', 'fund', 'troops']) add(k, KINDS[k].name, icon(k));
+  add('past', 'Include ended ones (fainter)', ''); const li = el('li', '', 'Dashed: involves an armed group'); ul.append(li); box.append(el('h3', '', `Since ${rel?.since || 2016}`), ul);
+}
+function drawIcon(g, kind) {
+  const q = KINDS[kind]; g.lineJoin = 'round'; g.lineWidth = 2.6; g.strokeStyle = INK; g.stroke(q.path); g.fillStyle = q.c; g.fill(q.path);
+  if (q.lines) { g.lineWidth = 1; g.stroke(q.lines); } if (q.t) { g.fillStyle = INK; g.font = 'bold 11px Andika, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(q.t, 0, 4); }
+}
+function anchor(k) {
+  const wt = weight('topology'), wm = weight('map'), wg = weight('globe'); let x = k.tl[0] * wt + k.gxy[0] * wm, y = k.tl[1] * wt + k.gxy[1] * wm, z = 1;
+  if (wg) { const g = onGlobe(k.gu); x += g[0] * wg; y += g[1] * wg; z = lerp(1, clamp(g[2] * 6), wg); } return [...place(x, y), z];
+}
+function layout() {                                                               // each arc bends to its own side, so a reply does not cover the attack
+  arcs = []; for (const e of [...ex || [], ...near]) if (isOn(e)) {
+    const a = anchor(e.a), b = anchor(e.b), z = Math.min(a[2], b[2]); if (z <= 0) continue; const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, h = L * (.2 + .09 * e.lane) + 8;
+    arcs.push({ e, a, b, z, L, c: [(a[0] + b[0]) / 2 + dy / L * h, (a[1] + b[1]) / 2 - dx / L * h] });
+  }
+}
+const along = ({ a, b, c }, t) => { const s = 1 - t; return [s * s * a[0] + 2 * s * t * c[0] + t * t * b[0], s * s * a[1] + 2 * s * t * c[1] + t * t * b[1], Math.atan2(s * (c[1] - a[1]) + t * (b[1] - c[1]), s * (c[0] - a[0]) + t * (b[0] - c[0]))]; };
+function drawFly(now) {
+  fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, H); if (!flies()) return; layout();
+  if (over.attack || over.support) fx.globalAlpha = look.veil, fx.fillStyle = look.sea, fx.fillRect(0, 0, W, H);
+  const S = look.flySize * clamp(small() * 1.15, .65, 1) * clamp(Math.sqrt(view.k), 1, 1.6), lit = q => arc ? q.e === arc : !hover || q.e.a === hover || q.e.b === hover;
+  for (const q of arcs) {
+    q.al = q.z * (lit(q) ? (q.e.active ? 1 : .5) : .07); const p = new Path2D; p.moveTo(q.a[0], q.a[1]); p.quadraticCurveTo(q.c[0], q.c[1], q.b[0], q.b[1]);
+    fx.setLineDash(q.e.group ? [5, 5] : []); fx.globalAlpha = q.al * .5; fx.strokeStyle = INK; fx.lineWidth = 3.4; fx.stroke(p); fx.globalAlpha = q.al * .85; fx.strokeStyle = KINDS[q.e.kind].c; fx.lineWidth = q.e === arc ? 2.6 : 1.4; fx.stroke(p);
+  }
+  fx.setLineDash([]);
+  arcs.forEach((q, i) => {
+    if (q.al < .1) return; const life = clamp(q.L * 9, 1800, 5200) / look.flySpeed, t = reduce.matches ? .6 : ((now / life + i * .37) % 1), f = clamp(t * 1.12), p = along(q, f);
+    fx.save(); fx.translate(p[0], p[1]); fx.globalAlpha = Math.min(1, q.al * 1.3) * clamp(t * 14) * (f < 1 ? 1 : 0); if (KINDS[q.e.kind].turn) fx.rotate(p[2]); fx.scale(S * .85, S * .85); drawIcon(fx, q.e.kind); fx.restore();
+    if (f >= 1 && !reduce.matches) { const g = (t - 1 / 1.12) / (1 - 1 / 1.12); fx.globalAlpha = q.al * (1 - g); fx.strokeStyle = KINDS[q.e.kind].c; fx.lineWidth = 2; fx.beginPath(); fx.arc(q.b[0], q.b[1], 3 + g * 13 * S, 0, 7); fx.stroke(); }
+  });
+}
+function fleet() {                                                                // one loop while anything is shown; a single frame when motion is reduced
+  cancelAnimationFrame(flying); const on = flies(); if (!on || reduce.matches) return drawFly(0);
+  (function loop(now) { drawFly(now); flying = requestAnimationFrame(loop); })(performance.now());
+}
+function arcAt(p) { let best = 6, hit = null; for (const q of arcs) if (q.al > .1 || arc) for (let i = 0; i <= 40; i++) { const s = along(q, i / 40), d = Math.hypot(s[0] - p[0], s[1] - p[1]) - Math.min(4, q.L / 90); if (d < best && i > 2 && i < 38) { best = d; hit = q.e; } } return hit; }
+function arcText(e) {
+  const p = (x, c) => { const d = document.createElement('div'); d.textContent = x; if (c) d.style.color = c; return d; }, b = document.createElement('b'); b.textContent = `${e.a.name} to ${e.b.name}`;
+  return [b, p(`${KINDS[e.kind].name}${e.group ? ` (${e.group})` : ''}, ${e.years}${e.active && e.years.endsWith('2026') ? ', ongoing' : ''}`, KINDS[e.kind].c), p(e.what), p(`Checked ${new Date(e.checked + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Source: ${new URL(e.source).hostname.replace(/^www\./, '')}`, '#b9c3da')];
+}
+function exText(k) {
+  const by = {}; if (over.attack && fill !== 'rel') for (const e of near) if (e.a === k && e.mutual || !e.mutual && (e.a === k || e.b === k)) { const key = e.mutual ? 'Fighting with' : KINDS.attack[e.a === k ? 'out' : 'in']; (by[key] ??= { c: KINDS.attack.c, n: [] }).n.push(e.a === k ? e.b.name : e.a.name); }
+  for (const e of ex || []) if (isOn(e) && (e.a === k || e.b === k)) { const o = e.a === k, key = KINDS[e.kind][o ? 'out' : 'in']; (by[key] ??= { c: KINDS[e.kind].c, n: [] }).n.push((o ? e.b.name : e.a.name) + (e.group ? ` (${e.group})` : '')); }
+  return Object.entries(by).map(([key, { c, n }]) => { const d = document.createElement('div'), h = document.createElement('span'); h.textContent = key + ': '; h.style.color = c; d.append(h, n.sort((a, b) => a.localeCompare(b)).join(', ')); return d; });
 }
 
 // ---------- painting
@@ -303,7 +377,7 @@ function paint() {
   }
   const lw = lerp(clamp(.55 * Math.sqrt(view.k), .55, 1.4), 1.9 * T.s, wt) * look.line; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineWidth = lw || 1e-3;
   ctx.stroke(paths.both); if (wt > 0) { ctx.globalAlpha = wt; ctx.stroke(paths.tp); } if (wt < 1) { ctx.globalAlpha = 1 - wt; ctx.stroke(paths.ge); }
-  ctx.globalAlpha = 1; drawJags(wt, wg); labels(wt, wg, ang);
+  ctx.globalAlpha = 1; drawJags(wt, wg); labels(wt, wg, ang); if (reduce.matches) drawFly(0);
 }
 // Where a label sits and how big it is. Each layout's size is settled in pixels first and only then blended,
 // so the size limit used on the map and globe cannot make text jump when a morph starts or ends.
@@ -352,7 +426,7 @@ function draw() { if (!dirty) { dirty = true; requestAnimationFrame(paint); } }
 // ---------- look panel
 function applyLook(save) {
   const st = document.documentElement.style; st.setProperty('--ui', look.ui); st.setProperty('--on-ui', bright(look.ui) ? '#12151b' : '#fff'); st.colorScheme = bright(look.sea) ? 'light' : 'dark';
-  document.body.classList.toggle('still', !look.pulse); if (save) try { localStorage.setItem('look', JSON.stringify(look)); } catch {}
+  document.body.classList.toggle('still', !look.pulse); st.setProperty('--pulse', 1.1 / look.pulseRate + 's'); if (save) try { localStorage.setItem('look', JSON.stringify(look)); } catch {}
   for (const i of document.querySelectorAll('[data-look]')) i.type === 'checkbox' ? i.checked = look[i.dataset.look] : i.value = look[i.dataset.look];
   document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', Object.entries(preset(b.dataset.preset)).every(([k, v]) => look[k] === v)));
   legend(false); draw();
@@ -374,7 +448,7 @@ function buildLook() {
 function sync() {
   const s = settled(); document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === (queued || (anim ? (anim.b ? to : from) : s))));
   document.querySelectorAll('[data-fill]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fill === fill));
-  $('from').textContent = NAMES[from]; $('to').textContent = NAMES[to]; $('u').value = Math.round(u * 1000); $('key').hidden = !(fill === 'ally' ? blocs : fill === 'rel' && rel); $('blurb').style.opacity = fill === 'ally' || fill === 'rel' ? 0 :  clamp(weight('topology') * 3 - 2);
+  $('from').textContent = NAMES[from]; $('to').textContent = NAMES[to]; $('u').value = Math.round(u * 1000); $('key').hidden = !hasKey(); document.querySelectorAll('[data-over]').forEach(b => b.setAttribute('aria-pressed', over[b.dataset.over])); $('blurb').style.opacity = hasKey() ? 0 :  clamp(weight('topology') * 3 - 2);
 }
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
 function run(b) {
@@ -394,7 +468,8 @@ function go(mode) {
   queued = mode; if (anim) sync(); else run(u < .5 ? 0 : 1);
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { go(b.dataset.mode); history.replaceState(null, '', '#' + b.dataset.mode); });
-document.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => { fill = b.dataset.fill; if (fill === 'flags') loadFlags(); if (fill === 'ally') loadBlocs(); if (fill === 'rel') loadRel(); legend(); setHover(null); sync(); draw(); });
+document.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => { fill = b.dataset.fill; if (fill === 'flags') loadFlags(); if (fill === 'ally') loadBlocs(); if (fill === 'rel') loadRel(); legend(); setHover(null); fleet(); sync(); draw(); });
+document.querySelectorAll('[data-over]').forEach(b => b.onclick = () => { over[b.dataset.over] = !over[b.dataset.over]; arc = null; loadEx(); legend(); setHover(null); sync(); fleet(); });
 $('u').oninput = e => { anim = queued = null; hover = null; $('tip').hidden = true; u = e.target.value / 1000; sync(); draw(); };
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (NAMES[h]) go(h); });
 
@@ -424,14 +499,16 @@ $('zin').onclick = () => zoomAt(1.6); $('zout').onclick = () => zoomAt(1 / 1.6);
 function inspect(p) {
   if (anim || !N) return; let k = null; ctx.setTransform(1, 0, 0, 1, 0, 0);
   for (let i = C.length; i-- && !k;) if (C[i].path && ctx.isPointInPath(C[i].path, p[0], p[1])) k = C[i];
-  setHover(k, p); if (!k) return; const t = $('tip');
+  const t = $('tip'), on = flies(), hit = on ? arcAt(p) : null;
+  if (hit) { setHover(null); arc = hit; t.hidden = false; t.replaceChildren(...(hit.near ? relText(hit.a, hit.b) : arcText(hit))); if (reduce.matches) drawFly(0); } else { arc = null; setHover(k, p); if (!k) return; }
   t.style.transform = `translate(${clamp(p[0] + 16, 0, Math.max(0, W - t.offsetWidth - 8))}px,${clamp(p[1] + 18 + t.offsetHeight > H ? p[1] - t.offsetHeight - 12 : p[1] + 18, 0, H)}px)`;
 }
 function setHover(k, p) {
-  const t = $('tip'); t.hidden = !k; if (k && p && fill === 'rel' && rel) t.replaceChildren(...relText(k, borderAt(k, p)));
+  const t = $('tip'); t.hidden = !k; if (!k) arc = null;
+  if (k && p && fill === 'rel' && rel) t.replaceChildren(...relText(k, borderAt(k, p)), ...exText(k));
   if (k === hover) return; hover = k; draw(); if (!k || (fill === 'rel' && rel)) return;
-  const b = document.createElement('b'); b.textContent = k.name; if (fill === 'ally' && k.in) return t.replaceChildren(b, ...allyText(k));
-  t.replaceChildren(b, k.nb.length ? 'Borders ' + k.nb.map(i => byId[i].name).sort((a, b) => a.localeCompare(b)).join(', ') : 'No land borders');
+  const b = document.createElement('b'); b.textContent = k.name; if (fill === 'ally' && k.in) return t.replaceChildren(b, ...allyText(k), ...exText(k));
+  t.replaceChildren(b, k.nb.length ? 'Borders ' + k.nb.map(i => byId[i].name).sort((a, b) => a.localeCompare(b)).join(', ') : 'No land borders', ...exText(k));
 }
 function allyText(k) {
   const p = x => { const e = document.createElement('div'); e.textContent = x; return e; };
@@ -439,7 +516,7 @@ function allyText(k) {
 }
 $('aboutBtn').onclick = $('aboutClose').onclick = () => { const a = $('about'); a.hidden = !a.hidden; $('aboutBtn').setAttribute('aria-expanded', !a.hidden); $('look').hidden = true; $('lookBtn').setAttribute('aria-expanded', false); if (a.hidden) $('aboutBtn').focus(); };
 
-const ro = new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; const b = $('stage').getBoundingClientRect(); box = { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height }; dpr = Math.min(2.5, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; pulse.width = cv.width; pulse.height = cv.height; if (N) paint(); });
+const ro = new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; const b = $('stage').getBoundingClientRect(); box = { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height }; dpr = Math.min(2.5, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; pulse.width = cv.width; pulse.height = cv.height; fly.width = cv.width; fly.height = cv.height; if (N) paint(); });
 ro.observe(cv); ro.observe($('stage'));
 setRotation(); buildLook(); applyLook(); sync();
 fetch('data.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
