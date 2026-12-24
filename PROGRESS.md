@@ -35,9 +35,25 @@ Known facts:
 - The data does not record which neighbour a segment faces. `build.py` knows it (the run's neighbour name) but drops it to a land/sea bit, so it must be exported per segment for a pair to be coloured.
 - France-French Guiana is one country and needs no rating. France-UK and Malaysia-Singapore are fixed crossings, not land borders, and exist only on the topology.
 
-Suggested approach (not agreed with the user yet):
-1. Settle with the user: the scale, what "recent" conflict means, and whether ratings follow a published dataset, researched judgement, or both.
+Agreed with the user:
+- Lean on official sources wherever possible: treaty texts, UN documents, government and alliance sites, court rulings. Use established conflict datasets (for example UCDP) for armed conflict. Where no official source rates a relationship, use a researched judgement and label it as one.
+- Every rating carries a source, a one-line reason and the date checked.
+- "Recent" armed conflict means active now or within the last 10 years, with the years shown on hover.
+- Mark armed conflict with something besides colour, such as a jagged or pulsing border (still when reduced motion is on).
+
+Suggested steps:
+1. Settle the rating scale with the user (how many levels, and how mixed cases look).
 2. Research all 318 pairs with web sources, not memory. Store them in a hand-editable file: pair, rating, armed conflict (yes/no, years), one-line reason, source, date checked.
 3. Export the neighbour per segment and check that every pair resolves to a drawn border.
 4. Draw the glow clipped inside each country so it hugs the border, and add a distinct treatment for conflict that does not rely on colour alone (red/green colour blindness). Check frame time during morphs.
 5. Show the reason and date on hover, and add a legend and an About note saying these are dated judgements.
+
+## Then: "Alliances" colouring
+Request: another option that colours countries by major political alliance (NATO etc.).
+
+- Take membership from each organisation's own member list, with the date checked. Do not rely on memory.
+- Settle with the user which blocs count. Candidates: military pacts only (NATO, CSTO and similar), or also political and economic blocs (EU, African Union, ASEAN, Arab League, GCC, Mercosur, BRICS).
+- Memberships overlap (most EU members are in NATO), so one colour per country is not enough for a mixed set. Options: pick one bloc at a time from a list, or stripe countries that belong to several. Recommended: a picker, with military pacts shown together by default.
+- Show suspended members, observers and partners differently from full members, or leave them out and say so.
+- Countries in no listed alliance need a neutral colour and a legend entry.
+- This is a per-country fill like Continents, so it needs no geometry changes and could be built first as the easier phase.
