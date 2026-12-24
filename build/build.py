@@ -4,7 +4,7 @@ from collections import defaultdict
 from shapely.geometry import shape,Polygon,MultiPolygon,LineString,Point
 from shapely.ops import unary_union,polylabel
 from shapely import affinity
-import topo; from names import LAB
+import topo; from names import LAB; from fitlabels import Fitter
 S=sys.argv[1]; ids=['sea']+list(LAB)+['BHR']; ALL=ids[1:]
 T=topo.rings(np.load(S+'/L.npy'),ids)
 C0=np.array([999.4,1006.5])
@@ -146,6 +146,8 @@ def extra(k,G,main,coast):
     for n,p in T[k][0]:
         if n!='sea' and (n not in arcs or len(p)>len(arcs[n])): arcs[n]=p
     hit=[i for i,(n,p) in enumerate(G) if n in arcs]
+    # an exclave folds onto one continuous stretch of border; if its borders are apart on the poster, use the longest only
+    if len(hit)>1 and any(math.dist(arcs[G[i][0]][-1],arcs[G[j][0]][0])>1 or j!=i+1 for i,j in zip(hit,hit[1:])): hit=[max(hit,key=lambda i:len(G[i][1]))]
     if hit:
         G=G[hit[0]:]+G[:hit[0]]; hit={i-hit[0] for i in hit}; g2,t2,a2,b2=[],[],[],[]
         path=[arcs[G[i][0]] for i in sorted(hit)]; i=0
@@ -162,7 +164,7 @@ def extra(k,G,main,coast):
     return gp,np.repeat(t[w][None],len(gp),0),np.array(gl),np.zeros(len(gl),bool)
 CONT={'WSM':'O','AUS':'O','MUS':'F','SYC':'F','MDV':'A','CYP':'E','RUS':'A','TUR':'A','GUF':'M','GEO':'A','ARM':'A','AZE':'A','KAZ':'A'}
 CL={'Oceania':'O','Asia':'A','Europe':'E','Africa':'F','North America':'M','South America':'M'}
-labs=json.load(open(S+'/labels.json')); 
+FT=Fitter(S+'/Andika.ttf')
 def enc(a,q): 
     v=np.round(np.asarray(a)*q).astype(int); return np.diff(v,axis=0,prepend=np.zeros((1,2),int)).ravel().tolist()
 out=[];npt=0
@@ -182,7 +184,11 @@ for k in ALL:
     mp=Polygon(ee(flat(main[0])[0]),[ee(flat(h)[0]) for h in main[1:]]).buffer(0)
     if mp.geom_type!='Polygon': mp=max(mp.geoms,key=lambda p:p.area)
     c=polylabel(mp,max(.01,size[k]/60)); name,iso,cont=meta.get(k,('French Guiana','GF','South America'))
-    txt=labs[k]['t']; W=max(map(len,txt.split('\n')))*.6; H=len(txt.split('\n'))*1.1
+    tr=[rotT(flat(r)[0]) for r in Tk]; ring=np.hypot(*tr[0].mean(0))>770; fx=None
+    if ring and k not in('GBR',):   # island tiles: text follows the rim
+        q=tr[0].mean(0); fx=(math.degrees(math.atan2(q[1],q[0]))+90+90)%180-90
+    txt,tx,ty,ta,ts=FT.fit(tr,{'GUF':'French Guiana','BHR':'Bahrain'}.get(k) or LAB[k][0],cap=27 if ring else 100,fixed=fx)
+    W=max(map(len,txt.split('\n')))*.6; H=len(txt.split('\n'))*1.1
     # largest font size whose box at c stays inside the country
     f=0
     for _ in range(40):
@@ -194,10 +200,10 @@ for k in ALL:
     P=np.array(flat(main[0])[0]); lo,la=P[:,0].mean(),P[:,1].mean()
     for _ in range(60):
         e=ee([(lo,la)])[0]; J=np.array([(ee([(lo+1e-3,la)])[0]-e)/1e-3,(ee([(lo,la+1e-3)])[0]-e)/1e-3]).T; d=np.linalg.solve(J,[c.x-e[0],c.y-e[1]]); lo+=d[0]*.8; la=max(-89,min(89,la+d[1]*.8))
-    nb=sorted({n for r in Tk for n,_ in r}-{'sea'}); l=labs[k]
+    nb=sorted({n for r in Tk for n,_ in r}-{'sea'}); 
     out.append(dict(id=k,name={'GUF':'French Guiana (France)'}.get(k,name),iso='fr' if k=='GUF' else iso.lower(),cont=CONT.get(k) or CL[cont],nb=nb,
-        t=txt,tl=[round(l['x']-C0[0],1),round(l['y']-C0[1],1),round(l['a'],1),round(l['s'],1)],gl=[round(lo,4),round(la,4),round(f,3)],
-        r=[dict(g=enc(g,1e4),t=enc(t-C0,20),b=''.join(str(int(x)+2*int(y)) for x,y in zip(a,b))) for g,t,a,b in rs]))
+        t=txt,tl=[round(tx,1),round(ty,1),round(ta,1),round(ts,2)],gl=[round(lo,4),round(la,4),round(f,3)],
+        r=[dict(g=enc(g,1e4),t=enc(rotT(t),20),b=''.join(str(int(x)+2*int(y)) for x,y in zip(a,b))) for g,t,a,b in rs]))
     npt+=sum(len(r[0]) for r in rs)
 # Antarctica: not on the poster, a plain backdrop for the map and globe. Reopen its ring at the map's edge meridian.
 q=[p for p in ata.exterior.coords if p[1]>-89.9 and abs(p[0])<179.99]; q=sorted({(round(a,2),round(b,2)):i for i,(a,b) in enumerate(q)}.items(),key=lambda e:e[1]); q=[p for p,_ in q]

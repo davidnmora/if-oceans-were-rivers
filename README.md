@@ -4,7 +4,7 @@ The topologist's map of the world, redrawn as vectors, that morphs into an Equal
 
 **Live: https://davidnmora.github.io/if-oceans-were-rivers/**
 
-A redrawing of [The Topologist's Map of the World](https://vividmaps.com/the-topologists-map-of-the-world/). Only borders and coasts are kept; size and shape are not. The page's About panel lists the corrections made to the poster.
+A redrawing of [The Topologist's Map of the World](https://vividmaps.com/the-topologists-map-of-the-world/). Only borders and coasts are kept; size and shape are not. It is turned so that north is roughly up. The page's About panel lists the corrections made to the poster.
 
 ## How it works
 
@@ -18,7 +18,7 @@ Each vertex has a position on the poster, on the Equal Earth map and on the glob
 | --- | --- |
 | `seg.py` | Splits the poster image into countries and applies the corrections |
 | `topo.py` | Fits lines and circular arcs to the shared borders |
-| `labels.py` | Recovers each label's position, angle and size |
+| `fitlabels.py` | Finds the largest label that fits each country (used by `build.py`) |
 | `build.py` | Simplifies Natural Earth borders, matches them to the poster, writes `data.json` |
 | `flags.mjs` | Bundles the flags into `flags.json` |
 
@@ -26,7 +26,7 @@ Each vertex has a position on the poster, on the Equal Earth map and on the glob
 
 ```sh
 pip install numpy scipy opencv-python-headless pillow shapely
-python build/seg.py poster.jpg W && python build/labels.py W && python build/build.py W
+python build/seg.py poster.jpg W && python build/build.py W
 node build/flags.mjs path/to/flag-icons/flags/4x3 Flag_of_Somaliland.svg
 ```
 

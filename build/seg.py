@@ -26,7 +26,6 @@ for p,q in zip(a,b):
 print('regions',len(big),'countries',len(keys),'spare',[list(map(int,st[big[j]])) for j in set(range(len(big)))-set(b)])
 text=(L==-1)
 _,ix=distance_transform_edt(L==-1,return_indices=True); F=L[ix[0],ix[1]]
-np.save(out+'/L0.npy',F.copy())
 # --- corrections to the poster ---
 K={k:i+1 for i,k in enumerate(keys)}
 # French Guiana: extend its landing so it borders Suriname as well as Brazil
@@ -39,7 +38,7 @@ m=(F==K['MAR'])|(F==K['SAH']); F[m]=np.where((yy-1237)>-(xx-969)*1.25,K['SAH'],K
 near=distance_transform_edt(~np.isin(F,[K['BEL'],K['ESP']])); F[(F==K['GBR'])&(near<2.5)]=0
 # Bahrain: missing from the poster; put it in the Gulf between Kuwait and Qatar
 F[np.hypot(xx-1149,yy-712)<9]=len(keys)+1; keys.append('BHR')
-np.save(out+'/L.npy',F); np.save(out+'/ink.npy',cls==2)
+np.save(out+'/L.npy',F)
 rng=np.random.RandomState(1); pal=rng.randint(60,255,(len(keys)+1,3)).astype(np.uint8); pal[0]=[90,40,20]
 cv2.imwrite(out+'/L.png',pal[F][::2,::2])
 from collections import Counter

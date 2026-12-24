@@ -36,8 +36,7 @@ function load(d) {
       const g = undelta(r.g, 1e4), t = undelta(r.t, 20), n = r.b.length; r.i0 = i; r.i1 = i + n;
       for (let j = 0; j < n; j++, i++) {
         const lon = g[2 * j], lat = g[2 * j + 1];
-        // the poster is stored turned north-up, so the blend itself can turn by 90 degrees
-        P.topology[2 * i] = -t[2 * j + 1]; P.topology[2 * i + 1] = t[2 * j];
+        P.topology[2 * i] = t[2 * j]; P.topology[2 * i + 1] = t[2 * j + 1];   // the poster, turned so that north is up
         P.map.set(equalEarth(lon, lat), 2 * i); XYZ.set(unit(lon, lat), 3 * i); bits[i] = +r.b[j];
       }
       r.g = r.t = r.b = null;
@@ -70,10 +69,10 @@ function computeGlobe() {
 const fit = k => Math.min(box.w / 2 / EXT[k][0], box.h / 2 / EXT[k][1]);
 let T = {};
 function transform() {
-  const s = Math.exp(lerp(Math.log(fit(from)), Math.log(fit(to)), u)) * view.k, a = -Math.PI / 2 * weight('topology');
-  T = { s, a, c: Math.cos(a) * s, n: Math.sin(a) * s, x: box.x + view.x, y: box.y + view.y };
+  const s = Math.exp(lerp(Math.log(fit(from)), Math.log(fit(to)), u)) * view.k;
+  T = { s, x: box.x + view.x, y: box.y + view.y };
 }
-const place = (x, y) => [T.x + x * T.c - y * T.n, T.y + x * T.n + y * T.c];
+const place = (x, y) => [T.x + x * T.s, T.y + y * T.s];
 function geoPlace(l, j) {                                                  // backdrop: map and globe only
   const wm = weight('map'), wg = weight('globe'), w = wm + wg; if (!w) return [0, 0, 0];
   const g = wg ? onGlobe(l.u[j]) : [0, 0, 1], q = l.map[j];
@@ -81,8 +80,8 @@ function geoPlace(l, j) {                                                  // ba
 }
 function build() {
   transform(); if (weight('globe')) computeGlobe();
-  const A = P[from], B = P[to], { c, n, x, y } = T, wg = weight('globe'), wt = weight('topology'), geoBorders = wt < 1;
-  for (let i = 0; i < N; i++) { const p = A[2 * i] + (B[2 * i] - A[2 * i]) * u, q = A[2 * i + 1] + (B[2 * i + 1] - A[2 * i + 1]) * u; X[i] = x + p * c - q * n; Y[i] = y + p * n + q * c; }
+  const A = P[from], B = P[to], { s, x, y } = T, wg = weight('globe'), wt = weight('topology'), geoBorders = wt < 1;
+  for (let i = 0; i < N; i++) { const p = A[2 * i] + (B[2 * i] - A[2 * i]) * u, q = A[2 * i + 1] + (B[2 * i + 1] - A[2 * i + 1]) * u; X[i] = x + p * s; Y[i] = y + q * s; }
   const both = new Path2D, tp = new Path2D, ge = new Path2D;
   for (const k of C) {
     k.path = new Path2D; k.far = null;
@@ -127,7 +126,7 @@ function drawFlag(f, r, ang, k, wt) {                                           
   for (let i = r.i0; i < r.i1; i++) { const p = X[i] * c + Y[i] * s, q = Y[i] * c - X[i] * s; if (p < a) a = p; if (p > b) b = p; if (q < d) d = q; if (q > e) e = q; }
   let sx = (b - a) / 4, sy = (e - d) / 3; if (sx > sy) sy = Math.max(sy, sx / 1.5); else sx = Math.max(sx, sy / 1.5);
   let w = sx * 4 + 1, h = sy * 3 + 1, cx = (a + b) / 2, cy = (d + e) / 2;
-  if (k.id === 'CHN' && wt) { const q = place(456, 18), t = wt * wt; w = lerp(w, 620 * T.s, t); h = lerp(h, 465 * T.s, t); cx = lerp(cx, q[0] * c + q[1] * s, t); cy = lerp(cy, q[1] * c - q[0] * s, t); }   // keep the big star on the poster's China
+  if (k.id === 'CHN' && wt) { const q = place(745, 225), t = wt * wt; w = lerp(w, 480 * T.s, t); h = lerp(h, 360 * T.s, t); cx = lerp(cx, q[0] * c + q[1] * s, t); cy = lerp(cy, q[1] * c - q[0] * s, t); }   // keep the big star on the poster's China
   if (w * dpr > 230 && !f.big) f.big = raster(f.im, 960);
   ctx.save(); ctx.rotate(ang); ctx.drawImage(w * dpr > 230 ? f.big : f.small, cx - w / 2, cy - h / 2, w, h); ctx.restore();
 }
@@ -174,7 +173,7 @@ function paint() {
 function labels(wt, wg, ang) {
   const wm = weight('map'); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
   for (const k of C) {
-    let x = -k.tl[1] * wt + k.gxy[0] * wm, y = k.tl[0] * wt + k.gxy[1] * wm, s = k.tl[3] * wt + k.gl[2] * wm, al = 1;
+    let x = k.tl[0] * wt + k.gxy[0] * wm, y = k.tl[1] * wt + k.gxy[1] * wm, s = k.tl[3] * wt + k.gl[2] * wm, al = 1;
     if (wg) { const g = onGlobe(k.gu); x += g[0] * wg; y += g[1] * wg; s += k.gl[2] * 1.8 * Math.max(.3, g[2]) * wg; al = lerp(1, clamp((g[2] - .15) * 5), wg); }
     s = Math.min(s * T.s, lerp(26, 1e4, wt)); al *= clamp((s - lerp(5.5, 2.5, wt)) / 2); if (al <= 0) continue;
     const q = place(x, y); if (q[0] < -200 || q[1] < -200 || q[0] > W + 200 || q[1] > H + 200) continue;
