@@ -13,14 +13,17 @@
 <body>
 <header>
   <h1>If oceans were rivers</h1>
-  <button id="aboutBtn" aria-expanded="false" aria-controls="about">About</button>
+  <div id="top"><button id="lookBtn" aria-expanded="false" aria-controls="look">Look</button>
+  <button id="aboutBtn" aria-expanded="false" aria-controls="about">About</button></div>
 </header>
 <main id="stage">
   <canvas id="map" tabindex="0" aria-label="World map. Drag to move or rotate, scroll or pinch to zoom."></canvas>
+  <canvas id="pulse" aria-hidden="true"></canvas>
   <p id="blurb">Every country keeps its neighbours and its coast, and gives up its size and shape. Seas narrow to rivers, and the island nations circle the rim. North is roughly up.</p>
   <details id="key" hidden><summary>Key</summary><div id="keyList"></div></details>
   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Reset view">Reset</button></div>
   <div id="tip" role="status" hidden></div>
+  <section id="look" aria-label="Look" hidden><div id="lookList"></div><div class="presets"><button id="lookCopy">Copy settings</button><button id="lookReset">Reset</button><button id="lookClose">Close</button></div></section>
   <section id="about" hidden>
     <h2>About this map</h2>
     <p>This is a redrawing of <a href="https://vividmaps.com/the-topologists-map-of-the-world/">The Topologist’s Map of the World</a>, a poster that keeps only which countries touch each other and which touch the sea. Here its borders are matched, junction by junction, to real ones, so neighbours stay joined while the map changes shape.</p>
@@ -36,6 +39,7 @@
     <p>Two joins look odd. French Guiana is part of France itself, not a colony, so France really does border Brazil and Suriname; the long strip keeps France in one piece. The United Kingdom touches France, most likely because of the Channel Tunnel, just as Singapore touches Malaysia by causeway. The poster doesn’t give its reasons, so these are our reading.</p>
     <p>Like the poster, it ignores most exclaves, such as Kaliningrad and Cabinda, and shows Kosovo, Palestine, Somaliland, Taiwan and Western Sahara separately. Overseas territories take the colour of the country that governs them. Antarctica appears only on the world map and the globe.</p>
     <p>The Alliances colouring gives each country a stripe for every listed bloc it belongs to, as checked on 24 December 2026. Hatching marks members that are suspended or whose membership is disputed. Observers, candidates and partners appear only when you point at a country. The Arab League, Gulf Cooperation Council, African Union, European Union and SADC also have mutual-defence clauses, which are not shown as defence pacts here. Some lists come from secondary sources where an official page could not be read; <a href="alliances.json">the data file</a> gives the source for each bloc.</p>
+    <p>The Relations colouring rates how the two governments on each side of a border get on, from hostile to close, as checked on 24 December 2026. These are dated judgements, not facts: about a quarter rest on an official statement about the relationship, and the rest are our reading of recent news and documents. A zigzag marks armed conflict with each other since December 2016: clashes between the two states’ forces, or one striking or fighting on the other’s territory without its consent. It pulses if that is still going on. Backing an armed group does not count. Point at a border for the reason and source; <a href="relations.json">the data file</a> has the full links.</p>
     <p>Borders: Natural Earth. Flags: flag-icons and Wikimedia Commons. <a href="https://github.com/davidnmora/if-oceans-were-rivers">Source code</a></p>
     <button id="aboutClose">Close</button>
   </section>
@@ -46,7 +50,7 @@
   </fieldset>
   <label id="scrub"><span id="from">Topology</span><input id="u" type="range" min="0" max="1000" value="0" aria-label="Morph position"><span id="to">World map</span></label>
   <fieldset id="fills"><legend>Colour</legend>
-    <button data-fill="green">Poster</button><button data-fill="cont">Continents</button><button data-fill="flags">Flags</button><button data-fill="ally">Alliances</button>
+    <button data-fill="cont">Continents</button><button data-fill="flags">Flags</button><button data-fill="ally">Alliances</button><button data-fill="rel">Relations</button>
   </fieldset>
 </footer>
 <script src="main.js"></script>

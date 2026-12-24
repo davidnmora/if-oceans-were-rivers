@@ -1,0 +1,3113 @@
+{
+ "about": "Hand-editable. Keys are country ids from data.json in alphabetical order. rating: 1 hostile, 2 tense, 3 mixed, 4 good, 5 close. conflict: armed conflict with each other since December 2016, or null.",
+ "since": 2016,
+ "pairs": {
+  "AFG-CHN": {
+   "rating": 4,
+   "reason": "China keeps an ambassador in Kabul and in 2026 sent envoys for talks and mediation, without formally recognising the Taliban government.",
+   "basis": "judgement",
+   "source": "https://www.mfa.gov.cn/eng/xw/wjbxw/202605/t20260518_11912740.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AFG-IRN": {
+   "rating": 3,
+   "reason": "Officials met in Kabul in December 2026, but water, migration and border issues persist and Iran has not formally recognised the Taliban government.",
+   "basis": "judgement",
+   "source": "https://en.mehrnews.com/news/250316/Iran-Afghanistan-officials-discuss-bilateral-ties-in-Kabul",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2023",
+    "active": false,
+    "what": "Afghan and Iranian border forces exchanged fire amid a water dispute",
+    "source": "https://www.pbs.org/newshour/amp/world/iran-taliban-exchange-heavy-gunfire-in-conflict-over-water-rights-on-afghan-border"
+   }
+  },
+  "AFG-PAK": {
+   "rating": 1,
+   "reason": "Fighting and cross-border air strikes recurred through 2026, most recently on 7–8 December, despite calls for dialogue.",
+   "basis": "judgement",
+   "source": "https://www.longwarjournal.org/archives/2026/12/taliban-and-pakistan-exchange-airstrikes-following-militant-attack-in-southwest-pakistan.php",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2017–2026",
+    "active": true,
+    "what": "Border battles since 2017; air strikes and ground fighting in 2025–2026",
+    "source": "https://www.longwarjournal.org/archives/2026/12/taliban-and-pakistan-exchange-airstrikes-following-militant-attack-in-southwest-pakistan.php"
+   }
+  },
+  "AFG-TJK": {
+   "rating": 3,
+   "reason": "Wary ties: border-security contacts continue, but Tajikistan does not recognise the Taliban government and protested a border shooting in 2026.",
+   "basis": "judgement",
+   "source": "https://www.afintl.com/en/202608145915",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2025",
+    "active": false,
+    "what": "Tajik and Taliban forces exchanged fire across the Panj river in August and October",
+    "source": "https://timesca.com/tajikistan-and-the-taliban-talking-and-fighting/"
+   }
+  },
+  "AFG-TKM": {
+   "rating": 4,
+   "reason": "Working ties in 2026 on the TAPI pipeline, trade and border security, without formal recognition of the Taliban government.",
+   "basis": "judgement",
+   "source": "https://timesca.com/afghanistan-moves-toward-joint-economic-panel-with-turkmenistan/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2022",
+    "active": false,
+    "what": "Taliban fighters and Turkmen border guards exchanged fire in January 2022",
+    "source": "https://www.rferl.org/a/turkmenistan-border-guards-skirmish-taliban/31638582.html"
+   }
+  },
+  "AFG-UZB": {
+   "rating": 4,
+   "reason": "Pragmatic trade and transit ties in 2026, with the Qosh Tepa canal's draw on the Amu Darya an unresolved concern.",
+   "basis": "judgement",
+   "source": "https://www.aljazeera.com/news/2026/12/4/where-soviet-tanks-once-rolled-uzbekistan-and-afghanistan-forge-new-ties",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AGO-COD": {
+   "rating": 4,
+   "reason": "Presidents Lourenço and Tshisekedi met in August and October 2026 on the Lobito Corridor and eastern Congo peace efforts.",
+   "basis": "judgement",
+   "source": "https://www.lejour.net/2026/08/27/rdc-angola-tshisekedi-et-lourenco-renforcent-le-partenariat-strategique-autour-du-corridor-de-lobito/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AGO-COG": {
+   "rating": 4,
+   "reason": "Normal cooperation: Angola's president attended the Congo inauguration in April 2026 and both sides discussed closer ties in July 2026.",
+   "basis": "judgement",
+   "source": "https://fr.allafrica.com/stories/202607080622.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AGO-NAM": {
+   "rating": 4,
+   "reason": "The two states held their first Bi-National Commission in Angola in October 2026 and signed several cooperation agreements.",
+   "basis": "judgement",
+   "source": "https://newsaf.cgtn.com/news/2026-10-21/Namibia-Angola-pledge-deeper-bilateral-cooperation-1Rp1ah6kaxW/p.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AGO-ZMB": {
+   "rating": 4,
+   "reason": "Angola and Zambia describe a strategic partnership, with cooperation on the Lobito Corridor and regional integration in 2026.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202605070426.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ALB-GRC": {
+   "rating": 3,
+   "reason": "NATO partners with strong economic ties, but maritime boundary and Greek-minority disputes left relations stalled in 2026.",
+   "basis": "judgement",
+   "source": "https://www.tiranatimes.com/albania-greece-no-progress-just-promises/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ALB-MKD": {
+   "rating": 5,
+   "reason": "NATO allies with a joint cooperation agenda for 2026 covering EU integration, infrastructure and security.",
+   "basis": "judgement",
+   "source": "https://ambasadat.gov.al/switzerland/en/?p=2239",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ALB-MNE": {
+   "rating": 5,
+   "reason": "NATO members that described each other as allies and partners during a 2026 ministerial visit.",
+   "basis": "official",
+   "source": "https://www.gov.me/en/article/dpm-ibrahimovic-pays-official-visit-to-tirana-montenegro-and-albania-are-not-just-neighbours-but-allies-and-partners",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ALB-XKX": {
+   "rating": 5,
+   "reason": "Deeply integrated, with intergovernmental agreements and easier border movement; both leaders pledged closer ties in 2026.",
+   "basis": "judgement",
+   "source": "https://kryeministri.rks-gov.net/en/news/kryeministri-kurti-mirepriti-kryeministrin-e-shqiperise-edi-rama/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AND-ESP": {
+   "rating": 5,
+   "reason": "Spain calls relations excellent; three agreements signed and support for Andorra's EU association in 2026.",
+   "basis": "official",
+   "source": "https://exteriores.gob.es/gl/Comunicacion/NotasPrensa/Paginas/2026_NOTAS_P/Albares-viaja-a-Andorra-en-un-momento-de-excelentes-relaciones-bilaterales.aspx",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AND-FRA": {
+   "rating": 5,
+   "reason": "France's president, Andorra's co-prince, visited in 2026 and backed its EU association agreement.",
+   "basis": "official",
+   "source": "https://www.vie-publique.fr/discours/303156-emmanuel-macron-28042026-france-andorre",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ARE-OMN": {
+   "rating": 4,
+   "reason": "Normal, cooperative ties between Gulf Cooperation Council members, with consular consultations and growing trade in 2026.",
+   "basis": "judgement",
+   "source": "https://www.mofa.gov.ae/en/mediahub/news/2026/1/30/uae-oman",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ARE-SAU": {
+   "rating": 3,
+   "reason": "Open rift over Yemen from late 2025; senior visits and new agreements since September 2026 show repair, but rivalry remains.",
+   "basis": "judgement",
+   "source": "https://www.thenationalnews.com/news/uae/2026/09/29/sheikh-mansour-saudi-arabia-visit/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ARG-BOL": {
+   "rating": 4,
+   "reason": "Milei and Paz governments are cordial; Bolivia sought Argentine cooperation and announced a 2027 meeting (December 2026).",
+   "basis": "judgement",
+   "source": "https://correodelsur.com/politica/20261214/urupabol-paz-plantea-incluir-cooperacion-de-argentina-y-anuncia-reunion-con-milei.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ARG-BRA": {
+   "rating": 2,
+   "reason": "Brazil withdrew its ambassador and downgraded ties to chargé level in 2026 over President Milei's repeated insults against Lula.",
+   "basis": "official",
+   "source": "https://www.france24.com/es/am%C3%A9rica-latina/20260805-brasil-rompe-con-argentina-la-medida-diplom%C3%A1tica-de-lula-ante-los-reiterados-insultos-de-milei",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ARG-CHL": {
+   "rating": 4,
+   "reason": "A September 2026 joint statement called ties excellent, despite friction over an Argentine decree touching the Strait of Magellan.",
+   "basis": "official",
+   "source": "https://www.meganoticias.cl/nacional/530893-kast-milei-estrecho-magallanes-tratados-soberania-chile-03-09-2026.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ARG-PRY": {
+   "rating": 4,
+   "reason": "Presidents Milei and Alliana met in Asunción in November 2026 and agreed to continue close cooperation on energy, waterway and security.",
+   "basis": "judgement",
+   "source": "https://www.infobae.com/america/agencias/2026/11/26/milei-y-alliana-acuerdan-dar-continuidad-a-excelente-relacion-entre-argentina-y-paraguay/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ARG-URY": {
+   "rating": 4,
+   "reason": "Normal working ties: foreign ministers praised the bilateral agenda in 2026 despite a short Falklands-related (Malvinas) friction.",
+   "basis": "judgement",
+   "source": "https://www.ambito.com/uruguay/y-argentina-reivindicaron-la-relacion-bilateral-nueva-york-semanas-tension-malvinas-n6326388",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ARM-AZE": {
+   "rating": 3,
+   "reason": "Trade has begun and a peace treaty was initialled in 2025, but it is unsigned and there are no diplomatic relations.",
+   "basis": "judgement",
+   "source": "https://report.az/en/foreign-politics/azerbaijani-fm-draft-peace-agreement-with-armenia-balanced",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2017–2023",
+    "active": false,
+    "what": "2020 war, 2022 border fighting and 2023 offensive in Nagorno-Karabakh",
+    "source": "https://news.un.org/en/story/2022/09/1126721"
+   }
+  },
+  "ARM-GEO": {
+   "rating": 4,
+   "reason": "Cordial relations described by both governments as a strategic partnership, with prime ministerial visits in 2026.",
+   "basis": "official",
+   "source": "https://www.primeminister.am/en/foreign-visits/item/2026/03/03/Nikol-Pashinyan-visiting-Georgia/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ARM-IRN": {
+   "rating": 4,
+   "reason": "Cooperative ties moving toward a strategic partnership in 2026, though Iran has voiced concerns about the US-backed TRIPP transit route.",
+   "basis": "judgement",
+   "source": "https://armenpress.am/en/article/1267600",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ARM-TUR": {
+   "rating": 3,
+   "reason": "Border still closed and no diplomatic relations, but normalisation talks have agreed a roadmap for opening it (December 2026).",
+   "basis": "judgement",
+   "source": "https://www.eurasiareview.com/17122026-pashinyan-roadmap-agreed-for-opening-armenian-turkish-border/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AUT-CHE": {
+   "rating": 5,
+   "reason": "Close Schengen neighbours; a Swiss state visit to Vienna in 2026 and joint Rhine flood works under treaty.",
+   "basis": "judgement",
+   "source": "https://www.bluewin.ch/en/news/parmelin-received-by-austrian-federal-president-in-vienna-li.3051800",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AUT-CZE": {
+   "rating": 5,
+   "reason": "EU and Schengen partners with routine ministerial contacts and no known serious dispute in 2026.",
+   "basis": "judgement",
+   "source": "https://mzv.gov.cz/vienna/de/nachrichten_und_ereignisse/aussenminister_der_tschechischen.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AUT-DEU": {
+   "rating": 5,
+   "reason": "EU and Schengen partners whose leaders report close cooperation, including on border controls.",
+   "basis": "judgement",
+   "source": "https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2025/07/salzburger-kanzlergespraeche-stocker-und-merz-gemeinsam-fuer-ein-starkes-europa.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AUT-HUN": {
+   "rating": 4,
+   "reason": "A 2026 reset under Hungary's new government, though disputes over asbestos quarries and special taxes remain.",
+   "basis": "judgement",
+   "source": "https://de.euronews.com/2026/05/22/magyar-in-wien-das-sind-die-streit-themen-zwischen-osterreich-und-ungarn",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AUT-ITA": {
+   "rating": 4,
+   "reason": "Cooperative EU neighbours, but Italy is suing Austria at the EU court over Brenner truck bans (2026).",
+   "basis": "judgement",
+   "source": "https://curia.europa.eu/site/upload/docs/application/pdf/2026-07/cp260111en.pdf",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AUT-LIE": {
+   "rating": 5,
+   "reason": "Close partners with open borders; Liechtenstein ministers visited Vienna in 2026.",
+   "basis": "judgement",
+   "source": "https://www.llv.li/en/news/head-of-government-deputy-sabine-monauni-to-visit-vienna-1",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AUT-SVK": {
+   "rating": 5,
+   "reason": "EU and Schengen partners; the presidents described relations as excellent in 2026.",
+   "basis": "official",
+   "source": "https://www.tasr.sk/tasr-clanok/TASR:2026051100000332",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AUT-SVN": {
+   "rating": 5,
+   "reason": "EU and Schengen partners; Slovenia raises Slovene minority rights in Carinthia, handled through normal channels.",
+   "basis": "judgement",
+   "source": "https://www.predsednica-slo.si/en/news/predsednica-pirc-musar-nestrpnosti-do-pripadnikov-slovenske-skupnosti-klice-k-odlocnem-ukrepanju-avstrijskih-oblasti",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AZE-GEO": {
+   "rating": 4,
+   "reason": "Strategic partnership with leader visits in 2026; some border sections are still being delimited through talks.",
+   "basis": "judgement",
+   "source": "https://en.apa.az/foreign-policy/fm-azerbaijan-georgia-relations-are-developing-rapidly-538283",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "AZE-IRN": {
+   "rating": 3,
+   "reason": "Wary ties: envoys were summoned in December 2026 in a row over remarks, then the two presidents spoke by phone about cooperation.",
+   "basis": "judgement",
+   "source": "https://www.azernews.az/nation/269630.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2026",
+    "active": false,
+    "what": "Drones struck Nakhchivan in March 2026; Azerbaijan blamed Iran, which denied it",
+    "source": "https://en.wikipedia.org/wiki/2026_alleged_Iranian_strikes_on_Azerbaijan"
+   }
+  },
+  "AZE-RUS": {
+   "rating": 4,
+   "reason": "Ties were repaired after the 2025 rift; Azerbaijan's president called them positive in December 2026, though they differ on Ukraine.",
+   "basis": "judgement",
+   "source": "https://www.anews.com.tr/world/2026/12/18/azerbaijani-president-says-ties-with-russia-ending-2026-on-positive-note",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "AZE-TUR": {
+   "rating": 5,
+   "reason": "Allies under the 2021 Shusha Declaration, reaffirmed in December 2026 after a brief strain in autumn 2026.",
+   "basis": "official",
+   "source": "https://report.az/en/foreign-politics/bayramov-azerbaijan-and-turkiye-to-continue-consultations-on-regional-issues",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BDI-COD": {
+   "rating": 5,
+   "reason": "Burundian troops fight alongside Congo's army under a defence agreement in December 2026, though rebels say Burundi pledged neutrality.",
+   "basis": "judgement",
+   "source": "https://www.sosmediasburundi.org/en/2026/12/23/drc-south-kivu-the-frn-pushes-back-burundian-and-congolese-forces-to-the-gates-of-burundi/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BDI-RWA": {
+   "rating": 2,
+   "reason": "Burundi has kept the land border with Rwanda shut since January 2024, and each government accuses the other of backing armed groups.",
+   "basis": "judgement",
+   "source": "https://www.sosmediasburundi.org/en/2026/01/10/security-tensions-on-the-burundi-rwanda-border-growing-concern-among-local-populations/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2020",
+    "active": false,
+    "what": "Rwanda reported an exchange of fire between soldiers on Lake Rweru, May 2020",
+    "source": "https://www.ktpress.rw/2020/05/df-reports-a-shooting-incident-on-lake-rweru-in-bugesera/"
+   }
+  },
+  "BDI-TZA": {
+   "rating": 4,
+   "reason": "Ministers met in a Joint Permanent Commission in 2026 covering defence, border patrols and trade; no known serious dispute.",
+   "basis": "judgement",
+   "source": "https://dailynews.co.tz/tanzania-and-burundi-open-a-new-chapter-in-strategic-development-cooperation/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BEL-DEU": {
+   "rating": 5,
+   "reason": "EU and NATO allies whose leaders describe close partnership and cooperation.",
+   "basis": "judgement",
+   "source": "https://www.auswaertiges-amt.de/en/aussenpolitik/laenderinformationen/belgien-node/belgium-227916",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BEL-FRA": {
+   "rating": 5,
+   "reason": "Close allies; in December 2026 they agreed a framework for cooperation on nuclear forward deterrence.",
+   "basis": "official",
+   "source": "https://www.elysee.fr/en/emmanuel-macron/2026/12/16/joint-statement-on-strengthening-franco-belgian-cooperation-on-forward-deterrence",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BEL-LUX": {
+   "rating": 5,
+   "reason": "A 2026 summit statement calls it a special partnership, within the Benelux union.",
+   "basis": "official",
+   "source": "https://diplomatie.belgium.be/en/news/joint-statement-gaichel-xiii",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BEL-NLD": {
+   "rating": 5,
+   "reason": "Benelux union partners; the 2026 Maastricht summit deepened cross-border cooperation.",
+   "basis": "official",
+   "source": "https://diplomatie.belgium.be/en/news/2026-benelux-summit-outcome-document",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BEN-BFA": {
+   "rating": 4,
+   "reason": "Benin's president visited Ouagadougou in June and December 2026 to revive ties after years of strain.",
+   "basis": "judgement",
+   "source": "https://westafricaweekly.com/benin-president-romuald-wadagni-visits-burkina-faso-to-strengthen-bilateral-cooperation/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BEN-NER": {
+   "rating": 2,
+   "reason": "Niger still keeps the border with Benin shut, although talks on reopening it began in June 2026.",
+   "basis": "judgement",
+   "source": "https://sorvatrade.com/en/actualites/2026-09-benin-niger-corridor-kamba",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BEN-NGA": {
+   "rating": 4,
+   "reason": "Benin's new president made Nigeria his first bilateral visit in June 2026, covering trade and security.",
+   "basis": "judgement",
+   "source": "https://www.channelstv.com/2026/06/02/benin-republic-president-wadagni-makes-first-official-visit-to-nigeria/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BEN-TGO": {
+   "rating": 4,
+   "reason": "The two governments pledged closer ties in June 2026 after a late-2025 rift over a fugitive coup suspect.",
+   "basis": "judgement",
+   "source": "https://www.togofirst.com/en/economic-governance/0406-19157-togo-benin-commit-to-strengthening-trade-and-investment-ties",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BFA-CIV": {
+   "rating": 2,
+   "reason": "Burkina Faso's military government accuses Côte d'Ivoire of backing destabilisation plots, which Abidjan denies; dialogue is limited.",
+   "basis": "judgement",
+   "source": "https://www.guinee360.com/07/01/2026/burkina-faso-paul-henri-damiba-accuse-dun-complot-avec-un-financement-provenant-de-la-cote-divoire/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BFA-GHA": {
+   "rating": 4,
+   "reason": "Ghana's president made a state visit to Burkina Faso in December 2026, pledging security and trade cooperation.",
+   "basis": "judgement",
+   "source": "https://nairametrics.com/2026/12/11/ghana-burkina-faso-explore-railway-and-port-partnerships-to-boost-trade/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BFA-MLI": {
+   "rating": 5,
+   "reason": "Allies in the Alliance of Sahel States confederation with a mutual-defence pact and joint force, meeting in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.washingtontimes.com/news/2026/dec/23/sahel-junta-leaders-vowing-fight-attempts-destabilize-alliance/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BFA-NER": {
+   "rating": 5,
+   "reason": "Allies in the Alliance of Sahel States confederation with a mutual-defence pact and joint force, meeting in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.washingtontimes.com/news/2026/dec/23/sahel-junta-leaders-vowing-fight-attempts-destabilize-alliance/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BFA-TGO": {
+   "rating": 4,
+   "reason": "Burkina Faso designated Togo a brother country in April 2026, with close security and trade cooperation.",
+   "basis": "judgement",
+   "source": "https://www.koaci.com/article/2026/04/04/togo/politique/togo-burkina-faso-relations-securitaire-et-economique-ibrahim-traore-reconnaissant-pour-le-soutien-de-lome_195592.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BGD-IND": {
+   "rating": 3,
+   "reason": "Ministers are engaging in 2026, but ties stay strained over Sheikh Hasina's extradition and the Ganges water treaty that expired in December.",
+   "basis": "judgement",
+   "source": "https://bdnews24.com/bangladesh/lpikhhahie",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BGD-MMR": {
+   "rating": 3,
+   "reason": "Relations continue, with disputes over Rohingya repatriation and spillover from fighting in Rakhine along the border in 2026.",
+   "basis": "judgement",
+   "source": "https://bdnews24.com/bangladesh/pvcdwxshrp",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BGR-GRC": {
+   "rating": 5,
+   "reason": "EU, Schengen and NATO partners building joint transport and energy corridors.",
+   "basis": "judgement",
+   "source": "https://www.mtc.government.bg/en/category/1/bulgaria-greece-and-romania-accelerate-development-transport-axis-between-aegean-and-black-seas",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BGR-MKD": {
+   "rating": 3,
+   "reason": "NATO allies in open dispute in 2026 over minority rights, identity and Bulgaria's block on North Macedonia's EU talks.",
+   "basis": "judgement",
+   "source": "https://www.novinite.com/view_news.php?id=242143",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BGR-ROU": {
+   "rating": 5,
+   "reason": "EU, Schengen and NATO partners with joint plans for new Danube crossings.",
+   "basis": "judgement",
+   "source": "https://www.mtc.government.bg/en/category/1/bulgaria-greece-and-romania-accelerate-development-transport-axis-between-aegean-and-black-seas",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BGR-SRB": {
+   "rating": 4,
+   "reason": "Normal relations; Bulgaria ties support for Serbia's EU bid to good-neighbourly conduct, including treatment of its minority.",
+   "basis": "judgement",
+   "source": "https://euagenda.eu/news/949402",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BGR-TUR": {
+   "rating": 5,
+   "reason": "NATO allies with close trade and border cooperation, agreeing a new freight crossing in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.anews.com.tr/turkey/2026/12/01/turkiye-bulgaria-agree-to-open-new-freight-border-crossing-to-ease-congestion",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BIH-HRV": {
+   "rating": 3,
+   "reason": "Croatia backs Bosnia and Herzegovina's EU path but presses disputed demands, including electoral law changes (2026).",
+   "basis": "judgement",
+   "source": "https://n1info.rs/region/andrej-plenkovic-spisak-zahteva-za-ulazak-u-eu/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BIH-MNE": {
+   "rating": 4,
+   "reason": "Ordinary cordial neighbours on a shared EU path, with no known serious dispute in 2026.",
+   "basis": "judgement",
+   "source": "https://www.gov.me/en/article/ibrahimovic-kos-continued-strong-support-for-montenegros-eu-integration-visit-of-commissioner-kos-reinforces-european-perspective",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "BIH-SRB": {
+   "rating": 3,
+   "reason": "Close economic and social ties, but the foreign ministries clashed openly in September 2026.",
+   "basis": "official",
+   "source": "https://mfa.gov.rs/en/press-service/statements/statement-ministry-foreign-affairs-14",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BLR-LTU": {
+   "rating": 2,
+   "reason": "Sanctions, smuggling-balloon incursions and migrant pressure keep relations tense despite limited contacts in 2026.",
+   "basis": "judgement",
+   "source": "https://www.lrt.lt/en/news-in-english/19/3147125/lithuania-must-maintain-diplomatic-contacts-with-belarus-foreign-minister-says",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BLR-LVA": {
+   "rating": 2,
+   "reason": "Latvia accuses Belarus of steering migrants across the border and extended reinforced security there in December 2026.",
+   "basis": "judgement",
+   "source": "https://brusselssignal.eu/2026/12/poland-all-but-halts-illegal-crossings-from-belarus-as-pressure-shifts-to-latvia/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BLR-POL": {
+   "rating": 2,
+   "reason": "A cautious thaw began in 2026, but the fortified border, sanctions and security rift remain.",
+   "basis": "judgement",
+   "source": "https://notesfrompoland.com/2026/09/23/poland-and-belarus-seek-thaw-in-relations-as-foreign-ministers-meet-for-first-time-in-a-decade/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BLR-RUS": {
+   "rating": 5,
+   "reason": "Union State allies with a mutual-security treaty and continuing integration (2026).",
+   "basis": "official",
+   "source": "https://polotsk.vitebsk-region.gov.by/en/economy/international-cooperation/item/17658-lukashenko-putin-talk-one-on-one-before-supreme-state-council-session",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BLR-UKR": {
+   "rating": 2,
+   "reason": "Ukraine calls Belarus an accomplice in Russia's war (December 2026); the two have not fought each other directly.",
+   "basis": "official",
+   "source": "https://kyivindependent.com/tag/belarus/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BLZ-GTM": {
+   "rating": 3,
+   "reason": "Sarstoon River incidents and protests in late 2026 amid the pending ICJ territorial case; OAS-hosted talks are set for January 2027.",
+   "basis": "judgement",
+   "source": "https://belizelivenews.com/2026/12/11/belize-and-guatemala-invited-to-the-table-in-january-after-tense-weeks-at-the-border/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BLZ-MEX": {
+   "rating": 4,
+   "reason": "Cordial neighbours holding cross-border economic and security cooperation meetings in 2026.",
+   "basis": "judgement",
+   "source": "https://www.pressoffice.gov.bz/belize-and-mexico-meet-on-economic-cooperation-to-strengthen-ties/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BOL-BRA": {
+   "rating": 4,
+   "reason": "Lula and Paz signed cooperation accords in March 2026 and agreed in December on reciprocal visits in 2027.",
+   "basis": "judgement",
+   "source": "https://correiodoestado.com.br/politica/2026/12/05/presidente-da-bolivia-diz-que-teve-reuniao-com-lula-e-destaca-parceria-comercial-com-brasil.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BOL-CHL": {
+   "rating": 4,
+   "reason": "Moving to restore ambassador-level ties: political consultations resumed in November 2026; Bolivia's sea claim remains a difference.",
+   "basis": "judgement",
+   "source": "https://eju.tv/2026/11/bolivia-y-chile-avanzan-hacia-la-normalizacion-diplomatica-con-una-agenda-de-ocho-puntos/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BOL-PER": {
+   "rating": 4,
+   "reason": "Presidents held the seventh binational cabinet in Lima in November 2026, deepening trade, port and security cooperation.",
+   "basis": "official",
+   "source": "https://correodelsur.com/politica/20261127/fujimori-y-paz-encabezan-en-lima-el-septimo-gabinete-binacional-entre-peru-y-bolivia.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BOL-PRY": {
+   "rating": 4,
+   "reason": "Cooperating under the relaunched Urupabol group, which signed a joint declaration on the waterway and trade in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.latintimes.com/urupabol-summit-targets-paraguay-parana-waterway-bolivias-atlantic-export-route-602677",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BRA-COL": {
+   "rating": 4,
+   "reason": "Despite ideological differences, Presidents De la Espriella and Lula said in October 2026 the countries need each other.",
+   "basis": "official",
+   "source": "https://www.presidencia.gov.co/prensa/Paginas/Presidente-De-La-Espriella-se-refirio-al-triunfo-de-Lula-Da-Silva-y-dijo-261026.aspx",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BRA-GUF": {
+   "rating": 4,
+   "reason": "France and Brazil signed a roadmap for cooperation on the French Guiana border in July 2026 and eased visas for Brazilians.",
+   "basis": "judgement",
+   "source": "https://www.peyiguyane.com/actualites/la-france-et-le-bresil-signent-une-feuille-de-route-pour-renforcer-leur-cooperation-transfrontaliere-sur-l-oyapock-1782995926",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BRA-GUY": {
+   "rating": 4,
+   "reason": "Cordial ties: Guyana's president pledged continued close collaboration after Lula's October 2026 re-election.",
+   "basis": "judgement",
+   "source": "https://guyanachronicle.com/2026/10/26/president-ali-pledges-continued-collaboration-following-lulas-historic-win/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BRA-PER": {
+   "rating": 4,
+   "reason": "Peru congratulated Lula in October 2026 and reaffirmed the two countries' strategic alliance.",
+   "basis": "official",
+   "source": "https://elperuano.pe/noticia/307594-presidenta-fujimori-felicita-a-lula-da-silva-por-su-reeleccion-y-ratifica-alianza-estrategica-entre-peru-y-brasil",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BRA-PRY": {
+   "rating": 4,
+   "reason": "Negotiating Itaipú tariff and Annex C in December 2026; a 2025 spying scandal strained ties but talks have resumed.",
+   "basis": "judgement",
+   "source": "https://www.infobae.com/america/america-latina/2026/12/17/brasil-y-paraguay-acordaron-extender-las-negociaciones-por-la-tarifa-de-la-energia-de-la-represa-de-itaipu/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BRA-SUR": {
+   "rating": 4,
+   "reason": "Suriname's president made an official visit to Brazil in May 2026 and signed 13 cooperation agreements.",
+   "basis": "official",
+   "source": "https://agenciabrasil.ebc.com.br/en/internacional/noticia/2026-05/brazil-suriname-negotiate-trade-expansion-agreement",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BRA-URY": {
+   "rating": 4,
+   "reason": "Close Mercosur partners; Brazil objected in December 2026 to members' separate trade deals, without a wider bilateral rift.",
+   "basis": "judgement",
+   "source": "https://en.mercopress.com/2026/12/04/mercosur-summit-opens-in-montevideo-with-lula-and-milei-at-the-same-table",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BRA-VEN": {
+   "rating": 4,
+   "reason": "Ties are recovering: a December 2026 joint declaration relaunched trade talks; debt is unsettled and Brazil has no ambassador yet.",
+   "basis": "judgement",
+   "source": "https://venezuelanalysis.com/news/brazil-and-venezuela-to-boost-trade-relations-security-cooperation/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BRN-MYS": {
+   "rating": 4,
+   "reason": "The leaders held their 27th annual consultation in August 2026, covering defence and land boundary work.",
+   "basis": "judgement",
+   "source": "https://www.nst.com.my/amp/news/nation/2026/08/1516581/malaysia-brunei-deepen-military-ties-through-more-training-exchanges",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BTN-CHN": {
+   "rating": 3,
+   "reason": "No formal diplomatic relations and an unsettled boundary, though boundary talks advanced in 2026.",
+   "basis": "judgement",
+   "source": "https://www.mfa.gov.cn/eng/xw/wjbxw/202610/t20261015_12041061.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BTN-IND": {
+   "rating": 5,
+   "reason": "Deep treaty-based partnership with an open border and close development and security ties, reaffirmed by leaders in 2026.",
+   "basis": "official",
+   "source": "https://www.mea.gov.in/Portal/ForeignRelation/India-Bhutan-0726.pdf",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "BWA-NAM": {
+   "rating": 4,
+   "reason": "A Bi-National Commission in October 2025 produced eight new cooperation instruments.",
+   "basis": "official",
+   "source": "https://nbcnews.na/index.php/node/113183",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BWA-ZAF": {
+   "rating": 4,
+   "reason": "A May 2026 Bi-National Commission affirmed close ties while tasking ministers to settle Botswana's farm import restrictions.",
+   "basis": "judgement",
+   "source": "https://www.farmersweekly.co.za/agri-news/south-africa/sa-seeks-stronger-agri-cooperation-with-botswana-amid-trade-tensions/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BWA-ZMB": {
+   "rating": 4,
+   "reason": "The two states formalised the Kazungula Bridge Authority in 2026 and Botswana's president attended Zambia's inauguration.",
+   "basis": "judgement",
+   "source": "https://www.lusakatimes.com/2026/09/01/ndaitwah-boko-arrive-for-hh-inauguration/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "BWA-ZWE": {
+   "rating": 4,
+   "reason": "A Bi-National Commission in Harare in April 2026 produced agreements including on defence, police and immigration.",
+   "basis": "official",
+   "source": "https://www.gov.bw/president-boko-5th-session-botswana-and-zimbabwe-bi-national-commission",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CAF-CMR": {
+   "rating": 4,
+   "reason": "A 2025 defence pact and local talks frame ties, despite an August 2026 border incident and a long-running boundary grievance.",
+   "basis": "judgement",
+   "source": "https://www.radiondekeluka.org/103874-consensus-a-la-frontiere-centrafrique-cameroun-apres-un-incident-entre-les-militaires",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CAF-COD": {
+   "rating": 4,
+   "reason": "The two states signed security accords in May 2026 and military training and intelligence memoranda in August 2026.",
+   "basis": "judgement",
+   "source": "https://fr.allafrica.com/stories/202608240252.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CAF-COG": {
+   "rating": 4,
+   "reason": "Leaders attended each other's 2026 inaugurations and the states are coordinating the return of Central African refugees.",
+   "basis": "judgement",
+   "source": "https://lengosongo.cf/2026/10/20/bangui-et-brazzaville-accelerent-les-preparatifs-du-retour-des-refugies-centrafricains/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CAF-SDN": {
+   "rating": 3,
+   "reason": "The Central African Republic and Sudan's border saw a closure and reopening in 2026, with armed spillover and unease over Central African ties to the UAE.",
+   "basis": "judgement",
+   "source": "https://www.radiotamazuj.org/en/news/article/central-african-republic-reopens-um-dafouq-border-to-sudanese",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CAF-SSD": {
+   "rating": 4,
+   "reason": "The Central African Republic and South Sudan have border security and road cooperation agreements and no known serious dispute.",
+   "basis": "judgement",
+   "source": "https://www.eyeradio.org/south-sudan-car-sign-deal-for-1249-kilometer-road-to-boost-trade-and-regional-links/",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "CAF-TCD": {
+   "rating": 2,
+   "reason": "Chad summoned the Central African Republic's ambassador in October 2026 over a cross-border operation that it says left Chadian soldiers dead or wounded.",
+   "basis": "judgement",
+   "source": "https://streamlinefeed.co.ke/news/chad-protests-central-african-republic-military-operation-amid-disputed-border-incursion-claims",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2021–2026",
+    "active": true,
+    "what": "Border clash in 2021; Central African operation hit Chadian troops in October 2026",
+    "source": "https://streamlinefeed.co.ke/news/chad-protests-central-african-republic-military-operation-amid-disputed-border-incursion-claims"
+   }
+  },
+  "CAN-USA": {
+   "rating": 3,
+   "reason": "Allies in a serious trade war: 50% US tariffs, Canadian counter-tariffs and a further January 2027 threat, with talks ongoing.",
+   "basis": "judgement",
+   "source": "https://thehub.ca/2026/12/07/canada-u-s-aim-for-tariff-deal-by-g20-summit-as-questions-mount-over-auto-sectors-viability/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHE-DEU": {
+   "rating": 5,
+   "reason": "Both governments describe close, good-neighbourly relations; high-level consultations in 2026.",
+   "basis": "official",
+   "source": "https://www.auswaertiges-amt.de/en/aussenpolitik/laenderinformationen/schweiz-node/switzerland/218712",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHE-FRA": {
+   "rating": 5,
+   "reason": "Schengen neighbours with regular dialogue in 2026; talks continue on shared waters.",
+   "basis": "judgement",
+   "source": "https://www.eda.admin.ch/en/newnsb/1vzaUqVfBEQqw2kIZBnV2",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CHE-ITA": {
+   "rating": 4,
+   "reason": "Italy recalled its ambassador in 2026 over the Crans-Montana fire case; he returned in April and ties are mending.",
+   "basis": "judgement",
+   "source": "https://www.swissinfo.ch/eng/various/luca-sabbatucci-is-italys-new-ambassador-to-switzerland/91863798",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "CHE-LIE": {
+   "rating": 5,
+   "reason": "Switzerland calls ties excellent: shared customs and currency area with open borders.",
+   "basis": "official",
+   "source": "https://www.eda.admin.ch/en/bilateral-relations-switzerland-liechtenstein",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHL-PER": {
+   "rating": 4,
+   "reason": "Both governments seek closer ties: political consultations in October 2026 prepared a binational cabinet due in 2027.",
+   "basis": "judgement",
+   "source": "https://www.emol.com/noticias/Internacional/2026/10/22/1214939/chile-peru-reunion-consulta-politica.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-IND": {
+   "rating": 3,
+   "reason": "Ties are warming, with a Xi visit to India in 2026, but the border is disputed and military face-offs continue.",
+   "basis": "judgement",
+   "source": "https://www.aljazeera.com/news/2026/10/27/india-china-border-face-offs-test-modi-six-years-after-deadly-clash",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2020–2022",
+    "active": false,
+    "what": "Deadly Galwan clash in 2020 and a Tawang scuffle in 2022",
+    "source": "https://www.dawn.com/news/1726149"
+   }
+  },
+  "CHN-KAZ": {
+   "rating": 4,
+   "reason": "Both describe a permanent comprehensive strategic partnership, reaffirmed by the presidents in July 2026.",
+   "basis": "official",
+   "source": "https://www.mfa.gov.cn/eng/xw/zyxw/202607/t20260716_11984340.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-KGZ": {
+   "rating": 4,
+   "reason": "Signed a treaty of permanent good-neighbourliness and friendship during Xi's state visit in August 2026.",
+   "basis": "official",
+   "source": "https://www.mfa.gov.cn/eng/xw/zyxw/202608/t20260828_12012162.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-LAO": {
+   "rating": 4,
+   "reason": "Close party and economic ties, upgraded to an 'all-weather community with a shared future' in June 2026.",
+   "basis": "official",
+   "source": "https://www.mfa.gov.cn/eng/gjhdq_665435/2675_665437/2727_663458/2729_663462/202606/t20260608_11939180.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CHN-MMR": {
+   "rating": 4,
+   "reason": "Myanmar's president made a state visit to China in June 2026 and both pledged deeper cooperation.",
+   "basis": "official",
+   "source": "https://www.mfa.gov.cn/eng/xw/zyxw/202606/t20260616_11946708.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-MNG": {
+   "rating": 4,
+   "reason": "Cordial comprehensive strategic partnership, restated in a joint communique in June 2026.",
+   "basis": "official",
+   "source": "https://www.mfa.gov.cn/eng/wjbzhd/202606/t20260615_11944462.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-NPL": {
+   "rating": 4,
+   "reason": "Normal cordial relations; Nepal objected in 2026 to China–India trade through the disputed Lipulekh pass.",
+   "basis": "judgement",
+   "source": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/08/06/india-china-begin-trade-through-lipulekh-pass-despite-nepals-territorial-objections",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CHN-PAK": {
+   "rating": 5,
+   "reason": "Self-described all-weather strategic partners with deep security and economic ties, reaffirmed in a May 2026 joint statement.",
+   "basis": "official",
+   "source": "https://mofa.gov.pk/press-releases/joint-statement-between-the-peoples-republic-of-china-and-the-islamic-republic-of-pakistan-may-26-2026",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-PRK": {
+   "rating": 5,
+   "reason": "Allied under a 1961 mutual assistance treaty; Xi visited Pyongyang in June 2026 and both marked the treaty in July.",
+   "basis": "official",
+   "source": "https://www.mfa.gov.cn/eng/xw/zyxw/202607/t20260713_11980494.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-RUS": {
+   "rating": 5,
+   "reason": "Close strategic partners that pledged deeper security and foreign policy cooperation in December 2026.",
+   "basis": "official",
+   "source": "https://aljazeera.com/news/2026/12/8/china-and-russia-pledge-closer-security-ties-at-beijing-talks",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-TJK": {
+   "rating": 4,
+   "reason": "Signed a treaty of permanent good-neighbourliness and friendship in Beijing in May 2026.",
+   "basis": "official",
+   "source": "https://www.mfa.gov.cn/eng/xw/zyxw/202605/t20260512_11909301.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CHN-VNM": {
+   "rating": 3,
+   "reason": "Close party and trade ties, including a state visit in April 2026, alongside a live South China Sea dispute with protests in 2026.",
+   "basis": "judgement",
+   "source": "https://en.qdnd.vn/vietnam-s-seas-and-islands/viet-nam-resolutely-opposes-lodges-serious-diplomatic-representation-over-illegal-reclamation-construction-activities-in-hoang-sa-594568",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CIV-GHA": {
+   "rating": 4,
+   "reason": "The two presidents deepened cocoa cooperation at a June 2026 summit in Abidjan.",
+   "basis": "judgement",
+   "source": "https://www.financialafrik.com/en/2026/06/18/cocoa-abidjan-and-accra-stand-united-against-markets/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CIV-GIN": {
+   "rating": 4,
+   "reason": "Guinea's president made a state visit to Abidjan in September 2026 and both sides described ties as solid.",
+   "basis": "judgement",
+   "source": "https://www.koaci.com/article/2026/09/14/cote-divoire/politique/cote-divoire-alassane-ouattara-les-liens-entre-la-cote-divoire-et-la-guinee-sont-solides-lintegralite-des-echanges-avec-mamadi-doumbouya_200487.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CIV-LBR": {
+   "rating": 4,
+   "reason": "Normal cordial ties, with presidential contacts and border-town cooperation in 2026.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202607010291.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CIV-MLI": {
+   "rating": 3,
+   "reason": "Ties are thawing, with intelligence talks in October 2026, after years of mistrust and Mali's break with ECOWAS.",
+   "basis": "judgement",
+   "source": "https://apanews.net/mali-cote-divoire-revive-security-ties-amid-terror-threat/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CMR-COG": {
+   "rating": 4,
+   "reason": "Ordinary relations between two members of the Central African economic bloc, with no known dispute in 2026.",
+   "basis": "judgement",
+   "source": "https://www.alwihdainfo.com/integration-en-zone-cemac-le-cameroun-et-le-congo-sont-la-locomotive-a73317/",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "CMR-GAB": {
+   "rating": 4,
+   "reason": "Gabon sent an envoy to strengthen ties in 2026 and the neighbours cooperate on roads and security.",
+   "basis": "judgement",
+   "source": "https://www.cameroon-tribune.cm/articles/11456/fr/details_2",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CMR-GNQ": {
+   "rating": 3,
+   "reason": "Border friction persists, with Equatorial Guinea expelling Cameroonians in 2026, alongside cooperation including a gas project.",
+   "basis": "judgement",
+   "source": "https://seasonmedia.net/guinee-equatoriale-les-arrestations-et-expulsions-des-etrangers-reprennent/",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": {
+    "years": "2020",
+    "active": false,
+    "what": "Troop skirmishes on the disputed border left several soldiers wounded",
+    "source": "https://www.voanews.com/a/africa_cameroon-equatorial-guinea-agree-demarcate-border-after-skirmishes/6190806.html"
+   }
+  },
+  "CMR-NGA": {
+   "rating": 4,
+   "reason": "The two states signed a defence memorandum on their southern border in June 2026.",
+   "basis": "official",
+   "source": "https://mindef.gov.cm/en/blog/cameroon-nigeria-deepen-defence-ties/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CMR-TCD": {
+   "rating": 4,
+   "reason": "The neighbours signed a defence partnership in 2025 and reaffirmed security cooperation in 2026.",
+   "basis": "judgement",
+   "source": "https://fr.allafrica.com/stories/202509250583.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "COD-COG": {
+   "rating": 4,
+   "reason": "A deadly river clash in August 2026 was followed by an October presidential meeting that restored calm and promised compensation.",
+   "basis": "judgement",
+   "source": "https://elite-news.net/2026/10/04/tshisekedi-et-sassou-nguesso-a-brazzaville-apaisement-apres-l-incident-de-makotipoko-et-reaffirmation-d-une-fraternite-entre-un-meme-peuple",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2026",
+    "active": false,
+    "what": "Army clash on the Congo River near Makotipoko on 28 August 2026",
+    "source": "https://www.africa-insight.org/en/article/drc-and-congo-brazzaville-move-to-de-escalate-congo-river-border-clash"
+   }
+  },
+  "COD-RWA": {
+   "rating": 1,
+   "reason": "Congo accuses Rwanda of attacking with M23-led rebels and Rwanda accuses Congo of arming the FDLR, despite the 2025 Washington Accords.",
+   "basis": "judgement",
+   "source": "https://www.criticalthreats.org/briefs/congo-war-security-review",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2018–2026",
+    "active": true,
+    "what": "Army clash in 2018; Rwandan forces fighting in eastern Congo with M23-led rebels",
+    "source": "https://www.aljazeera.com/news/2025/12/9/drc-accuses-rwanda-of-peace-deal-violations-as-m23-advances-in-the-east"
+   }
+  },
+  "COD-SSD": {
+   "rating": 3,
+   "reason": "South Sudanese soldiers were reported raiding and abducting civilians in Congo's Ituri province in 2026; official ties continue.",
+   "basis": "judgement",
+   "source": "https://www.ebuteli.org/publications/rapports/accalmie-des-combats-record-d-enlevements-les-civils-demeurent-cibles-de-la-violence-dans-l-est-du-congo",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "COD-TZA": {
+   "rating": 4,
+   "reason": "Tshisekedi visited Tanzania in August 2026 and both sides agreed to deepen trade, transport, mining and security ties.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202608190103.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "COD-UGA": {
+   "rating": 3,
+   "reason": "Ugandan troops operate with Congo against the ADF, but Kinshasa protested the Ugandan army chief's threats in November 2026.",
+   "basis": "judgement",
+   "source": "https://www.france24.com/en/africa/20261127-uganda-withdraw-troops-dr-congo-town-after-army-chief-threat-row",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2018",
+    "active": false,
+    "what": "Ugandan and Congolese navies exchanged fire on Lake Edward",
+    "source": "https://www.africanews.com/amp/2018/07/07/one-killed-three-wounded-after-clashes-near-congo-uganda-border/"
+   }
+  },
+  "COD-ZMB": {
+   "rating": 4,
+   "reason": "Presidents met in November 2026 to advance energy, mining and transport projects and border demarcation.",
+   "basis": "judgement",
+   "source": "https://www.lusakatimes.com/2026/11/29/hichilema-tshisekedi-agree-to-fast-track-joint-energy-mining-and-transport-projects/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2020",
+    "active": false,
+    "what": "Zambian and Congolese soldiers clashed over disputed border villages",
+    "source": "https://www.thecitizen.co.tz/tanzania/news/international/dr-congo-zambia-begin-talks-to-end-deadly-border-row-2714336"
+   }
+  },
+  "COG-GAB": {
+   "rating": 4,
+   "reason": "Congo's president made a multi-day visit to Gabon in July 2026, touring projects with his counterpart.",
+   "basis": "judgement",
+   "source": "https://fr.allafrica.com/stories/202607270471.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "COL-ECU": {
+   "rating": 4,
+   "reason": "After a 2026 trade and border crisis, the new Colombian government is restoring ties; its foreign minister visited Quito in December.",
+   "basis": "judgement",
+   "source": "https://www.prensa-latina.cu/2026/12/22/presidente-de-ecuador-recibe-al-canciller-de-colombia-en-quito",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "COL-PAN": {
+   "rating": 4,
+   "reason": "Cordial ties: Panama reopened a consulate in Montería in 2026 and both cooperate on security in the Darién.",
+   "basis": "judgement",
+   "source": "https://www.panamaamerica.com.pa/sociedad/mulino-reabrira-consulado-de-panama-en-monteria-tras-solicitud-abelardo-de-la-espriella",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "COL-PER": {
+   "rating": 4,
+   "reason": "Both governments reaffirmed a strategic relationship in October 2026; the Santa Rosa island question is handled by dialogue.",
+   "basis": "judgement",
+   "source": "https://cancilleria.gov.co/sala-de-prensa/noticias/colombia-y-peru-acuerdan-reactivar-el-gabinete-binacional-hacia-una-agenda-estrategica-y-orientada-resultados",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "COL-VEN": {
+   "rating": 4,
+   "reason": "Pragmatic cooperation despite political differences: a gas memorandum and prisoner pardons in December 2026; border violence persists.",
+   "basis": "judgement",
+   "source": "https://colombiaone.com/2026/12/15/venezuela-pardons-colombian-prisoners/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CRI-NIC": {
+   "rating": 3,
+   "reason": "Trade and border dealings continue, but there are no ambassadors since 2018 and attacks on Nicaraguan exiles remain an issue.",
+   "basis": "judgement",
+   "source": "https://forbescentroamerica.com/2026/06/17/costa-rica-apuesta-por-relacion-comercial-con-nicaragua-pese-a-controversia-diplomatica/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CRI-PAN": {
+   "rating": 3,
+   "reason": "Friendly states with a live trade dispute before the WTO; Panama suspended planned electricity sales to Costa Rica in 2026.",
+   "basis": "judgement",
+   "source": "https://ticotimes.net/2026/08/06/costa-rica-panama-trade-dispute-proposal",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "CZE-DEU": {
+   "rating": 5,
+   "reason": "Germany describes relations as very close; Czech premier visited Berlin in 2026.",
+   "basis": "official",
+   "source": "https://www.auswaertiges-amt.de/en/aussenpolitik/laenderinformationen/tschechischerepublik-node/czech-republic-219976",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CZE-POL": {
+   "rating": 5,
+   "reason": "Governments held joint consultations in Warsaw in 2026 and stressed strong relations.",
+   "basis": "judgement",
+   "source": "https://www.gov.pl/web/primeminister/consultations-of-the-polish-and-czech-governments2",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "CZE-SVK": {
+   "rating": 5,
+   "reason": "Joint government sessions resumed in 2026 with a memorandum on deeper cooperation.",
+   "basis": "official",
+   "source": "https://uv.gov.cz/en/media-centrum/aktualne/prime-minister-babis-in-bratislava-we-will-resume-the-joint-meetings-of-the-czech-and-slovak-governments-224960/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "DEU-DNK": {
+   "rating": 5,
+   "reason": "EU and NATO allies with a joint action plan and stated good-neighbourly relations.",
+   "basis": "official",
+   "source": "https://www.auswaertiges-amt.de/en/aussenpolitik/laenderinformationen/daenemark-node/denmark-227924",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "DEU-FRA": {
+   "rating": 5,
+   "reason": "Treaty allies; a Franco-German ministerial council in July 2026 expanded defence cooperation.",
+   "basis": "official",
+   "source": "https://www.bundesregierung.de/breg-en/news/pc-franco-german-council-2447606",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "DEU-LUX": {
+   "rating": 4,
+   "reason": "Close EU partners, but Luxembourg formally complained about German border checks (2025–2026).",
+   "basis": "judgement",
+   "source": "https://www.osw.waw.pl/en/publikacje/analyses/2026-05-04/germany-plans-to-lift-permanent-border-controls-luxembourg",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "DEU-NLD": {
+   "rating": 5,
+   "reason": "EU and NATO allies with very close cooperation; leaders met in Berlin in 2026.",
+   "basis": "official",
+   "source": "https://www.auswaertiges-amt.de/en/aussenpolitik/germany-netherlands-bilateral-227968",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "DEU-POL": {
+   "rating": 4,
+   "reason": "Allies with a 2026 defence agreement, but Poland's president presses war reparations and both run border checks.",
+   "basis": "judgement",
+   "source": "https://notesfrompoland.com/2026/06/17/poland-and-germany-sign-defence-cooperation-agreement/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "DJI-ERI": {
+   "rating": 3,
+   "reason": "Djibouti and Eritrea agreed to normalise relations in 2018, but their territorial dispute is unresolved and ties remain cool.",
+   "basis": "judgement",
+   "source": "https://bti-project.org/en/reports/country-report/DJI",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "DJI-ETH": {
+   "rating": 4,
+   "reason": "Djibouti and Ethiopia have close trade and transport ties, and Ethiopia's prime minister visited in September 2026.",
+   "basis": "judgement",
+   "source": "https://www.gcs.gov.et/en/2026/09/24/prime-minister-abiy-ahmed-arrived-in-djibouti/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "DJI-SOL": {
+   "rating": 2,
+   "reason": "Djibouti closed Somaliland's liaison office in January 2026 over Israel's recognition; Somaliland recalled its envoy and banned Air Djibouti.",
+   "basis": "judgement",
+   "source": "https://www.somaliguardian.com/news/somalia-news/somaliland-bans-air-djibouti-amid-escalating-diplomatic-row/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "DOM-HTI": {
+   "rating": 3,
+   "reason": "Foreign ministers pledged cooperation in September 2026, amid mass Dominican deportations and a militarised border.",
+   "basis": "judgement",
+   "source": "https://www.latintimes.com/dominican-republic-haiti-pledge-closer-border-ties-what-that-actually-means-deportations-hit-598988",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "DZA-LBY": {
+   "rating": 4,
+   "reason": "Working ties with Libya, including a 2026 three-way business forum and power-grid plan, despite friction with Haftar's camp.",
+   "basis": "judgement",
+   "source": "https://libyaherald.com/2026/12/establishment-of-the-tunisian-algerian-libyan-business-forum-announced-in-tunis",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "DZA-MAR": {
+   "rating": 1,
+   "reason": "Algeria severed diplomatic relations with Morocco in 2021 and the land border remains closed.",
+   "basis": "judgement",
+   "source": "https://www.thenationalnews.com/news/mena/2025/07/30/moroccos-king-commits-to-sincere-dialogue-with-algeria/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "DZA-MLI": {
+   "rating": 3,
+   "reason": "Ambassadors returned and airspace reopened in July 2026 after a 15-month rift, but underlying mistrust remains.",
+   "basis": "judgement",
+   "source": "https://www.tsa-algerie.com/lalgerie-et-le-mali-retablissent-leurs-relations-diplomatiques-et-aeriennes/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2025",
+    "active": false,
+    "what": "Algeria shot down a Malian military drone near the border in April 2025",
+    "source": "https://www.yahoo.com/news/algeria-says-downed-drone-near-235500782.html"
+   }
+  },
+  "DZA-MRT": {
+   "rating": 4,
+   "reason": "A joint commission in April 2026 signed many cooperation agreements, including on security.",
+   "basis": "official",
+   "source": "https://www.aps.dz/en/algeria/national-news/mnolpk60-algeria-mauritania-sign-several-bilateral-agreements-at-20th-grand-joint-cooperation-committee",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "DZA-NER": {
+   "rating": 4,
+   "reason": "Ties were restored in February 2026 and Algeria has since sent troops to Niger at Niamey's side.",
+   "basis": "judgement",
+   "source": "https://www.thenationalnews.com/news/mena/2026/12/17/algeria-president-says-niger-deployment-is-for-countrys-self-defence/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "DZA-SAH": {
+   "rating": 5,
+   "reason": "Algeria recognises the Sahrawi Republic and is the main backer and host of the Polisario government.",
+   "basis": "judgement",
+   "source": "https://english.aawsat.com/node/3858001",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "DZA-TUN": {
+   "rating": 4,
+   "reason": "Close working ties, with energy and electricity cooperation talks in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.nessma.tv/en/tunisia/actu/tunisia-and-algeria-strengthen-energy-cooperation/610270",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ECU-PER": {
+   "rating": 4,
+   "reason": "Presidents held a binational cabinet in Lima in October 2026 and agreed to deepen security cooperation.",
+   "basis": "official",
+   "source": "https://elperuano.pe/noticia/307241-peru-y-ecuador-reafirman-una-alianza-de-paz-integracion-y-desarrollo-para-enfrentar-retos-comunes",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "EGY-ISR": {
+   "rating": 3,
+   "reason": "Peace treaty and leader call in December 2026, but ties remain cool, with disputes over Gaza and troop levels in Sinai.",
+   "basis": "judgement",
+   "source": "https://www.newarab.com/news/eisenkot-holds-talks-sisi-egypt-israel-ties-gaza-war",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2024",
+    "active": false,
+    "what": "Egyptian and Israeli troops exchanged fire at Rafah; an Egyptian soldier was killed",
+    "source": "https://www.aljazeera.com/news/2024/5/27/shooting-between-egyptian-israeli-personnel-near-rafah-kills-one-egyptian"
+   }
+  },
+  "EGY-LBY": {
+   "rating": 3,
+   "reason": "Nine agreements signed with the Tripoli government in November 2026, alongside a live dispute over Mediterranean maritime boundaries.",
+   "basis": "judgement",
+   "source": "https://www.thenationalnews.com/news/mena/2026/11/19/libyan-prime-minister-arrives-in-cairo-for-talks-amid-maritime-dispute/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2017",
+    "active": false,
+    "what": "Egyptian air strikes on Derna and Jufra, condemned by Libya's Presidency Council",
+    "source": "https://www.libyaherald.com/2017/05/jufra-airbase-attacked-by-egyptian-planes-as-presidency-council-condemns-derna-bombing/"
+   }
+  },
+  "EGY-PSE": {
+   "rating": 4,
+   "reason": "Egypt backs the Palestinian Authority; the two presidents met in Cairo in September 2026 to coordinate on Gaza and the West Bank.",
+   "basis": "judgement",
+   "source": "https://english.wafa.ps/Pages/Details/174776",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "EGY-SDN": {
+   "rating": 4,
+   "reason": "Egypt openly backs Sudan's army-led government, with leaders meeting in 2026; the Halayib border dispute is dormant.",
+   "basis": "judgement",
+   "source": "https://sis.gov.eg/en/media-center/news/sisi-reaffirms-egypt-s-full-support-for-sudan/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ERI-ETH": {
+   "rating": 1,
+   "reason": "Eritrea cut all diplomatic ties with Ethiopia on 1 October 2026 after Ethiopia closed its embassy and expelled Eritrean diplomats.",
+   "basis": "official",
+   "source": "https://english.news.cn/20261002/987f71cfd8f844c7a1db696d84fb1fa7/c.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2026",
+    "active": true,
+    "what": "Reported Ethiopian drone strikes on Eritrean troops in Tigray, then shelling at Badme",
+    "source": "https://www.france24.com/en/live-news/20261008-ethiopia-drones-hit-eritrean-troops-in-tigray"
+   }
+  },
+  "ERI-SDN": {
+   "rating": 4,
+   "reason": "Eritrea closely backs Sudan's army-led government, with repeated leader visits in 2026, though without a known defence treaty.",
+   "basis": "judgement",
+   "source": "https://hornreview.org/2026/10/06/afwerki-calls-for-non-interference-in-sudan-as-eritrean-soldiers-continue-fighting-for-saf/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ESP-FRA": {
+   "rating": 5,
+   "reason": "France made a state visit to Spain in September 2026; close EU and NATO partners.",
+   "basis": "official",
+   "source": "https://www.elysee.fr/en/emmanuel-macron/2026/09/30/state-visit-to-spain",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ESP-PRT": {
+   "rating": 5,
+   "reason": "The 2026 Luso-Spanish summit signed 12 cooperation instruments.",
+   "basis": "official",
+   "source": "https://portugal.gov.pt/en/gc25/communication/news/portugal-and-spain-sign-12-cooperation-agreements",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "EST-LVA": {
+   "rating": 5,
+   "reason": "EU, Schengen and NATO allies whose foreign ministers declared themselves united on security in 2026.",
+   "basis": "official",
+   "source": "https://www.mfa.gov.lv/en/article/foreign-minister-discusses-security-priorities-her-estonian-counterpart-ahead-nato-summit",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "EST-RUS": {
+   "rating": 2,
+   "reason": "Estonia closed its land crossings with Russia in late 2026, citing sabotage and security threats.",
+   "basis": "judgement",
+   "source": "https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ETH-KEN": {
+   "rating": 4,
+   "reason": "Ethiopia and Kenya signed a new defence cooperation agreement in 2025 and have normal cordial relations.",
+   "basis": "judgement",
+   "source": "https://www.ena.et/web/eng/w/eng_7395506",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ETH-SDN": {
+   "rating": 2,
+   "reason": "Sudan recalled its ambassador in 2026, accuses Ethiopia of drone attacks and aiding the RSF, and shut part of the border; Ethiopia denies it.",
+   "basis": "judgement",
+   "source": "https://www.aljazeera.com/news/2026/12/24/ethiopias-abiy-warns-sudans-paramilitary-rsf-to-stay-away-from-border",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2020–2022",
+    "active": false,
+    "what": "Army clashes and shelling in the disputed al-Fashaga borderland",
+    "source": "https://www.aljazeera.com/news/2022/6/29/sudans-military-strikes-disputed-region-bordering-ethiopia"
+   }
+  },
+  "ETH-SOL": {
+   "rating": 4,
+   "reason": "Somaliland's president affirmed close ties with Ethiopia in October 2026; Ethiopia keeps a mission in Hargeisa without formally recognising Somaliland.",
+   "basis": "judgement",
+   "source": "https://www.hiiraan.com/politics4/2026/Oct/206541/somaliland_president_backs_ethiopia_amid_rising_horn_of_africa_tensions.aspx",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ETH-SOM": {
+   "rating": 3,
+   "reason": "Ethiopia's and Somalia's leaders met in December 2026, but frictions persist over Ethiopian troops' conduct in Baidoa and regional alignments.",
+   "basis": "judgement",
+   "source": "https://davidshinn.blogspot.com/2026/12/the-resurgence-of-somali-ethiopian.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2024–2025",
+    "active": false,
+    "what": "Ethiopian forces fought Somali government forces in Doolow and Gedo",
+    "source": "https://web.mfa.gov.so/the-federal-government-of-somalia-condemns-the-blatant-aggression-by-ethiopian-forces-in-doolow/"
+   }
+  },
+  "ETH-SSD": {
+   "rating": 4,
+   "reason": "Ethiopia and South Sudan have normal working relations, with ministers meeting on Nile cooperation in December 2026.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202612110120.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "FIN-NOR": {
+   "rating": 5,
+   "reason": "Nordic and NATO allies that agreed in November 2026 to work towards a common defence agreement.",
+   "basis": "official",
+   "source": "https://www.thestar.com.my/news/world/2026/11/12/nordic-countries-to-work-towards-common-defence-deal-norway-says",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "FIN-RUS": {
+   "rating": 2,
+   "reason": "The land border has been shut since 2023 over migrant pressure Finland blames on Russia; still closed in 2026.",
+   "basis": "official",
+   "source": "https://valtioneuvosto.fi/en/-/1410869/finland-s-eastern-border-to-remain-closed-until-further-notice-2",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "FIN-SWE": {
+   "rating": 5,
+   "reason": "EU, Nordic and NATO allies with deep and expanding defence cooperation (2026).",
+   "basis": "official",
+   "source": "https://www.thestar.com.my/news/world/2026/11/12/nordic-countries-to-work-towards-common-defence-deal-norway-says",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "FRA-GBR": {
+   "rating": 5,
+   "reason": "Defence allies with nuclear coordination and a 2026 three-year deal on Channel crossings.",
+   "basis": "official",
+   "source": "https://www.elysee.fr/en/emmanuel-macron/2026/11/10/uk-france-nuclear-steering-group-advances-progress-under-northwood-declaration",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "FRA-ITA": {
+   "rating": 5,
+   "reason": "A June 2026 summit reaffirmed the Quirinal Treaty and widened defence cooperation.",
+   "basis": "official",
+   "source": "https://www.elysee.fr/en/emmanuel-macron/2026/06/25/franco-italian-joint-statement",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "FRA-LUX": {
+   "rating": 5,
+   "reason": "France describes ties as close and excellent (2026); cross-border issues are handled jointly.",
+   "basis": "official",
+   "source": "https://www.diplomatie.gouv.fr/en/information-by-country/luxembourg/france-and-luxembourg",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "FRA-MCO": {
+   "rating": 5,
+   "reason": "Treaty-based close ties, marked by a 2025 state visit and joint cooperation commission.",
+   "basis": "official",
+   "source": "https://www.diplomatie.gouv.fr/en/information-by-country/monaco/france-and-monaco",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "GAB-GNQ": {
+   "rating": 4,
+   "reason": "A July 2026 agreement sets out implementing the 2025 ICJ ruling for Equatorial Guinea, with an African Union envoy assisting.",
+   "basis": "judgement",
+   "source": "https://riotimesonline.com/gabon-equatorial-guinea-islets-au-mediation",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GBR-IRL": {
+   "rating": 5,
+   "reason": "Common Travel Area neighbours; the 2026 UK-Ireland summit deepened security and economic cooperation.",
+   "basis": "official",
+   "source": "https://www.gov.uk/government/news/statement-between-prime-minister-keir-starmer-and-taoiseach-micheal-martin-in-cork-13-march-2026",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "GEO-RUS": {
+   "rating": 1,
+   "reason": "No diplomatic relations since 2008 and restoration not on the agenda, though trade and limited talks continue (2026).",
+   "basis": "official",
+   "source": "https://en.apa.az/cis-countries/galuzin-restoration-of-diplomatic-relations-between-russia-and-georgia-is-not-on-agenda-542985",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GEO-TUR": {
+   "rating": 4,
+   "reason": "Strategic partnership with close trade and transport ties; leaders met in April and September 2026.",
+   "basis": "judgement",
+   "source": "https://1tv.ge/lang/en/news/pm-irakli-kobakhidze-georgia-and-turkeys-strategic-partnership-is-strong-we-are-committed-to-further-enhancing-cooperation/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "GHA-TGO": {
+   "rating": 4,
+   "reason": "Ordinary ties; a maritime boundary dispute has been before the international sea tribunal since 2026.",
+   "basis": "judgement",
+   "source": "https://www.itlos.org/en/main/cases/list-of-cases/dispute-concerning-the-delimitation-of-their-maritime-boundary-between-ghana-and-togo-in-the-gulf-of-guinea-ghana/togo/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GIN-GNB": {
+   "rating": 4,
+   "reason": "Relations were relaunched in April 2026, with a joint commission announced and a presidential visit in November.",
+   "basis": "judgement",
+   "source": "https://fr.allafrica.com/stories/202604240160.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GIN-LBR": {
+   "rating": 3,
+   "reason": "A 2026 border dispute with Guinean troop incursions remains unresolved, though both joined talks and a joint survey.",
+   "basis": "judgement",
+   "source": "https://frontpageafricaonline.com/liberia-at-sorlumba-a-fragile-peace-papers-over-an-unresolved-border-crisis/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GIN-MLI": {
+   "rating": 4,
+   "reason": "Friendly ties, with 2026 transit agreements giving landlocked Mali another route to the sea.",
+   "basis": "judgement",
+   "source": "https://fr.allafrica.com/stories/202602020438.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GIN-SEN": {
+   "rating": 4,
+   "reason": "Normal ties; Guinea's parliament backed ratifying a border delimitation treaty in December 2026.",
+   "basis": "judgement",
+   "source": "https://guineenews.org/2026/12/02/frontiere-guinee-senegal-les-deputes-autorisent-la-ratification-du-traite-de-delimitation/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GIN-SLE": {
+   "rating": 3,
+   "reason": "The Yenga border dispute flared in 2026; a crossing reopened in June and a joint survey was agreed in November.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202611200399.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GMB-SEN": {
+   "rating": 4,
+   "reason": "Close ordinary ties, with new agreements signed at a joint presidential council in June 2026.",
+   "basis": "judgement",
+   "source": "https://gambiana.com/the-gambia-senegal-sign-new-agreements-to-deepen-cooperation/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GNB-SEN": {
+   "rating": 4,
+   "reason": "Senegal is the ECOWAS facilitator for Guinea-Bissau's transition and the two cooperate on border security.",
+   "basis": "judgement",
+   "source": "https://www.thestar.com.my/news/world/2026/08/07/senegal-begins-ecowas-facilitation-mission-in-guinea-bissau",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GRC-MKD": {
+   "rating": 3,
+   "reason": "NATO allies cooperating on energy and trade, with a live dispute over use of the country's name under the Prespa Agreement.",
+   "basis": "judgement",
+   "source": "https://www.tovima.com/politics/greek-fm-reiterates-support-for-north-macedonias-european-path/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GRC-TUR": {
+   "rating": 3,
+   "reason": "NATO members at odds over maritime zones; high-level contacts were reported frozen in August 2026.",
+   "basis": "judgement",
+   "source": "https://www.turkiyetoday.com/region/greece-wont-discuss-anything-with-turkiye-beyond-maritime-boundaries-mitsotakis-3226710",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GTM-HND": {
+   "rating": 4,
+   "reason": "Cordial ties: Presidents Arévalo and Asfura met in May 2026 to strengthen trade and security cooperation.",
+   "basis": "judgement",
+   "source": "https://proceso.hn/presidente-asfura-y-su-homologo-de-guatemala-fortalecen-la-cooperacion-bilateral-entre-ambas-naciones/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GTM-MEX": {
+   "rating": 4,
+   "reason": "Cooperative ties on security, migration and rail links since a 2025 police incursion, for which Mexico apologised.",
+   "basis": "judgement",
+   "source": "https://www.razon.com.mx/mexico/2025/06/25/mexico-y-guatemala-revisan-temas-de-seguridad-y-respeto-a-soberania-tras-incidente-en-chiapas/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GTM-SLV": {
+   "rating": 4,
+   "reason": "Normal cooperative ties; a 2026–2028 bilateral cooperation programme was agreed in August 2026.",
+   "basis": "judgement",
+   "source": "https://diario.elmundo.sv/politica/el-salvador-y-guatemala-acuerdan-siete-proyectos-conjuntos",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GUF-SUR": {
+   "rating": 4,
+   "reason": "France and Suriname cooperate on the Maroni River; the 2021 border protocol still awaits Surinamese ratification.",
+   "basis": "judgement",
+   "source": "https://sr.diplomatie.gouv.fr/fr/mission-franco-surinamaise-sur-le-fleuve-maroni-les-23-et-24-juin-2026-declaration-conjointe",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "GUY-SUR": {
+   "rating": 3,
+   "reason": "Suriname protested in December 2026 over Guyana's president visiting troops in the disputed New River (Tigri) area.",
+   "basis": "judgement",
+   "source": "https://demerarawaves.com/2026/12/14/suriname-demands-guyanese-troop-removal-from-new-river-triangle-calls-for-urgent-border-talks/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "GUY-VEN": {
+   "rating": 2,
+   "reason": "Serious live dispute over Essequibo: Venezuela rejects the ICJ's jurisdiction as a ruling nears, and Guyana refuses bilateral talks.",
+   "basis": "judgement",
+   "source": "https://www.france24.com/en/live-news/20260924-guyana-urges-venezuela-at-un-to-respect-icj-s-ruling-on-essequibo-region",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "HND-NIC": {
+   "rating": 4,
+   "reason": "President Asfura's government has kept working ties with Managua, avoiding criticism and naming an ambassador in 2026.",
+   "basis": "judgement",
+   "source": "https://www.infobae.com/honduras/2026/03/17/gobierno-de-honduras-designa-nuevos-embajadores-en-chile-y-nicaragua/",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "HND-SLV": {
+   "rating": 3,
+   "reason": "Cordial in tone, but the Conejo Island sovereignty dispute flared in July 2026 with a diplomatic note and a Honduran flag ceremony.",
+   "basis": "judgement",
+   "source": "https://www.latribuna.hn/2026/07/20/bukele-sobre-isla-conejo-solo-un-tonto-atacaria-un-pueblo-hermano-por-una-piedra/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "HRV-HUN": {
+   "rating": 4,
+   "reason": "EU and NATO partners seeking a fresh start in 2026, with the long-running MOL-INA energy dispute still unresolved.",
+   "basis": "judgement",
+   "source": "https://telex.hu/english/2026/09/01/magyar-says-hungary-ready-to-talk-about-ina-and-mol-with-croatia",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "HRV-MNE": {
+   "rating": 3,
+   "reason": "Both are NATO members, but in late 2026 Croatia is blocking parts of Montenegro's EU talks over the Prevlaka border and other disputes.",
+   "basis": "judgement",
+   "source": "https://www.euronews.com/2026/11/23/croatia-steps-up-pressure-on-montenegro-over-border-dispute-as-eu-accession-deadline-looms",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "HRV-SRB": {
+   "rating": 3,
+   "reason": "Wary relations: Croatia sets EU-path conditions over war legacy and minorities; protest notes traded in October 2026.",
+   "basis": "judgement",
+   "source": "https://n1info.rs/region/andrej-plenkovic-spisak-zahteva-za-ulazak-u-eu/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "HRV-SVN": {
+   "rating": 5,
+   "reason": "EU and Schengen partners; leaders reported a good-neighbourly atmosphere in 2026 despite old open issues.",
+   "basis": "judgement",
+   "source": "https://www.gov.si/en/news/2026-10-07-prime-minister-janez-jansa-demographics-must-be-one-of-the-key-topics-for-the-future-of-europe/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "HUN-ROU": {
+   "rating": 5,
+   "reason": "EU, Schengen and NATO partners; the new Hungarian premier was invited to Bucharest in 2026.",
+   "basis": "judgement",
+   "source": "https://www.romania-insider.com/bolojan-magyar-phone-call-april-2026",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "HUN-SRB": {
+   "rating": 4,
+   "reason": "Cooperative neighbours; Hungary's prime minister pledged support to Serbia's election winners in October 2026.",
+   "basis": "judgement",
+   "source": "https://www.telegraf.rs/english/4421171-peter-magyar-i-spoke-with-leaders-of-student-list-i-assured-them-of-hungarys-support",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "HUN-SVK": {
+   "rating": 3,
+   "reason": "EU allies who cooperate on energy, but openly dispute the Beneš decrees and Hungarian minority rights (2026).",
+   "basis": "judgement",
+   "source": "https://www.tasr.sk/tasr-clanok/TASR:2026060400000502",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "HUN-SVN": {
+   "rating": 5,
+   "reason": "EU and Schengen partners; Slovenia reports strong cooperation and lifted border checks in 2026.",
+   "basis": "official",
+   "source": "https://www.gov.si/en/news/2026-07-31-slovenia-and-hungary-share-many-interests-with-a-particular-focus-on-the-two-national-communities/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "HUN-UKR": {
+   "rating": 3,
+   "reason": "A reset in November 2026 after years of hostility; differences remain over the pace of EU accession and military aid.",
+   "basis": "judgement",
+   "source": "https://www.euronews.com/2026/11/25/peter-magyar-and-volodymyr-zelenskyy-open-new-chapter-in-ukraine-hungary-relations",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "IDN-MYS": {
+   "rating": 4,
+   "reason": "Leaders met in March 2026; the Ambalat maritime claim is handled through talks on possible joint development.",
+   "basis": "judgement",
+   "source": "https://en.antaranews.com/news/410082/indonesian-president-prabowo-welcomes-malaysian-pm-anwar-in-jakarta",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "IDN-PNG": {
+   "rating": 4,
+   "reason": "Cordial ties, with joint border committee work and growing defence cooperation in 2026.",
+   "basis": "judgement",
+   "source": "https://en.antaranews.com/news/424172/indonesia-papua-new-guinea-plan-ministerial-talks-to-deepen-ties",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "IDN-TLS": {
+   "rating": 4,
+   "reason": "Cordial ties, with an investment treaty signed in October 2026; a few land boundary segments remain to be settled.",
+   "basis": "judgement",
+   "source": "https://en.antaranews.com/news/435829/indonesia-timor-leste-seal-investment-treaty-to-expand-economic-ties",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "IND-MMR": {
+   "rating": 4,
+   "reason": "Working relations: Myanmar's president visited India in mid-2026 for talks on security, trade and connectivity.",
+   "basis": "judgement",
+   "source": "https://www.aljazeera.com/news/2026/6/1/indian-pm-modi-meets-myanmar-military-govt-leader-in-new-delhi",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "IND-NPL": {
+   "rating": 3,
+   "reason": "Open border and active cooperation, including a 2026 prime ministerial visit, alongside a live dispute over Lipulekh and Kalapani.",
+   "basis": "judgement",
+   "source": "https://kathmandupost.com/national/2026/11/24/longstanding-disputes-set-aside-progress-on-development-projects-and-economic-aid",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "IND-PAK": {
+   "rating": 2,
+   "reason": "Dialogue suspended since the 2025 fighting; each accuses the other of backing armed violence, and envoys were summoned in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.aljazeera.com/news/2026/12/20/pakistan-and-india-summon-diplomats-over-border-incident",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2017–2025",
+    "active": false,
+    "what": "Line of Control shelling from 2017 and four days of strikes and shelling in May 2025",
+    "source": "https://www.euaa.europa.eu/pakistan-country-focus/222-relations-india"
+   }
+  },
+  "IRN-IRQ": {
+   "rating": 3,
+   "reason": "Close political and trade ties, but Iranian strikes inside Iraq and border closures strain relations in 2026.",
+   "basis": "judgement",
+   "source": "https://www.iranintl.com/en/202612221255",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2018–2026",
+    "active": true,
+    "what": "Iranian missile and drone strikes on Kurdish opposition camps in Iraqi Kurdistan",
+    "source": "https://thenewregion.com/posts/7381"
+   }
+  },
+  "IRN-PAK": {
+   "rating": 4,
+   "reason": "Cordial working ties, with a leaders' meeting in Tehran and foreign minister contacts in December 2026; border violence persists.",
+   "basis": "judgement",
+   "source": "https://aa.com.tr/en/middle-east/pakistan-iran-agree-to-deepen-bilateral-cooperation-discuss-regional-developments/4148104",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2024",
+    "active": false,
+    "what": "Iran and Pakistan struck each other's territory in January 2024",
+    "source": "https://press.un.org/en/2024/sgsm22110.doc.htm"
+   }
+  },
+  "IRN-TKM": {
+   "rating": 4,
+   "reason": "Normal working relations, with trade, energy and diplomatic talks in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.trend.az/casia/turkmenistan/4259231.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "IRN-TUR": {
+   "rating": 3,
+   "reason": "Diplomatic contacts continue, but relations are wary after missiles from Iran were intercepted over Turkey in March 2026; Iran denied firing.",
+   "basis": "judgement",
+   "source": "https://en.yenisafak.com/world/turkish-foreign-minister-meets-iranian-counterpart-araghchi-on-sidelines-of-doha-forum-3726378",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "IRQ-JOR": {
+   "rating": 4,
+   "reason": "Normal cooperation on trade, energy and transport, with a joint committee meeting in Baghdad in December 2026.",
+   "basis": "judgement",
+   "source": "https://petra.gov.jo/en/news/jordan-iraq-discuss-transport-ties-economic-integration",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "IRQ-KWT": {
+   "rating": 3,
+   "reason": "Iraq's prime minister visited in December 2026, but the maritime boundary dispute and Kuwaiti protests over attacks from Iraq remain.",
+   "basis": "judgement",
+   "source": "https://enablingpeace.org/ishm571/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "IRQ-SAU": {
+   "rating": 2,
+   "reason": "Serious rift in 2026: Saudi Arabia reports drone attacks launched from Iraq, and Iraq condemned Saudi air strikes on its territory.",
+   "basis": "judgement",
+   "source": "https://www.thenationalnews.com/news/mena/2026/12/16/iraqs-counter-terrorism-service-seizes-six-iranian-made-hadid-110-drones/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2026",
+    "active": true,
+    "what": "Saudi air strikes on armed groups in Iraq, July 2026; Iraq protested",
+    "source": "https://www.aljazeera.com/news/2026/7/29/iraq-calls-saudi-us-attacks-flagrant-violation-of-sovereignty"
+   }
+  },
+  "IRQ-SYR": {
+   "rating": 4,
+   "reason": "Iraq's prime minister visited Damascus in October 2026; border crossings have reopened and oil and trade cooperation is growing.",
+   "basis": "judgement",
+   "source": "https://www.aljazeera.com/news/2026/10/28/iraqi-pm-ali-al-zaidi-meets-ahmed-al-sharaa-in-historic-syria-visit",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "IRQ-TUR": {
+   "rating": 3,
+   "reason": "Active cooperation on trade, water and security, alongside live issues over water, the PKK and Turkish forces in Iraq (2026).",
+   "basis": "judgement",
+   "source": "https://www.turkishminute.com/2026/12/08/erdogan-urges-iraqs-federal-and-kurdish-governments-to-ease-tensions/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2017–2026",
+    "active": false,
+    "what": "Turkish air and ground operations against the PKK in northern Iraq",
+    "source": "https://cptik.org/reports-1"
+   }
+  },
+  "ISR-JOR": {
+   "rating": 3,
+   "reason": "Peace treaty; foreign ministers spoke in December 2026 for the first time since 2023, but serious disagreements over Palestinians remain.",
+   "basis": "judgement",
+   "source": "https://www.france24.com/en/middle-east/20261213-new-israel-fm-vows-to-address-palestinian-suffering-and-restore-diplomatic-relations",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ISR-LBN": {
+   "rating": 1,
+   "reason": "No diplomatic relations; Israeli strikes and troops in southern Lebanon continue despite US-mediated talks and a June 2026 framework.",
+   "basis": "judgement",
+   "source": "https://news.un.org/en/story/2026/12/1169034",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2019–2026",
+    "active": true,
+    "what": "War and strikes, including 2024 and 2026; Israeli forces hold parts of south Lebanon",
+    "source": "https://www.aljazeera.com/news/2026/12/19/two-killed-by-israeli-strike-on-southern-lebanon-as-un-peacekeepers-to-exit"
+   }
+  },
+  "ISR-PSE": {
+   "rating": 1,
+   "reason": "Conflict continues despite the 2025 Gaza ceasefire, with sharp disputes at the UN over Gaza and West Bank settlements (December 2026).",
+   "basis": "judgement",
+   "source": "https://news.un.org/en/story/2026/12/1169019",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2017–2026",
+    "active": true,
+    "what": "Gaza war and strikes, and military operations in the West Bank",
+    "source": "https://news.un.org/en/story/2026/12/1169019"
+   }
+  },
+  "ISR-SYR": {
+   "rating": 1,
+   "reason": "No diplomatic relations and Israeli forces remain inside southern Syria; Israel agreed in December 2026 to resume talks.",
+   "basis": "judgement",
+   "source": "https://www.usnews.com/news/world/articles/2026-12-23/israel-open-to-syria-dialogue-israeli-pm-says-after-meeting-trump",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2017–2026",
+    "active": true,
+    "what": "Israeli air strikes and incursions; forces positioned inside southern Syria",
+    "source": "https://news.un.org/en/story/2026/12/1169019"
+   }
+  },
+  "ITA-SMR": {
+   "rating": 5,
+   "reason": "Close integration; Italy welcomed San Marino's EU association agreement in 2026.",
+   "basis": "judgement",
+   "source": "https://www.esteri.it/en/sala_stampa/archivionotizie/comunicati/2026/07/accordo-di-associazione-ue-san-marino-litalia-accoglie-con-favore-il-via-libera-del-consiglio-dellunione-europea/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ITA-SVN": {
+   "rating": 5,
+   "reason": "Slovenia calls relations excellent (2026), though it wants Italy's border checks lifted.",
+   "basis": "official",
+   "source": "https://www.gov.si/en/news/2026-09-15-minister-kajzer-slovenia-and-italy-share-many-common-interests/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ITA-VAT": {
+   "rating": 5,
+   "reason": "Treaty-based ties under the Lateran agreements, with annual bilateral talks in 2026.",
+   "basis": "official",
+   "source": "https://www.esteri.it/en/sala_stampa/archivionotizie/retediplomatica/2026/02/santa-sede-anniversario-dei-patti-lateranensi/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "JOR-PSE": {
+   "rating": 4,
+   "reason": "Close and supportive political ties, with regular ministerial meetings and Jordanian backing for a Palestinian state (2026).",
+   "basis": "judgement",
+   "source": "https://www.arabnews.com/node/2655834/middle-east",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "JOR-SAU": {
+   "rating": 4,
+   "reason": "Warm relations; Jordan's crown prince visited Riyadh in November 2026 and affirmed full solidarity.",
+   "basis": "judgement",
+   "source": "https://petra.gov.jo/en/news/crown-prince-meets-with-saudi-crown-prince-in-riyadh",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "JOR-SYR": {
+   "rating": 3,
+   "reason": "Leaders met in December 2026 and a joint security committee was agreed, after Syria condemned Jordanian air strikes in October.",
+   "basis": "judgement",
+   "source": "https://sana.sy/en/politics/2365775/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2023–2026",
+    "active": true,
+    "what": "Jordanian air strikes in southern Syria; Syria condemned the October 2026 strikes",
+    "source": "https://english.enabbaladi.net/archives/2026/10/syria-condemns-jordanian-strikes-plans-joint-security-panel/"
+   }
+  },
+  "KAZ-KGZ": {
+   "rating": 5,
+   "reason": "Allies under a 2024 treaty and fellow members of the CSTO and Eurasian Economic Union, reaffirmed in 2026.",
+   "basis": "official",
+   "source": "https://www.gov.kz/memleket/entities/mfa/press/news/details/1161357?lang=en",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "KAZ-RUS": {
+   "rating": 5,
+   "reason": "Treaty allies; both presidents reaffirmed the alliance and strategic partnership in December 2026.",
+   "basis": "official",
+   "source": "https://aa.com.tr/ru/%D0%BF%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0/%D0%BF%D1%83%D1%82%D0%B8%D0%BD-%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE-%D0%BA%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B5-%D0%BE%D1%82%D0%BD%D0%BE%D1%88%D0%B5%D0%BD%D0%B8%D1%8F-%D1%83%D1%81%D0%BF%D0%B5%D1%88%D0%BD%D0%BE-%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D0%B2%D0%B0%D1%8E%D1%82%D1%81%D1%8F-%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8-%D0%BF%D0%BE-%D0%B2%D1%81%D0%B5%D0%BC-%D0%BD%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC/4167770",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "KAZ-TKM": {
+   "rating": 4,
+   "reason": "Cordial strategic partnership, with the presidents meeting on joint projects in October 2026.",
+   "basis": "judgement",
+   "source": "https://www.trend.az/casia/kazakhstan/4232565.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "KAZ-UZB": {
+   "rating": 5,
+   "reason": "Allies under a treaty on allied relations ratified in 2024, with no serious live dispute.",
+   "basis": "official",
+   "source": "https://daryo.uz/2024/05/21/kazakhstan-ratifies-treaty-with-uzbekistan-to-strengthen-allied-relations/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "KEN-SOM": {
+   "rating": 3,
+   "reason": "Kenya and Somalia agreed new border posts in December 2026, but Somalia's parliament speaker then accused Kenya of backing Al-Shabaab.",
+   "basis": "judgement",
+   "source": "https://www.the-star.co.ke/news/2026-12-18-somalia-speaker-warns-kenya-uae-as-regional-diplomatic-tensions-deepen",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "KEN-SSD": {
+   "rating": 4,
+   "reason": "Kenya's and South Sudan's presidents met in Nairobi in 2026 and affirmed strong ties; the Ilemi border question is handled calmly.",
+   "basis": "judgement",
+   "source": "https://eyeradio.org/kiir-ruto-discuss-trade-investment-and-2026-elections/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "KEN-TZA": {
+   "rating": 4,
+   "reason": "Ruto's May 2026 state visit pledged trade and rail cooperation, despite friction over Tanzanian treatment of Kenyans and trader curbs.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202605050270.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "KEN-UGA": {
+   "rating": 4,
+   "reason": "Kenya and Uganda are East African Community partners who agreed in October 2026 to remove remaining trade barriers.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202610150313.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "KGZ-TJK": {
+   "rating": 4,
+   "reason": "Border treaty signed in 2025 and crossings reopened; the presidents met in December 2026 as trust is rebuilt.",
+   "basis": "judgement",
+   "source": "https://jamestown.org/kyrgyzstan-and-tajikistan-reach-historic-border-delimitation-agreement/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2019–2022",
+    "active": false,
+    "what": "Armed border clashes, heaviest in April 2021 and September 2022",
+    "source": "https://www.aljazeera.com/news/2022/9/16/kyrgyzstan-reports-heavy-fighting-with-tajikistan"
+   }
+  },
+  "KGZ-UZB": {
+   "rating": 5,
+   "reason": "Signed a treaty on allied relations in July 2026, with no serious live dispute.",
+   "basis": "official",
+   "source": "https://daryo.uz/en/2026/07/30/uzbekistan-kyrgyzstan-deepen-strategic-partnership-with-alliance-treaty/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "KHM-LAO": {
+   "rating": 4,
+   "reason": "Cordial ties with state visits in 2026 and continuing border demarcation.",
+   "basis": "judgement",
+   "source": "https://vps.akp.gov.kh/post/detail/361509",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "KHM-THA": {
+   "rating": 2,
+   "reason": "A December 2025 ceasefire holds, but the border stays closed, neither side has an ambassador in the other, and disputes remain.",
+   "basis": "judgement",
+   "source": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/24/anutin-rules-out-early-reopening-of-thai-cambodian-border-checkpoints",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2025–2026",
+    "active": false,
+    "what": "Heavy border fighting in 2025; isolated fire incidents in early 2026",
+    "source": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/02/24/thai-army-says-exchanged-fire-with-cambodia-at-border"
+   }
+  },
+  "KHM-VNM": {
+   "rating": 4,
+   "reason": "Cordial ties with several top-level visits and new cooperation agreements in 2026.",
+   "basis": "judgement",
+   "source": "https://en.baochinhphu.vn/general-secretary-to-lam-holds-summit-meeting-samdech-techo-hun-sen-in-phnom-penh-111260206152124763.htm",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "KOR-PRK": {
+   "rating": 1,
+   "reason": "North Korea treats the South as a hostile state; mines it planted injured South Korean soldiers in the DMZ in September 2026.",
+   "basis": "official",
+   "source": "https://www.koreatimes.co.kr/southkorea/defense/20260930/un-command-says-armistice-agreement-violation-occurred-over-dmz-mine-blast",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2020–2026",
+    "active": true,
+    "what": "DMZ gunfire in 2020; mines wounded Southern troops in September 2026, which the North denies laying",
+    "source": "https://www.koreajoongangdaily.com/korea/south-korea-clears-dmz-minefield-after-investigation-finds-north-korea-behind-blast-that-wounded-three-soldiers/12905558"
+   }
+  },
+  "KWT-SAU": {
+   "rating": 5,
+   "reason": "Gulf Cooperation Council allies with joint defence planning; Saudi Arabia backed Kuwait against attacks in December 2026.",
+   "basis": "judgement",
+   "source": "https://english.aawsat.com/gulf/5352655-saudi-arabia-condemns-iranian-attacks-kuwait",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "LAO-MMR": {
+   "rating": 4,
+   "reason": "Cordial ties; Myanmar's president made a state visit to Laos in July 2026.",
+   "basis": "judgement",
+   "source": "https://kpl.gov.la/En/detail.aspx?id=101961",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "LAO-THA": {
+   "rating": 4,
+   "reason": "Cordial ties, marked by a Thai royal state visit to Laos in 2026; fuel transit controls in 2025 drew a Thai apology.",
+   "basis": "judgement",
+   "source": "https://asianews.network/lao-thai-relations-strengthened-through-royal-state-visit-to-laos/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "LAO-VNM": {
+   "rating": 5,
+   "reason": "Treaty-based 'special relationship' with deep political and security ties, reaffirmed by state visits in 2026.",
+   "basis": "official",
+   "source": "https://mofa.gov.vn/web/ministry-of-foreign-affairs/detail/chi-tiet/top-leaders-of-vietnam-and-laos-hold-talks-in-vientiane-58762-177.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "LBN-SYR": {
+   "rating": 4,
+   "reason": "Relations rebuilding in 2026 through official visits and prisoner transfers; detainee and border issues are being handled by talks.",
+   "basis": "judgement",
+   "source": "https://www.newarab.com/news/lebanon-syria-make-significant-progress-addressing-issues",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2025",
+    "active": false,
+    "what": "Syrian and Lebanese armies exchanged fire on the border; ceasefire 17 March 2025",
+    "source": "https://www.aljazeera.com/features/2025/3/24/lebanon-syria-border-clashes-reflect-new-realities-on-the-ground"
+   }
+  },
+  "LBR-SLE": {
+   "rating": 4,
+   "reason": "Cooperative ties, with joint police patrols and a joint border post in 2026.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202608260352.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "LBY-NER": {
+   "rating": 3,
+   "reason": "Niger signed security deals with both rival Libyan camps in 2026; Tripoli has accused Niamey over a handover to the east.",
+   "basis": "judgement",
+   "source": "https://www.africanews.com/2026/11/04/niger-signs-cooperation-deal-with-military-leader-in-eastern-libya/",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "LBY-SDN": {
+   "rating": 3,
+   "reason": "Libya's Tripoli government backed Sudan's unity in November 2026, but Sudan's army accuses eastern Libyan forces of helping supply the RSF.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202611130080.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "LBY-TCD": {
+   "rating": 4,
+   "reason": "Chad cooperates with eastern Libyan forces on border security, including a joint force.",
+   "basis": "judgement",
+   "source": "https://middle-east-online.com/en/saddam-haftar-chads-president-seek-closer-security-cooperation",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "LBY-TUN": {
+   "rating": 4,
+   "reason": "Working ties with a November 2026 cooperation protocol, despite recurrent border-crossing frictions and expulsions.",
+   "basis": "judgement",
+   "source": "https://businessnews.com.tn/2026/11/12/tunisie-libye-un-proces-verbal-signe-pour-renforcer-la-cooperation-bilaterale/1428440/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "LSO-ZAF": {
+   "rating": 4,
+   "reason": "Ties run through a Bi-National Commission; a Lesotho lawmaker's land claim on South Africa is not government policy.",
+   "basis": "judgement",
+   "source": "https://dirco.gov.za/opening-remarks-by-president-cyril-ramaphosa-on-the-occasion-of-the-second-session-of-the-lesotho-south-africa-bi-national-commission-23-april-2025/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "LTU-LVA": {
+   "rating": 5,
+   "reason": "EU and NATO allies; Lithuania called Latvia a close friend in December 2026 despite secondary-migration strains.",
+   "basis": "judgement",
+   "source": "https://www.lrt.lt/en/news-in-english/19/3140069/lithuanian-president-rejects-tighter-border-controls-with-latvia",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "LTU-POL": {
+   "rating": 5,
+   "reason": "EU and NATO allies deepening defence ties in 2026, with some friction over minority rights and a tax on a Polish-owned refiner.",
+   "basis": "judgement",
+   "source": "https://www.lrt.lt/en/news-in-english/19/3151336/polish-envoy-urges-lithuania-to-buy-more-of-polish-defence-products",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "LTU-RUS": {
+   "rating": 2,
+   "reason": "Lithuania's 2026 security strategy calls Russia an existential threat; ties are downgraded and Kaliningrad border tension flared in December 2026.",
+   "basis": "judgement",
+   "source": "https://lrt.lt/en/news-in-english/19/2850323/lithuanian-cabinet-approves-updated-national-security-strategy",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "LVA-RUS": {
+   "rating": 2,
+   "reason": "Repeated protests over drones and airspace, sanctions and hybrid-threat accusations (2026).",
+   "basis": "judgement",
+   "source": "https://meduza.io/en/news/2026/05/20/latvia-summons-russian-diplomat-over-moscow-s-claim-that-ukraine-plans-drone-strikes-from-baltic-territory",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "MAR-SAH": {
+   "rating": 1,
+   "reason": "Morocco and the Polisario remain in armed conflict over Western Sahara; US-led talks in 2026 have not settled it.",
+   "basis": "judgement",
+   "source": "https://www.al-monitor.com/originals/2026/11/morocco-says-it-will-uphold-western-sahara-ceasefire-after-un-mission-ends",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2020–2026",
+    "active": true,
+    "what": "Fighting and drone strikes since the 1991 ceasefire broke down in 2020",
+    "source": "https://passblue.com/2026/11/10/what-happens-next-with-western-sahara-no-one-knows/"
+   }
+  },
+  "MDA-ROU": {
+   "rating": 5,
+   "reason": "Exceptionally close ties, with Romania the main backer of Moldova's EU integration (2025-2026).",
+   "basis": "judgement",
+   "source": "https://www.moldpres.md/eng/politics/moldovan-pm-says-relations-between-moldova-and-romania-at-peak-and-continue-to-develop",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MDA-UKR": {
+   "rating": 4,
+   "reason": "Cooperative partners on security, border controls and EU accession (December 2026).",
+   "basis": "judgement",
+   "source": "https://mfa.gov.ua/en/news/andrij-sibiga-proviv-zustrich-z-vicepremyer-ministrom-ministrom-zakordonnih-sprav-moldovi-mihayem-popshoyem11",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MEX-USA": {
+   "rating": 3,
+   "reason": "Deep trade and security cooperation alongside live disputes over tariffs, strike threats and unauthorised CIA activity in 2026.",
+   "basis": "judgement",
+   "source": "https://www.heraldousa.com/mexico-en/2026/12/23/sheinbaum-says-us-trade-requests-are-not-tied-to-security-issues-107943.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "MKD-SRB": {
+   "rating": 4,
+   "reason": "Friendly working relations with regular prime-ministerial meetings in 2026, despite differing on Kosovo.",
+   "basis": "judgement",
+   "source": "https://www.kosovo-online.com/vesti/politika/macut-s-mickoskim-o-jacanju-bilateralne-saradnje-i-regionalnoj-stabilnosti-30-5-2026",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MKD-XKX": {
+   "rating": 4,
+   "reason": "Full diplomatic relations and largely positive cooperation (2026).",
+   "basis": "judgement",
+   "source": "https://hera.org.mk/wp-content/uploads/2026/08/reflection-paper-kcss-and-hera.pdf",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MLI-MRT": {
+   "rating": 3,
+   "reason": "Contacts continue, but killings of civilians near the border and Mali's claims of rebel havens strain ties in 2026.",
+   "basis": "judgement",
+   "source": "https://sahel-intelligence.com/43559-mali-reprise-des-contacts-officiels-avec-la-mauritanie.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MLI-NER": {
+   "rating": 5,
+   "reason": "Allies in the Alliance of Sahel States confederation with a mutual-defence pact and joint force, meeting in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.washingtontimes.com/news/2026/dec/23/sahel-junta-leaders-vowing-fight-attempts-destabilize-alliance/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "MLI-SEN": {
+   "rating": 4,
+   "reason": "Working ties and trade continue, with border cooperation talks in December 2026 despite the ECOWAS split.",
+   "basis": "judgement",
+   "source": "https://www.echosmedias.org/cooperation-transfrontaliere-le-mali-la-mauritanie-et-le-senegal-font-de-la-gestion-de-leau-un-levier-de-paix/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MMR-THA": {
+   "rating": 3,
+   "reason": "Leaders exchanged visits in 2026, but Myanmar air strikes and fighting spilling across the border remain a live problem.",
+   "basis": "judgement",
+   "source": "https://www.aljazeera.com/news/2026/8/6/myanmar-leader-visits-thailand-in-bid-to-bolster-international-legitimacy",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MNE-SRB": {
+   "rating": 3,
+   "reason": "Close ties but repeated political quarrels in 2026; Montenegro hopes for a fresh start after Serbia's election.",
+   "basis": "judgement",
+   "source": "https://n1info.rs/vesti/spajic-radujem-se-novom-vremenu-u-odnosima-sa-srbijom/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MNE-XKX": {
+   "rating": 4,
+   "reason": "Both sides described relations as very good in February 2026.",
+   "basis": "official",
+   "source": "https://kryeministri.rks-gov.net/en/?p=197048",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "MNG-RUS": {
+   "rating": 4,
+   "reason": "Friendly relations with discounted fuel supplies and a trade agreement with Russia's economic bloc (2026).",
+   "basis": "judgement",
+   "source": "https://interfax.com/newsroom/top-stories/120219/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MOZ-MWI": {
+   "rating": 4,
+   "reason": "The neighbours reported a strengthened security partnership after talks in Blantyre in November 2026.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202611050112.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MOZ-SWZ": {
+   "rating": 4,
+   "reason": "Mozambique's president made a two-day official visit to Eswatini in April 2026.",
+   "basis": "judgement",
+   "source": "https://clubofmozambique.com/news/mozambique-president-daniel-chapo-arrives-in-eswatini-photos/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MOZ-TZA": {
+   "rating": 4,
+   "reason": "Mozambique's president visited Tanzania in July 2026 to deepen economic and security cooperation.",
+   "basis": "judgement",
+   "source": "https://www.thestar.com.my/news/world/2026/07/04/tanzania-mozambique-leaders-call-for-deeper-economic-cooperation",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MOZ-ZAF": {
+   "rating": 4,
+   "reason": "Presidents met in May 2026 and pledged joint action on anti-migrant unrest that had hit Mozambicans in South Africa.",
+   "basis": "judgement",
+   "source": "https://www.timeslive.co.za/politics/2026-05-06-ramaphosa-and-mozambique-president-reject-sas-xenophobia-label/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MOZ-ZMB": {
+   "rating": 4,
+   "reason": "The two states agreed a one-stop border post in 2025 and have normal cooperative relations.",
+   "basis": "judgement",
+   "source": "https://clubofmozambique.com/news/mozambique-wants-border-posts-with-zambia-and-zimbabwe-under-public-private-concession/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MOZ-ZWE": {
+   "rating": 4,
+   "reason": "Presidents announced an expansion of the Beira–Harare fuel pipeline in September 2026.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202609030180.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "MRT-SAH": {
+   "rating": 3,
+   "reason": "Mauritania recognises the Sahrawi Republic but in 2026 barred and disarmed Polisario fighters at its northern border.",
+   "basis": "judgement",
+   "source": "https://www.moroccoworldnews.com/2026/11/348248/mauritania-government-on-polisario-claims-apologizing-for-securing-borders-is-out-of-the-question/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MRT-SEN": {
+   "rating": 4,
+   "reason": "The prime ministers signed about 15 cooperation texts in Dakar in December 2026; the countries share a gas field.",
+   "basis": "judgement",
+   "source": "https://www.riotimesonline.com/senegal-mauritania-sign-15-accords-joint-commission/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MWI-TZA": {
+   "rating": 4,
+   "reason": "A joint investment and trade forum in September 2026 sought deeper ties; the old lake boundary question is quiet.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202609090015.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MWI-ZMB": {
+   "rating": 4,
+   "reason": "Malawi's foreign minister attended Zambia's 2026 inauguration and called for building on long-standing ties.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202609020111.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "MYS-SGP": {
+   "rating": 4,
+   "reason": "Cordial, closely linked neighbours; the 13th Leaders' Retreat in December 2026 focused on cooperation.",
+   "basis": "judgement",
+   "source": "https://www.kln.gov.my/uploads/post/01M92CNX3T7QJTVAYA6CZBMX43/pdf",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "MYS-THA": {
+   "rating": 4,
+   "reason": "Cordial ties, with prime ministerial visits both ways in 2026 on trade and border security.",
+   "basis": "judgement",
+   "source": "https://www.thestar.com.my/news/nation/2026/12/08/anwar-anutin-reaffirm-close-ties-pledge-to-deepen-malaysia-thailand-cooperation",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "NAM-ZAF": {
+   "rating": 4,
+   "reason": "A Bi-National Commission in 2026 issued a joint communiqué and seven cooperation agreements were reported.",
+   "basis": "official",
+   "source": "https://www.presidency.gov.za/sites/default/files/2026-07/SA%20NAM%20Joint%20Communique.pdf",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "NAM-ZMB": {
+   "rating": 4,
+   "reason": "Namibia's president attended Zambia's 2026 inauguration and both agreed to strengthen infrastructure cooperation.",
+   "basis": "judgement",
+   "source": "https://www.lusakatimes.com/2026/09/01/ndaitwah-boko-arrive-for-hh-inauguration/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "NER-NGA": {
+   "rating": 3,
+   "reason": "Cooperation continues, but Nigeria closed some border posts in December 2026 over Niger's expulsion of Mahamid Arabs.",
+   "basis": "judgement",
+   "source": "https://www.usnews.com/news/world/articles/2026-12-22/nigeria-shuts-some-niger-border-crossings-over-refugee-influx",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "NER-TCD": {
+   "rating": 2,
+   "reason": "Niger accuses Chad of an October 2026 drone strike and of backing a mutiny; Chad denies it and protests expulsions.",
+   "basis": "judgement",
+   "source": "https://adf-magazine.com/2026/12/war-of-words-escalates-between-niger-chad/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "NGA-TCD": {
+   "rating": 4,
+   "reason": "Working security partners in the Lake Chad multinational force, reaffirmed in December 2026.",
+   "basis": "judgement",
+   "source": "https://von.gov.ng/nigeria-reaffirms-support-for-regional-force-against-insurgency/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "NOR-RUS": {
+   "rating": 2,
+   "reason": "Tense over sabotage threats, sanctions and Ukraine, though foreign ministers spoke and fisheries cooperation continues (2026).",
+   "basis": "judgement",
+   "source": "https://www.euronews.com/2026/12/11/norways-fm-speaks-with-lavrov-amid-russian-sabotage-warnings",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "NOR-SWE": {
+   "rating": 5,
+   "reason": "Nordic and NATO allies with open travel and expanding joint defence (2026).",
+   "basis": "official",
+   "source": "https://www.thestar.com.my/news/world/2026/11/12/nordic-countries-to-work-towards-common-defence-deal-norway-says",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "OMN-SAU": {
+   "rating": 4,
+   "reason": "Cordial, growing cooperation through a joint Coordination Council, whose committees met in September and December 2026.",
+   "basis": "official",
+   "source": "https://www.fm.gov.om/en/54220/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "OMN-YEM": {
+   "rating": 4,
+   "reason": "Normal relations with Yemen's internationally recognised government; Oman guards the border and supports talks (2026).",
+   "basis": "judgement",
+   "source": "https://www.chathamhouse.org/2026/01/oman-eastern-yemen-and-fragile-geometry-neutrality",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "POL-RUS": {
+   "rating": 1,
+   "reason": "Poland treats Russia as its main threat; after Russian missiles hit Poland in November 2026 it protested and said ties hang by a thread.",
+   "basis": "judgement",
+   "source": "https://notesfrompoland.com/2026/11/25/russia-denies-its-missiles-hit-poland-and-accuses-warsaw-of-stoking-anti-russian-sentiment/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2025–2026",
+    "active": true,
+    "what": "Russian drones (2025) and cruise missiles (2026) hit Poland; Russia denies the missiles",
+    "source": "https://notesfrompoland.com/2026/11/25/russia-denies-its-missiles-hit-poland-and-accuses-warsaw-of-stoking-anti-russian-sentiment/"
+   }
+  },
+  "POL-SVK": {
+   "rating": 4,
+   "reason": "EU and NATO neighbours with working ties; they differ on Russia but have no known serious bilateral dispute.",
+   "basis": "judgement",
+   "source": "https://vlada.gov.cz/en/media-centrum/aktualne/prime-minister-andrej-babis-held-talks-in-hungary-with-the-leaders-of-the-revived-v4-group-227976/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "POL-UKR": {
+   "rating": 3,
+   "reason": "Wartime partners in a serious 2026 quarrel over Second World War memory, including a revoked Polish honour.",
+   "basis": "judgement",
+   "source": "https://notesfrompoland.com/2026/06/22/poland-and-ukraines-historical-dispute-how-did-we-get-here-and-where-do-we-go-now/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "PRK-RUS": {
+   "rating": 5,
+   "reason": "Allies under a 2024 mutual-defence treaty, with North Korean troops deployed to Russia.",
+   "basis": "official",
+   "source": "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20260619/n-korea-vows-deeper-ties-with-russia-on-2nd-anniv-of-signing-key-treaty",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "QAT-SAU": {
+   "rating": 5,
+   "reason": "Gulf Cooperation Council allies with a joint Coordination Council and expanding political, security and economic ties (December 2025).",
+   "basis": "official",
+   "source": "https://www.spa.gov.sa/en/w2461336",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "ROU-SRB": {
+   "rating": 4,
+   "reason": "Both foreign ministries affirmed friendly ties and wider cooperation in July 2026.",
+   "basis": "official",
+   "source": "https://mfa.gov.rs/en/press-service/news/serbia-and-romania-hold-bilateral-political-consultations",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ROU-UKR": {
+   "rating": 4,
+   "reason": "Strategic partners since 2026, with close support and defence-industry cooperation.",
+   "basis": "judgement",
+   "source": "https://mfa.gov.ua/en/news/andrij-sibiga-proviv-zustrich-z-ministrom-zakordonnih-sprav-rumuniyi-denom-nyekulayesku1",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "RUS-UKR": {
+   "rating": 1,
+   "reason": "At war since Russia's 2022 full-scale invasion; peace talks and short holiday truces had not ended it by December 2026.",
+   "basis": "judgement",
+   "source": "https://aljazeera.com/news/2026/12/10/ukraine-us-and-europe-weigh-peace-talks-with-russia",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": {
+    "years": "2016–2026",
+    "active": true,
+    "what": "Russia-Ukraine war: Donbas fighting, then full-scale invasion from 2022",
+    "source": "https://aljazeera.com/news/2026/12/10/ukraine-us-and-europe-weigh-peace-talks-with-russia"
+   }
+  },
+  "RWA-TZA": {
+   "rating": 4,
+   "reason": "Presidents met twice in May 2026, pledging trade and infrastructure cooperation and signing an energy memorandum.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202605040021.html",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "RWA-UGA": {
+   "rating": 4,
+   "reason": "Rwanda and Uganda signed a judicial cooperation agreement in December 2026 and their militaries coordinate on border security.",
+   "basis": "judgement",
+   "source": "https://www.newtimes.co.rw/article/40960/news/law/rwanda-uganda-sign-agreement-on-judicial-cooperation",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "SAU-YEM": {
+   "rating": 3,
+   "reason": "Saudi Arabia backs Yemen's recognised government, but Saudi–Houthi fighting across the border area resumed in 2026.",
+   "basis": "judgement",
+   "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10427/",
+   "checked": "2026-12-24",
+   "confidence": "low",
+   "conflict": null
+  },
+  "SDN-SSD": {
+   "rating": 3,
+   "reason": "Sudan and South Sudan agreed in December 2026 to revive oil, economic and security cooperation, after years of mutual distrust.",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202612240035.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2025",
+    "active": false,
+    "what": "Sudanese army drone strike killed South Sudanese soldiers at Heglig",
+    "source": "https://www.radiotamazuj.org/en/news/article/7-south-sudan-soldiers-killed-in-drone-strike-at-heglig-oilfield"
+   }
+  },
+  "SDN-TCD": {
+   "rating": 2,
+   "reason": "Sudan accuses Chad of backing the RSF, Chad accuses Sudan of air strikes on its territory, and Chad has closed the border (2026).",
+   "basis": "judgement",
+   "source": "https://allafrica.com/stories/202612230002.html",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2026",
+    "active": true,
+    "what": "Sudanese army air and drone strikes inside Chad, reported by Chad",
+    "source": "https://www.aljazeera.com/amp/news/2026/8/28/chad-accuses-sudan-of-deadly-air-strike-near-shared-border"
+   }
+  },
+  "SOL-SOM": {
+   "rating": 1,
+   "reason": "Somalia rejects Somaliland's independence and its 2025 recognition by Israel; the two governments have no diplomatic relations.",
+   "basis": "judgement",
+   "source": "https://www.aa.com.tr/en/africa/somali-president-calls-on-somaliland-for-dialogue-says-unity-is-non-negotiable/3802673",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "SRB-XKX": {
+   "rating": 2,
+   "reason": "Serbia does not recognise Kosovo's independence and EU-mediated normalisation remains unresolved (2026).",
+   "basis": "judgement",
+   "source": "https://wtop.com/national/2026/12/serbias-new-leaders-face-the-challenge-of-resolving-kosovo-dispute/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "SSD-UGA": {
+   "rating": 3,
+   "reason": "South Sudan and Uganda are partners on trade and security, but their armies clashed over the disputed border in July 2026.",
+   "basis": "judgement",
+   "source": "https://www.radiotamazuj.org/en/news/article/updf-sspdf-clash-over-kajo-keji-border-dispute",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2025–2026",
+    "active": true,
+    "what": "Ugandan and South Sudanese army clashes in the Kajo-Keji border area",
+    "source": "https://www.radiotamazuj.org/en/news/article/updf-sspdf-clash-over-kajo-keji-border-dispute"
+   }
+  },
+  "SVK-UKR": {
+   "rating": 3,
+   "reason": "Intergovernmental cooperation in late 2026, alongside sharp disputes over the war, EU funding and energy.",
+   "basis": "judgement",
+   "source": "https://euobserver.com/254065/slovakias-two-faced-leader-fico-bashes-ukraine-after-praising-it-in-lviv/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "SWZ-ZAF": {
+   "rating": 4,
+   "reason": "South Africa's president joined King Mswati's celebrations in April 2026, described as fraternal relations.",
+   "basis": "official",
+   "source": "https://www.sanews.gov.za/node/81044",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  },
+  "SYR-TUR": {
+   "rating": 4,
+   "reason": "Very cordial since 2025, with Turkish backing for Syria's government reaffirmed by the two presidents in December 2026.",
+   "basis": "judgement",
+   "source": "https://www.anews.com.tr/turkey/2026/12/08/president-erdogan-reaffirms-turkiyes-support-for-syrian-people-in-call-with-al-sharaa",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": {
+    "years": "2017–2024",
+    "active": false,
+    "what": "Turkish operations in northern Syria and 2020 clashes with Syrian government forces",
+    "source": "https://press.un.org/en/2020/sc14132.doc.htm"
+   }
+  },
+  "TJK-UZB": {
+   "rating": 5,
+   "reason": "Allies under a treaty on allied relations in force since 2025, reaffirmed during a 2026 state visit.",
+   "basis": "official",
+   "source": "https://daryo.uz/en/2025/03/31/uzbekistan-tajikistans-treaty-on-allied-relations-comes-into-force-1213567/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "TKM-UZB": {
+   "rating": 4,
+   "reason": "Good strategic partnership; a High-Level Strategic Partnership Council was agreed in October 2026.",
+   "basis": "official",
+   "source": "https://daryo.uz/en/2026/10/08/uzbekistan-turkmenistan-establish-high-level-strategic-partnership-council/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "TZA-UGA": {
+   "rating": 4,
+   "reason": "Tanzania's president made a state visit to Uganda in November 2026 to speed up the oil pipeline and rail projects.",
+   "basis": "judgement",
+   "source": "https://statehouse.go.ug/uganda-tanzania-deepen-cooperation-on-energy-trade-and-regional-peace/",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "TZA-ZMB": {
+   "rating": 4,
+   "reason": "The neighbours are jointly rehabilitating the TAZARA railway with Chinese investment.",
+   "basis": "judgement",
+   "source": "https://www.tanzaniainvest.com/transport/tazara-railway-rehabilitation-launch",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ZAF-ZWE": {
+   "rating": 4,
+   "reason": "The August 2026 Bi-National Commission in Pretoria signed agreements and called Zimbabwe a strategic partner.",
+   "basis": "official",
+   "source": "https://www.sanews.gov.za/south-africa/south-africa-zimbabwe-strengthen-bilateral-ties",
+   "checked": "2026-12-24",
+   "confidence": "high",
+   "conflict": null
+  },
+  "ZMB-ZWE": {
+   "rating": 4,
+   "reason": "Mnangagwa attended Hichilema's September 2026 inauguration and pledged stronger ties after earlier coolness.",
+   "basis": "judgement",
+   "source": "https://www.lusakatimes.com/2026/09/02/mnangagwa-pledges-stronger-zambia-zimbabwe-ties-after-hichilema-re-election/",
+   "checked": "2026-12-24",
+   "confidence": "medium",
+   "conflict": null
+  }
+ }
+}

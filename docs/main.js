@@ -1,11 +1,20 @@
 // Three layouts of the same vertices (poster, Equal Earth, orthographic globe); any two can be blended.
 {
-const $ = id => document.getElementById(id), cv = $('map'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id), cv = $('map'), ctx = cv.getContext('2d'), pulse = $('pulse'), px = pulse.getContext('2d');
 const RAD = Math.PI / 180, LON0 = 11.5, GR = 800, K = 2700 / (2 * 2.7066);
 const NAMES = { topology: 'Topology', map: 'World map', globe: 'Globe' };
 const EXT = { topology: [850, 850], map: [1372, 672], globe: [822, 822] };   // half extents used to fit the view
 const CONT = { A: '#74d7ca', E: '#d88672', F: '#d9d873', M: '#7cab58', O: '#c983bd' };
-const LAND = '#a0c887', INK = '#0b1020', SEA = [44, 76, 143], DEEP = [28, 50, 102];
+const INK = '#0b1020';
+// The look: everything that is not map data. Each preset gives [sea, around the map, text and buttons, land in Relations]
+const PRESETS = { Slate: ['#3a4250', '#2a303b', '#d5d9e0', '#15181f'], Charcoal: ['#2f3135', '#1d1e21', '#dadad6', '#0f1012'], Mist: ['#c3c9d1', '#dfe3e8', '#2b3038', '#20242c'], Paper: ['#d8d2c4', '#ebe7dc', '#38342c', '#26231d'], Blue: ['#2c4c8f', '#1c3266', '#a0c887', '#1c2338'] };
+const CONTROLS = [['sea', 'Sea'], ['deep', 'Around the map'], ['ui', 'Text and buttons'], ['dark', 'Land in Relations'],
+  ['glowW', 'Glow width', .3, 2.5], ['glowA', 'Glow strength', .2, 1.6], ['stripe', 'Stripe width', .4, 2.5], ['line', 'Border width', 0, 3],
+  ['names', 'Country names', true], ['seaNames', 'Sea names', true], ['grid', 'Grid lines', true], ['pulse', 'Pulse active conflicts', true]];
+const preset = n => { const [sea, deep, ui, dark] = PRESETS[n]; return { sea, deep, ui, dark }; };
+const START = { ...preset('Slate'), glowW: 1, glowA: 1, stripe: 1, line: 1, names: true, seaNames: true, grid: true, pulse: true };
+let look = { ...START }; try { look = { ...START, ...JSON.parse(localStorage.getItem('look') || '{}') }; } catch {}
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), bright = h => { const [r, g, b] = rgb(h); return r * .299 + g * .587 + b * .114 > 140; };
 // Seas: name, place on the topology [x, y, degrees, size, radius of the river's curve], place on the map [lon, lat, size]
 const rim = (deg, size, up) => [767 * Math.cos(deg * RAD), 767 * Math.sin(deg * RAD), deg + (up ? -90 : 90), size, up ? -767 : 767];
 const SEAS = [
@@ -31,28 +40,29 @@ const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min
 const undelta = (a, q) => { const o = new Float64Array(a.length); let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) { o[i] = (x += a[i]) / q; o[i + 1] = (y += a[i + 1]) / q; } return o; };
 
 // ---------- state
-let C = [], N = 0, P = {}, XYZ, Z, X, Y, bits, byId = {}, ata, lines = [];
-let from = 'topology', to = 'map', u = 0, anim = null, queued = null, fill = 'green', hover = null;
+let C = [], N = 0, P = {}, XYZ, Z, X, Y, bits, facing, byId = {}, ata, lines = [];
+let from = 'topology', to = 'map', u = 0, anim = null, queued = null, fill = 'cont', hover = null;
 let rot = [15, 20], globeFor = '', view = { k: 1, x: 0, y: 0 }, W = 1, H = 1, box = { x: 0, y: 0, w: 1, h: 1 }, dpr = 1, dirty = false;
 const weight = m => (from === m ? 1 - u : 0) + (to === m ? u : 0);
 const settled = () => u === 0 ? from : u === 1 ? to : null;
 
 function load(d) {
-  C = d.c; for (const c of C) for (const r of c.r) N += r.b.length;
+  C = d.c; for (const c of C) for (const r of c.r) for (let j = 0; j < r.n.length; j += 3) N += r.n[j];
   P = { topology: new Float32Array(2 * N), map: new Float32Array(2 * N), globe: new Float32Array(2 * N) };
-  XYZ = new Float32Array(3 * N); Z = new Float32Array(N); X = new Float32Array(N); Y = new Float32Array(N); bits = new Uint8Array(N);
+  XYZ = new Float32Array(3 * N); Z = new Float32Array(N); X = new Float32Array(N); Y = new Float32Array(N); bits = new Uint8Array(N); facing = { ge: new Uint8Array(N), tp: new Uint8Array(N) };
   let i = 0;
   for (const c of [...C, ...SEAS]) { c.gxy = equalEarth(c.gl[0], c.gl[1]); c.gu = unit(c.gl[0], c.gl[1]); }
   for (const c of C) {
     byId[c.id] = c; c.lines = c.t.split('\n');
     for (const r of c.r) {
-      const g = undelta(r.g, 1e4), t = undelta(r.t, 20), n = r.b.length; r.i0 = i; r.i1 = i + n;
+      const g = undelta(r.g, 1e4), t = undelta(r.t, 20), n = t.length / 2; r.i0 = i; r.i1 = i + n;
+      for (let j = 0, a = i; j < r.n.length; j += 3) for (let c = r.n[j]; c--; a++) { facing.ge[a] = r.n[j + 1]; facing.tp[a] = r.n[j + 2]; bits[a] = (r.n[j + 1] > 0) + 2 * (r.n[j + 2] > 0); }
       for (let j = 0; j < n; j++, i++) {
         const lon = g[2 * j], lat = g[2 * j + 1];
         P.topology[2 * i] = t[2 * j]; P.topology[2 * i + 1] = t[2 * j + 1];   // the poster, turned so that north is up
-        P.map.set(equalEarth(lon, lat), 2 * i); XYZ.set(unit(lon, lat), 3 * i); bits[i] = +r.b[j];
+        P.map.set(equalEarth(lon, lat), 2 * i); XYZ.set(unit(lon, lat), 3 * i);
       }
-      r.g = r.t = r.b = null;
+      r.g = r.t = r.n = null;
     }
   }
   const line = (n, f, closed) => { const l = { map: [], u: [], closed }; for (let j = 0; j <= n; j++) { const p = f(j / n); l.map.push(equalEarth(...p)); l.u.push(unit(...p)); } return l; };
@@ -106,7 +116,7 @@ function build() {
       if (back) continue;
       let pen = 0;
       for (let i = r.i0; i < r.i1; i++) {
-        const v = bits[i], j = i + 1 === r.i1 ? r.i0 : i + 1;
+        const v = rel && fill === 'rel' ? bits[i] & ~jagged[i] : bits[i], j = i + 1 === r.i1 ? r.i0 : i + 1;
         if (!v || (wg === 1 && Z[i] < 0 && Z[j] < 0) || (!geoBorders && !(v & 2)) || (wt === 0 && !(v & 1))) { pen = 0; continue; }
         const q = v === 3 ? both : v === 2 ? tp : ge;
         if (pen !== v) q.moveTo(X[i], Y[i]); q.lineTo(X[j], Y[j]); pen = v;
@@ -157,7 +167,7 @@ async function loadBlocs() {
     k.stripes = blocs.flatMap(b => b.members.includes(id) ? [{ c: b.color }] : b.suspended[id] ? [{ c: b.color, off: true }] : []);
     k.tile = k.stripes.length > 1 || k.stripes[0]?.off ? ctx.createPattern(stripeTile(k.stripes), 'repeat') : null;
   }
-  legend(); $('key').open = innerWidth > 900; sync(); draw();
+  legend(); sync(); draw();
 }
 function stripeTile(st) {
   const k = document.createElement('canvas'); k.width = BAND * st.length; k.height = BAND; const g = k.getContext('2d');
@@ -167,17 +177,91 @@ function stripeTile(st) {
 function blocFill(k, wt) {                                                        // stripes are pinned to the country and sized to it
   if (!k.tile) return k.stripes?.[0]?.c || NONE;
   const b = k.r.find(r => r.box)?.box; if (!b) return k.stripes[0].c;
-  const w = clamp(Math.sqrt(Math.min(b[2] - b[0], b[3] - b[1])) * 1.1, 2, 16) / BAND;
+  const w = clamp(Math.sqrt(Math.min(b[2] - b[0], b[3] - b[1])) * 1.1, 2, 16) * look.stripe / BAND;
   k.tile.setTransform(new DOMMatrix().translate((b[0] + b[2]) / 2, (b[1] + b[3]) / 2).rotate(45 + k.tl[2] * wt).scale(w)); return k.tile;
 }
-function legend() {
+function legend(reopen = true) {
+  if (!(fill === 'ally' ? blocs : fill === 'rel' && rel)) return;
   const box = $('keyList'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
   const row = (name, bg) => { const l = el('li'), s = el('span', 'sw'); s.style.background = bg; l.append(s, name); return l; };
-  const hatch = c => `repeating-linear-gradient(45deg,${c} 0 3px,${NONE} 3px 6px)`; box.replaceChildren();
+  const hatch = c => `repeating-linear-gradient(45deg,${c} 0 3px,${NONE} 3px 6px)`; box.replaceChildren(); if (reopen) $('key').open = innerWidth > 900;
+  if (fill === 'rel') {
+    const zig = on => { const l = row('', 'none'); l.firstChild.className = 'sw zig' + (on ? ' on' : ''); l.append(on ? 'Armed conflict, active' : `Armed conflict since ${rel.since}`); return l; };
+    const ul = el('ul'); ul.append(...LEVELS.slice(1).map(l => row(l.name, `linear-gradient(90deg,${look.dark},${l.c})`)), zig(false), zig(true)); return box.append(el('h3', '', 'Relations across each border'), ul);
+  }
   for (const [kind, title] of [['military', 'Defence pacts'], ['political', 'Political and economic']]) {
     const ul = el('ul'); ul.append(...blocs.filter(b => b.kind === kind).map(b => row(b.name, b.color))); box.append(el('h3', '', title), ul);
   }
   const ul = el('ul'); ul.append(row('Suspended or disputed', hatch('#5b6270')), row('None of these', NONE)); box.append(el('h3', '', 'Other'), ul);
+}
+
+// ---------- relations: each shared border glows inside both countries
+const LEVELS = [null, { name: 'Hostile', c: '#ff3b3b' }, { name: 'Tense', c: '#ff9130' }, { name: 'Mixed', c: '#ffe04a' }, { name: 'Good', c: '#a9e07c' }, { name: 'Close', c: '#12a87b' }];
+let rel = null, relWait = false, jagged = null, jags = [];
+const pairOf = (a, b) => rel.pairs[a < b ? `${a}-${b}` : `${b}-${a}`];
+async function loadRel() {
+  if (rel || relWait) return; relWait = true; let d;
+  try { const r = await fetch('relations.json'); if (!r.ok) throw r.status; d = await r.json(); } catch { relWait = false; return; }
+  rel = d; jagged = new Uint8Array(N); jags = [];
+  for (const k of C) {
+    k.glow = [];
+    k.r.forEach((r, n) => {
+      const at = (f, i) => { const o = C[f[i] - 1]; return o && pairOf(k.id, o.id) ? o : null; }, put = (list, i, key, v) => { const l = list.at(-1); if (l && l.b === i && l.key === key) l.b++; else list.push({ a: i, b: i + 1, key, ...v }); };
+      const G = [], J = { ge: [], tp: [] };
+      for (let i = r.i0; i < r.i1; i++) {
+        const o = { ge: at(facing.ge, i), tp: at(facing.tp, i) }, lv = x => x ? pairOf(k.id, x.id).rating : 0, g = lv(o.ge), t = lv(o.tp);
+        if (g && g === t) put(G, i, '3' + g, { lv: g, cls: 3 }); else { if (g) put(G, i, '1' + g, { lv: g, cls: 1 }); if (t) put(G, i, '2' + t, { lv: t, cls: 2 }); }
+        for (const [f, bit] of [['ge', 1], ['tp', 2]]) { const c = o[f] && pairOf(k.id, o[f].id).conflict; if (c) { jagged[i] |= bit; if (k.id < o[f].id) put(J[f], i, o[f].id, { active: c.active, f, r }); } }
+      }
+      k.glow.push(...G.map(x => ({ ...x, r }))); jags.push(...J.ge, ...J.tp.filter(x => !n || !jags.some(y => y.k === k && y.f === 'tp' && y.key === x.key)).map(x => ({ ...x, k })));
+    });
+  }
+  legend(); sync(); draw();
+}
+const SOFT = [[1, .1], [.86, .13], [.72, .16], [.58, .2], [.44, .26], [.3, .36], [.17, .6]], FAST = [[1, .22], [.68, .36], [.32, .72]];   // stroke widths and strengths; fewer while morphing
+const small = () => clamp(Math.min(box.w, box.h) / 850, .5, 1);
+function glow(k, wt, wg) {
+  const b = k.r.find(r => r.box)?.box; if (!k.glow?.length || !b || !k.r.some(r => !offscreen(r.box))) return;
+  const m = Math.min(b[2] - b[0], b[3] - b[1]), w = clamp(Math.min(Math.sqrt(m) * 3.6 * small(), m * .5) * look.glowW, 2, 110), g = {};
+  for (const { a, b: e, lv, cls, r } of k.glow) {
+    if ((cls === 1 && wt === 1) || (cls === 2 && wt === 0) || offscreen(r.box) || (wg && r.back)) continue;
+    const p = g[cls * 8 + lv] ??= new Path2D; let pen = false;
+    for (let i = a; i < e; i++) { const j = i + 1 === r.i1 ? r.i0 : i + 1; if (wg && Z[i] < 0 && Z[j] < 0) { pen = false; continue; } if (!pen) p.moveTo(X[i], Y[i]); p.lineTo(X[j], Y[j]); pen = true; }
+  }
+  ctx.save(); ctx.clip(k.path); ctx.lineJoin = ctx.lineCap = 'round';
+  for (const [f, al] of settled() && !anim ? SOFT : FAST) for (const q in g) { const cls = q >> 3; ctx.globalAlpha = Math.min(1, al * look.glowA) * (cls === 3 ? 1 : cls === 2 ? wt : 1 - wt); ctx.strokeStyle = LEVELS[q & 7].c; ctx.lineWidth = w * f; ctx.stroke(g[q]); }
+  ctx.restore();
+}
+function drawJags(wt, wg) {                                                       // a zigzag for armed conflict; the halo of active ones sits on its own canvas, which CSS pulses
+  px.setTransform(dpr, 0, 0, dpr, 0, 0); px.clearRect(0, 0, W, H); if (fill !== 'rel' || !rel) return;
+  const z = clamp(Math.sqrt(view.k), 1, 2) * clamp(small() * 1.2, .6, 1);
+  for (const { a, b, f, r, active } of jags) {
+    const al = f === 'tp' ? wt : 1 - wt; if (al <= 0 || offscreen(r.box) || (wg && r.back)) continue;
+    const pts = []; for (let i = a; i <= b; i++) { const j = i === r.i1 ? r.i0 : i; if (wg > .5 && Z[j] < 0) continue; pts.push([X[j], Y[j]]); }
+    let len = 0; const at = pts.map((p, i) => len += i ? Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0); if (len < 3) continue;
+    const n = Math.max(4, Math.round(len / (4.5 * z))), amp = Math.min(3.4 * z, len / n), p = new Path2D; let s = 1; p.moveTo(...pts[0]);
+    for (let q = 1; q < n; q++) { const d = len * q / n; while (at[s] < d && s < at.length - 1) s++; const A = pts[s - 1], B = pts[s], L = at[s] - at[s - 1] || 1, t = (d - at[s - 1]) / L, o = q % 2 ? amp : -amp; p.lineTo(A[0] + (B[0] - A[0]) * t - (B[1] - A[1]) / L * o, A[1] + (B[1] - A[1]) * t + (B[0] - A[0]) / L * o); }
+    p.lineTo(...pts.at(-1)); ctx.lineJoin = 'miter'; ctx.globalAlpha = al; ctx.strokeStyle = INK; ctx.lineWidth = 4.2 * z; ctx.stroke(p); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6 * z; ctx.stroke(p); ctx.globalAlpha = 1;
+    if (active) { px.lineJoin = 'round'; px.strokeStyle = '#ff2a2a'; for (const [wd, o] of [[11, .3], [6, .6], [2.4, 1]]) { px.globalAlpha = al * o; px.lineWidth = wd * z; px.stroke(p); } px.globalAlpha = al; px.strokeStyle = '#fff'; px.lineWidth = z; px.stroke(p); }
+  }
+}
+function borderAt(k, p) {                                                         // the rated neighbour whose border is under the pointer
+  const f = weight('topology') > .5 ? facing.tp : facing.ge, b = k.r[0].box, max = b ? clamp(Math.min(b[2] - b[0], b[3] - b[1]) * .3, 5, 16) : 10; let best = max, hit = null;
+  for (const r of k.r) if (r.box) for (let i = r.i0; i < r.i1; i++) {
+    const o = C[f[i] - 1]; if (!o || !pairOf(k.id, o.id)) continue; const j = i + 1 === r.i1 ? r.i0 : i + 1, dx = X[j] - X[i], dy = Y[j] - Y[i], t = clamp(((p[0] - X[i]) * dx + (p[1] - Y[i]) * dy) / (dx * dx + dy * dy || 1)), d = Math.hypot(p[0] - X[i] - dx * t, p[1] - Y[i] - dy * t);
+    if (d < best) { best = d; hit = o; }
+  }
+  return hit;
+}
+function relText(k, o) {
+  const p = (x, c) => { const e = document.createElement('div'); e.textContent = x; if (c) e.style.color = c; return e; }, b = document.createElement('b');
+  if (o) {
+    const d = pairOf(k.id, o.id), c = d.conflict; b.textContent = `${k.name} and ${o.name}`;
+    return [b, p(LEVELS[d.rating].name, LEVELS[d.rating].c), p(d.reason), ...(c ? [p(`Armed conflict ${c.years}${c.active ? ', active' : ''}: ${c.what}`)] : []), p(`${d.basis === 'official' ? 'Based on an official statement' : 'Our judgement'}, checked ${new Date(d.checked + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Source: ${new URL(d.source).hostname.replace(/^www\./, '')}`, '#b9c3da')];
+  }
+  b.textContent = k.name; const by = {}; for (const id of k.nb) { const d = pairOf(k.id, id); if (d) (by[d.rating] ??= []).push(byId[id].name); }
+  const rows = Object.keys(by).map(l => { const e = p(''), h = document.createElement('span'); h.textContent = LEVELS[l].name + ': '; h.style.color = LEVELS[l].c; e.append(h, by[l].sort((a, b) => a.localeCompare(b)).join(', ')); return e; });
+  return [b, ...(rows.length ? [...rows, p('Point at a border for the reason.', '#b9c3da')] : [p('No land borders')])];
 }
 
 // ---------- painting
@@ -196,28 +280,29 @@ function paint() {
   dirty = false; if (!N) return;
   const wt = weight('topology'), wg = weight('globe'), geo = clamp(1 - wt * 2.2);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); build();
-  document.body.style.setProperty('--bg', mix(DEEP, SEA, clamp(wt * 2.2))); document.body.classList.toggle('zoomed', view.k > 1.02); ctx.clearRect(0, 0, W, H);
+  document.body.style.setProperty('--bg', mix(rgb(look.deep), rgb(look.sea), clamp(wt * 2.2))); document.body.classList.toggle('zoomed', view.k > 1.02); ctx.clearRect(0, 0, W, H);
   if (geo > 0) {
-    ctx.globalAlpha = geo; ctx.fillStyle = mix(SEA, SEA, 0); ctx.fill(outline());
-    ctx.strokeStyle = '#ffffff2e'; ctx.lineWidth = .8; for (const l of lines) ctx.stroke(trace(l));
+    ctx.globalAlpha = geo; ctx.fillStyle = look.sea; ctx.fill(outline());
+    ctx.strokeStyle = bright(look.sea) ? '#0000001f' : '#ffffff2e'; ctx.lineWidth = .8; if (look.grid) for (const l of lines) ctx.stroke(trace(l));
     if (wg < 1 || ata.u.some(v => onGlobe(v)[2] > 0)) { ctx.fillStyle = '#dfe8e6'; ctx.fill(trace(ata)); }
     ctx.globalAlpha = 1;
   }
   seaLabels(wt, wg);
   const near = hover && new Set(hover.nb), ang = k => k.tl[2] * RAD * wt;
   for (const k of C) {
-    const f = fill === 'flags' && flag[k.id]; ctx.fillStyle = f ? f.avg : fill === 'ally' ? blocFill(k, wt) : fill === 'cont' ? CONT[k.cont] : LAND;
+    const f = fill === 'flags' && flag[k.id]; ctx.fillStyle = f ? f.avg : fill === 'ally' ? blocFill(k, wt) : fill === 'rel' ? look.dark : CONT[k.cont];
     if (k.far) { ctx.globalAlpha = 1 - wg; ctx.fill(k.far); ctx.globalAlpha = 1; }
     ctx.fill(k.path);
     if (f) k.r.forEach((r, i) => {
       if (offscreen(r.box) || (wg && r.back) || (i && Math.max(r.box[2] - r.box[0], r.box[3] - r.box[1]) < 14)) return;
       ctx.save(); ctx.clip(i ? ringPath(r) : k.path); drawFlag(f, r, ang(k), k, i ? 0 : wt); ctx.restore();
     });
-    if (hover) { if (k === hover) { ctx.fillStyle = '#ffffffb8'; ctx.fill(k.path); } else if (fill !== 'ally' && near.has(k.id)) { ctx.fillStyle = '#ffffff5c'; ctx.fill(k.path); } }
+    if (fill === 'rel' && rel) glow(k, wt, wg);
+    if (hover) { if (k === hover) { ctx.fillStyle = fill === 'rel' ? '#ffffff2e' : '#ffffffb8'; ctx.fill(k.path); } else if (fill !== 'ally' && fill !== 'rel' && near.has(k.id)) { ctx.fillStyle = '#ffffff5c'; ctx.fill(k.path); } }
   }
-  const lw = lerp(clamp(.55 * Math.sqrt(view.k), .55, 1.4), 1.9 * T.s, wt); ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineWidth = lw;
+  const lw = lerp(clamp(.55 * Math.sqrt(view.k), .55, 1.4), 1.9 * T.s, wt) * look.line; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineWidth = lw || 1e-3;
   ctx.stroke(paths.both); if (wt > 0) { ctx.globalAlpha = wt; ctx.stroke(paths.tp); } if (wt < 1) { ctx.globalAlpha = 1 - wt; ctx.stroke(paths.ge); }
-  ctx.globalAlpha = 1; labels(wt, wg, ang);
+  ctx.globalAlpha = 1; drawJags(wt, wg); labels(wt, wg, ang);
 }
 // Where a label sits and how big it is. Each layout's size is settled in pixels first and only then blended,
 // so the size limit used on the map and globe cannot make text jump when a morph starts or ends.
@@ -229,7 +314,8 @@ function spot(k, wt, wg, limit) {
   return al <= 0 || q[0] < -200 || q[1] < -200 || q[0] > W + 200 || q[1] > H + 200 ? null : { q, s, al };
 }
 function seaLabels(wt, wg) {
-  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#c9dcff';
+  if (!look.seaNames) return;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = bright(look.sea) ? '#3c4654' : mix(rgb(look.sea), [255, 255, 255], .72);
   for (const k of SEAS) {
     const p = spot(k, wt, wg, 30); if (!p) continue;
     ctx.save(); ctx.globalAlpha = p.al; ctx.translate(...p.q); ctx.rotate(k.tl[2] * RAD * wt); ctx.font = `italic ${p.s}px Andika, "Trebuchet MS", sans-serif`;
@@ -246,14 +332,15 @@ function seaLabels(wt, wg) {
   }
 }
 function labels(wt, wg, ang) {
+  if (!look.names) return;
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
   for (const k of C) {
     const p = spot(k, wt, wg, 26); if (!p) continue; const { q, s, al } = p;
     ctx.save(); ctx.globalAlpha = al; ctx.translate(...q); ctx.rotate(ang(k)); ctx.font = `${s}px Andika, "Trebuchet MS", sans-serif`;
     k.lines.forEach((t, i) => {
       const b = s * (BASE + (i - (k.lines.length - 1) / 2) * PITCH);
-      if (fill === 'flags' || fill === 'ally') { ctx.strokeStyle = '#fff'; ctx.lineWidth = s * .26; ctx.strokeText(t, 0, b); }
-      ctx.fillStyle = '#000'; ctx.fillText(t, 0, b);
+      if (fill === 'flags' || fill === 'ally' || fill === 'rel') { ctx.strokeStyle = fill === 'rel' && !bright(look.dark) ? look.dark : '#fff'; ctx.lineWidth = s * .26; ctx.strokeText(t, 0, b); }
+      ctx.fillStyle = fill === 'rel' && !bright(look.dark) ? '#fff' : '#000'; ctx.fillText(t, 0, b);
     });
     ctx.restore();
   }
@@ -261,11 +348,32 @@ function labels(wt, wg, ang) {
 const BASE = .415, PITCH = .89;                                             // Andika metrics, as fitted to the poster
 function draw() { if (!dirty) { dirty = true; requestAnimationFrame(paint); } }
 
+// ---------- look panel
+function applyLook(save) {
+  const st = document.documentElement.style; st.setProperty('--ui', look.ui); st.setProperty('--on-ui', bright(look.ui) ? '#12151b' : '#fff'); st.colorScheme = bright(look.sea) ? 'light' : 'dark';
+  document.body.classList.toggle('still', !look.pulse); if (save) try { localStorage.setItem('look', JSON.stringify(look)); } catch {}
+  for (const i of document.querySelectorAll('[data-look]')) i.type === 'checkbox' ? i.checked = look[i.dataset.look] : i.value = look[i.dataset.look];
+  document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', Object.entries(preset(b.dataset.preset)).every(([k, v]) => look[k] === v)));
+  legend(false); draw();
+}
+function buildLook() {
+  const box = $('lookList'), row = document.createElement('div'); row.className = 'presets';
+  for (const n in PRESETS) { const b = document.createElement('button'); b.textContent = n; b.dataset.preset = n; b.onclick = () => { Object.assign(look, preset(n)); applyLook(true); }; row.append(b); }
+  box.append(row);
+  for (const [k, name, a, b] of CONTROLS) {
+    const l = document.createElement('label'), i = document.createElement('input'); i.dataset.look = k; i.type = a === true ? 'checkbox' : a === undefined ? 'color' : 'range'; if (b) { i.min = a; i.max = b; i.step = .05; }
+    i.oninput = () => { look[k] = a === true ? i.checked : b ? +i.value : i.value; applyLook(true); }; l.append(name, i); box.append(l);
+  }
+  $('lookReset').onclick = () => { look = { ...START }; applyLook(true); };
+  $('lookCopy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(JSON.stringify(look)); } catch { ok = false; } $('lookCopy').textContent = ok ? 'Copied' : 'Could not copy'; setTimeout(() => $('lookCopy').textContent = 'Copy settings', 1500); };
+  $('lookBtn').onclick = $('lookClose').onclick = () => { const a = $('look'); a.hidden = !a.hidden; $('lookBtn').setAttribute('aria-expanded', !a.hidden); if (!a.hidden) { $('about').hidden = true; $('aboutBtn').setAttribute('aria-expanded', false); } else $('lookBtn').focus(); };
+}
+
 // ---------- morphing
 function sync() {
   const s = settled(); document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === (queued || (anim ? (anim.b ? to : from) : s))));
   document.querySelectorAll('[data-fill]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fill === fill));
-  $('from').textContent = NAMES[from]; $('to').textContent = NAMES[to]; $('u').value = Math.round(u * 1000); $('key').hidden = fill !== 'ally' || !blocs; $('blurb').style.opacity = fill === 'ally' ? 0 :  clamp(weight('topology') * 3 - 2);
+  $('from').textContent = NAMES[from]; $('to').textContent = NAMES[to]; $('u').value = Math.round(u * 1000); $('key').hidden = !(fill === 'ally' ? blocs : fill === 'rel' && rel); $('blurb').style.opacity = fill === 'ally' || fill === 'rel' ? 0 :  clamp(weight('topology') * 3 - 2);
 }
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
 function run(b) {
@@ -285,7 +393,7 @@ function go(mode) {
   queued = mode; if (anim) sync(); else run(u < .5 ? 0 : 1);
 }
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { go(b.dataset.mode); history.replaceState(null, '', '#' + b.dataset.mode); });
-document.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => { fill = b.dataset.fill; if (fill === 'flags') loadFlags(); if (fill === 'ally') loadBlocs(); setHover(null); sync(); draw(); });
+document.querySelectorAll('[data-fill]').forEach(b => b.onclick = () => { fill = b.dataset.fill; if (fill === 'flags') loadFlags(); if (fill === 'ally') loadBlocs(); if (fill === 'rel') loadRel(); legend(); setHover(null); sync(); draw(); });
 $('u').oninput = e => { anim = queued = null; hover = null; $('tip').hidden = true; u = e.target.value / 1000; sync(); draw(); };
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (NAMES[h]) go(h); });
 
@@ -315,11 +423,12 @@ $('zin').onclick = () => zoomAt(1.6); $('zout').onclick = () => zoomAt(1 / 1.6);
 function inspect(p) {
   if (anim || !N) return; let k = null; ctx.setTransform(1, 0, 0, 1, 0, 0);
   for (let i = C.length; i-- && !k;) if (C[i].path && ctx.isPointInPath(C[i].path, p[0], p[1])) k = C[i];
-  setHover(k); if (!k) return; const t = $('tip');
+  setHover(k, p); if (!k) return; const t = $('tip');
   t.style.transform = `translate(${clamp(p[0] + 16, 0, Math.max(0, W - t.offsetWidth - 8))}px,${clamp(p[1] + 18 + t.offsetHeight > H ? p[1] - t.offsetHeight - 12 : p[1] + 18, 0, H)}px)`;
 }
-function setHover(k) {
-  const t = $('tip'); t.hidden = !k; if (k === hover) return; hover = k; draw(); if (!k) return;
+function setHover(k, p) {
+  const t = $('tip'); t.hidden = !k; if (k && p && fill === 'rel' && rel) t.replaceChildren(...relText(k, borderAt(k, p)));
+  if (k === hover) return; hover = k; draw(); if (!k || (fill === 'rel' && rel)) return;
   const b = document.createElement('b'); b.textContent = k.name; if (fill === 'ally' && k.in) return t.replaceChildren(b, ...allyText(k));
   t.replaceChildren(b, k.nb.length ? 'Borders ' + k.nb.map(i => byId[i].name).sort((a, b) => a.localeCompare(b)).join(', ') : 'No land borders');
 }
@@ -327,11 +436,11 @@ function allyText(k) {
   const p = x => { const e = document.createElement('div'); e.textContent = x; return e; };
   return [...(k.in.length ? [p(k.in.map(x => x.b.with ? `${x.b.name} (${x.b.with[k.id]})` : x.b.name).join(', '))] : k.out.length ? [] : [p('Not a member of any listed bloc')]), ...k.out.map(x => p(`${x.b.name}: ${x.note}`)), ...k.also.map(x => p(`${x.b.name}: ${x.note}`))];
 }
-$('aboutBtn').onclick = $('aboutClose').onclick = () => { const a = $('about'); a.hidden = !a.hidden; $('aboutBtn').setAttribute('aria-expanded', !a.hidden); if (a.hidden) $('aboutBtn').focus(); };
+$('aboutBtn').onclick = $('aboutClose').onclick = () => { const a = $('about'); a.hidden = !a.hidden; $('aboutBtn').setAttribute('aria-expanded', !a.hidden); $('look').hidden = true; $('lookBtn').setAttribute('aria-expanded', false); if (a.hidden) $('aboutBtn').focus(); };
 
-const ro = new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; const b = $('stage').getBoundingClientRect(); box = { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height }; dpr = Math.min(2.5, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; if (N) paint(); });
+const ro = new ResizeObserver(() => { W = cv.clientWidth; H = cv.clientHeight; const b = $('stage').getBoundingClientRect(); box = { x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height }; dpr = Math.min(2.5, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; pulse.width = cv.width; pulse.height = cv.height; if (N) paint(); });
 ro.observe(cv); ro.observe($('stage'));
-setRotation(); sync();
+setRotation(); buildLook(); applyLook(); sync();
 fetch('data.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(d => {
   load(d); const h = location.hash.slice(1); if (h === 'map') u = 1; else if (h === 'globe') { to = 'globe'; u = 1; }
   sync(); draw(); document.fonts?.load('20px Andika').then(draw);

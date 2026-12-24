@@ -6,6 +6,7 @@ from shapely.ops import unary_union,polylabel
 from shapely import affinity
 import topo; from names import LAB; from fitlabels import Fitter
 S=sys.argv[1]; ids=['sea']+list(LAB)+['BHR']; ALL=ids[1:]
+IX={'sea':0,**{k:i+1 for i,k in enumerate(ALL)}}; ix=lambda n:IX.get(n,len(ALL)+1)   # neighbour codes: 0 sea, 1.. = position in data.json, last = disputed area with no country of its own
 T=topo.rings(np.load(S+'/L.npy'),ids)
 C0=np.array([999.4,1006.5])
 # ---------- geography
@@ -91,13 +92,13 @@ def prm(P,f=lambda x:x):
     X=f(P); s=np.r_[0,np.cumsum(np.hypot(*np.diff(X,axis=0).T))]; return s/s[-1] if s[-1]>0 else np.linspace(0,1,len(P))
 def interp(P,s,u): return np.c_[np.interp(u,s,P[:,0]),np.interp(u,s,P[:,1])]
 def zipup(gp,tp,gl,tl):
-    """gp lon/lat polyline, tp poster polyline -> merged vertices; gl,tl = per-segment 'is land border'"""
+    """gp lon/lat polyline, tp poster polyline -> merged vertices; gl,tl = per-segment neighbour code"""
     gs,ts=prm(gp,ee),prm(tp); u=np.unique(np.round(np.r_[gs,ts],7)); u=u[np.r_[True,np.diff(u)>1e-5]]; u[-1]=1
     m=(u[1:]+u[:-1])/2
     return interp(gp,gs,u),interp(tp,ts,u),np.asarray(gl)[np.clip(np.searchsorted(gs,m)-1,0,len(gl)-1)],np.asarray(tl)[np.clip(np.searchsorted(ts,m)-1,0,len(tl)-1)]
 def flat(rs):
     P=[rs[0][1][:1]];L=[];st=[]
-    for n,p in rs: st.append(len(L)); P.append(p[1:]); L+=[n!='sea']*(len(p)-1)
+    for n,p in rs: st.append(len(L)); P.append(p[1:]); L+=[ix(n)]*(len(p)-1)
     return np.vstack(P),L,st
 rotT=lambda P:np.c_[-(P[:,1]-C0[1]),P[:,0]-C0[0]]     # poster (east up) -> north up
 def cyc(P,L,i,j):
@@ -153,32 +154,38 @@ def extra(k,G,main,coast):
         G=G[hit[0]:]+G[:hit[0]]; hit={i-hit[0] for i in hit}; g2,t2,a2,b2=[],[],[],[]
         path=[arcs[G[i][0]] for i in sorted(hit)]; i=0
         while i<len(G):
-            if i in hit: tq=arcs[G[i][0]]; j=i+1; lt=[True]*(len(tq)-1)
+            if i in hit: tq=arcs[G[i][0]]; j=i+1; lt=[ix(G[i][0])]*(len(tq)-1)
             else:
                 j=i
                 while j<len(G) and j not in hit: j+=1
                 pv=arcs[G[i-1][0]][-1]; nx=arcs[G[j%len(G)][0]][0]
-                tq=np.vstack([q[::-1] for q in path[::-1]]) if j==len(G) and not any(x not in hit for x in range(i)) else np.array([pv,nx]); lt=[False]*(len(tq)-1)
+                tq=np.vstack([q[::-1] for q in path[::-1]]) if j==len(G) and not any(x not in hit for x in range(i)) else np.array([pv,nx]); lt=[0]*(len(tq)-1)
             gq,gll,_=flat(G[i:j]); x,y,la,lb=zipup(gq,tq,gll,lt); g2.append(x[:-1]);t2.append(y[:-1]);a2+=list(la);b2+=list(lb); i=j
         return np.vstack(g2),np.vstack(t2),np.array(a2),np.array(b2)
     c=ee(gp).mean(0); g,t=coast; w=int(np.argmin(((ee(g)-c)**2).sum(1))); gp=gp[:-1]
-    return gp,np.repeat(t[w][None],len(gp),0),np.array(gl),np.zeros(len(gl),bool)
+    return gp,np.repeat(t[w][None],len(gp),0),np.array(gl),np.zeros(len(gl),int)
 CONT={'WSM':'O','AUS':'O','MUS':'F','SYC':'F','MDV':'A','CYP':'E','RUS':'A','TUR':'A','GUF':'M','GEO':'A','ARM':'A','AZE':'A','KAZ':'A'}
 CL={'Oceania':'O','Asia':'A','Europe':'E','Africa':'F','North America':'M','South America':'M'}
 FT=Fitter(S+'/Andika.ttf')
 def enc(a,q): 
     v=np.round(np.asarray(a)*q).astype(int); return np.diff(v,axis=0,prepend=np.zeros((1,2),int)).ravel().tolist()
+def rle(a,b):
+    o=[]
+    for x,y in zip(a.tolist(),b.tolist()):
+        if o and o[-2:]==[x,y]: o[-3]+=1
+        else: o+=[1,x,y]
+    return o
 out=[];npt=0
 for k in ALL:
     main=geo[k][0]; Tk=sorted(T[k],key=lambda r:-area(flat(r)[0])); T[k]=Tk; rs=[]
     g,t,a,b=match(k,main[0],Tk[0]); rs.append((g,t,a,b))
-    sea=~b; sel=sea if sea.any() else np.ones(len(b),bool); coast=(g[sel],t[sel])
+    sea=b==0; sel=sea if sea.any() else np.ones(len(b),bool); coast=(g[sel],t[sel])
     holes=main[1:]; th=Tk[1:]
     for h in holes:
         m=[r for r in th if {n for n,_ in r}&{n for n,_ in h}]
         if m: rs.append(match(k,h,m[0])); th=[r for r in th if r is not m[0]]
         else:
-            p,l,_=flat(h); p=p[:-1]; w=int(np.argmin(((ee(g)-ee(p).mean(0))**2).sum(1))); rs.append((p,np.repeat(t[w][None],len(p),0),np.array(l),np.zeros(len(l),bool)))
+            p,l,_=flat(h); p=p[:-1]; w=int(np.argmin(((ee(g)-ee(p).mean(0))**2).sum(1))); rs.append((p,np.repeat(t[w][None],len(p),0),np.array(l),np.zeros(len(l),int)))
     if th: print('unmatched poster hole',k,[[n for n,_ in r] for r in th])
     for n,v in geo[k].items():
         if n: rs.append(extra(k,v[0],None,coast))
@@ -204,7 +211,7 @@ for k in ALL:
     nb=sorted({n for r in Tk for n,_ in r}-{'sea'}); 
     out.append(dict(id=k,name={'GUF':'French Guiana (France)'}.get(k,name),iso='fr' if k=='GUF' else iso.lower(),cont=CONT.get(k) or CL[cont],nb=nb,
         t=txt,tl=[round(tx,1),round(ty,1),round(ta,1),round(ts,2)],gl=[round(lo,4),round(la,4),round(f,3)],
-        r=[dict(g=enc(g,1e4),t=enc(rotT(t),20),b=''.join(str(int(x)+2*int(y)) for x,y in zip(a,b))) for g,t,a,b in rs]))
+        r=[dict(g=enc(g,1e4),t=enc(rotT(t),20),n=rle(a,b)) for g,t,a,b in rs]))
     npt+=sum(len(r[0]) for r in rs)
 # Antarctica: not on the poster, a plain backdrop for the map and globe. Reopen its ring at the map's edge meridian.
 q=[p for p in ata.exterior.coords if p[1]>-89.9 and abs(p[0])<179.99]; q=sorted({(round(a,2),round(b,2)):i for i,(a,b) in enumerate(q)}.items(),key=lambda e:e[1]); q=[p for p,_ in q]
