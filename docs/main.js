@@ -6,6 +6,18 @@ const NAMES = { topology: 'Topology', map: 'World map', globe: 'Globe' };
 const EXT = { topology: [850, 850], map: [1372, 672], globe: [822, 822] };   // half extents used to fit the view
 const CONT = { A: '#74d7ca', E: '#d88672', F: '#d9d873', M: '#7cab58', O: '#c983bd' };
 const LAND = '#a0c887', INK = '#0b1020', SEA = [44, 76, 143], DEEP = [28, 50, 102];
+// Seas: name, place on the topology [x, y, degrees, size, radius of the river's curve], place on the map [lon, lat, size]
+const rim = (deg, size, up) => [767 * Math.cos(deg * RAD), 767 * Math.sin(deg * RAD), deg + (up ? -90 : 90), size, up ? -767 : 767];
+const SEAS = [
+  ['North Atlantic Ocean', [-371, -577, -90, 15], [-41, 31, 22]], ['South Atlantic Ocean', [-371, 532, -90, 15], [-14, -30, 22]],
+  ['Mediterranean Sea', [-150, -44, 0, 18], [17.8, 34.6, 5.5]], ['Black Sea', [142.3, -391.1, 18.8, 18, 409], [34.4, 43.3, 5]],
+  ['Caspian Sea', [408.2, -125.4, 70.8, 18, 380], [50.6, 41.8, 2.6]], ['Red Sea', [124.8, 200, -90, 18], [38, 20.8, 3.4]],
+  ['Persian Gulf', [245, 206, -47.6, 14], [51.4, 27, 2]], ['Arabian Sea', [176, 282, -47.6, 13], [64, 15, 8]],
+  ['Indian Ocean', [124.8, 540, -90, 18], [80, -24, 28]], ['Caribbean Sea', [-382, -190, -90, 5.5], [-75, 15, 6]],
+  ['Pacific Ocean', rim(-2, 19), [164, 28, 26]], ['Pacific Ocean', rim(-172, 19), [-130, -8, 30]], ['Arctic Ocean', rim(-52, 19), [2, 83.5, 14]],
+  ['South China Sea', rim(52, 17, true), [114, 13.5, 6]], ['Gulf of Guinea', rim(106, 17, true), [2, 1.5, 6]],
+  ['Baltic Sea', rim(-81, 17), [19.4, 57, 2.4]], ['North Sea', rim(-97, 17), [3.2, 56.3, 4]], ['Southern Ocean', rim(90, .01, true), [70, -61, 18]],
+].map(([t, tl, gl]) => ({ t, tl, gl }));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 const A1 = 1.340264, A2 = -.081106, A3 = .000893, A4 = .003796, M = Math.sqrt(3) / 2;
@@ -30,8 +42,9 @@ function load(d) {
   P = { topology: new Float32Array(2 * N), map: new Float32Array(2 * N), globe: new Float32Array(2 * N) };
   XYZ = new Float32Array(3 * N); Z = new Float32Array(N); X = new Float32Array(N); Y = new Float32Array(N); bits = new Uint8Array(N);
   let i = 0;
+  for (const c of [...C, ...SEAS]) { c.gxy = equalEarth(c.gl[0], c.gl[1]); c.gu = unit(c.gl[0], c.gl[1]); }
   for (const c of C) {
-    byId[c.id] = c; c.gxy = equalEarth(c.gl[0], c.gl[1]); c.gu = unit(c.gl[0], c.gl[1]); c.lines = c.t.split('\n');
+    byId[c.id] = c; c.lines = c.t.split('\n');
     for (const r of c.r) {
       const g = undelta(r.g, 1e4), t = undelta(r.t, 20), n = r.b.length; r.i0 = i; r.i1 = i + n;
       for (let j = 0; j < n; j++, i++) {
@@ -155,6 +168,7 @@ function paint() {
     if (wg < 1 || ata.u.some(v => onGlobe(v)[2] > 0)) { ctx.fillStyle = '#dfe8e6'; ctx.fill(trace(ata)); }
     ctx.globalAlpha = 1;
   }
+  seaLabels(wt, wg);
   const near = hover && new Set(hover.nb), ang = k => k.tl[2] * RAD * wt;
   for (const k of C) {
     const f = fill === 'flags' && flag[k.id]; ctx.fillStyle = f ? f.avg : fill === 'cont' ? CONT[k.cont] : LAND;
@@ -170,13 +184,36 @@ function paint() {
   ctx.stroke(paths.both); if (wt > 0) { ctx.globalAlpha = wt; ctx.stroke(paths.tp); } if (wt < 1) { ctx.globalAlpha = 1 - wt; ctx.stroke(paths.ge); }
   ctx.globalAlpha = 1; labels(wt, wg, ang);
 }
+// Where a label sits and how big it is. Each layout's size is settled in pixels first and only then blended,
+// so the size limit used on the map and globe cannot make text jump when a morph starts or ends.
+function spot(k, wt, wg, limit) {
+  const wm = weight('map'), px = (size, mode) => size * fit(mode) * view.k;
+  let x = k.tl[0] * wt + k.gxy[0] * wm, y = k.tl[1] * wt + k.gxy[1] * wm, s = px(k.tl[3], 'topology') * wt + Math.min(limit, px(k.gl[2], 'map')) * wm, al = 1;
+  if (wg) { const g = onGlobe(k.gu); x += g[0] * wg; y += g[1] * wg; s += Math.min(limit, px(k.gl[2] * 1.8 * Math.max(.3, g[2]), 'globe')) * wg; al = lerp(1, clamp((g[2] - .15) * 5), wg); }
+  al *= clamp((s - lerp(5.5, 2.5, wt)) / 2); const q = place(x, y);
+  return al <= 0 || q[0] < -200 || q[1] < -200 || q[0] > W + 200 || q[1] > H + 200 ? null : { q, s, al };
+}
+function seaLabels(wt, wg) {
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#c9dcff';
+  for (const k of SEAS) {
+    const p = spot(k, wt, wg, 30); if (!p) continue;
+    ctx.save(); ctx.globalAlpha = p.al; ctx.translate(...p.q); ctx.rotate(k.tl[2] * RAD * wt); ctx.font = `italic ${p.s}px Andika, "Trebuchet MS", sans-serif`;
+    const bend = k.tl[4] ? wt / (k.tl[4] * T.s) : 0, b = p.s * .33;       // curvature of the river, easing to straight
+    if (!bend) ctx.fillText(k.t, 0, b);
+    else {
+      const all = ctx.measureText(k.t).width;
+      for (let i = 0; i < k.t.length; i++) {
+        const w = ctx.measureText(k.t[i]).width, d = ctx.measureText(k.t.slice(0, i + 1)).width - w / 2 - all / 2, a = d * bend;
+        ctx.save(); ctx.translate(Math.sin(a) / bend, (1 - Math.cos(a)) / bend); ctx.rotate(a); ctx.fillText(k.t[i], 0, b); ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+}
 function labels(wt, wg, ang) {
-  const wm = weight('map'); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
   for (const k of C) {
-    let x = k.tl[0] * wt + k.gxy[0] * wm, y = k.tl[1] * wt + k.gxy[1] * wm, s = k.tl[3] * wt + k.gl[2] * wm, al = 1;
-    if (wg) { const g = onGlobe(k.gu); x += g[0] * wg; y += g[1] * wg; s += k.gl[2] * 1.8 * Math.max(.3, g[2]) * wg; al = lerp(1, clamp((g[2] - .15) * 5), wg); }
-    s = Math.min(s * T.s, lerp(26, 1e4, wt)); al *= clamp((s - lerp(5.5, 2.5, wt)) / 2); if (al <= 0) continue;
-    const q = place(x, y); if (q[0] < -200 || q[1] < -200 || q[0] > W + 200 || q[1] > H + 200) continue;
+    const p = spot(k, wt, wg, 26); if (!p) continue; const { q, s, al } = p;
     ctx.save(); ctx.globalAlpha = al; ctx.translate(...q); ctx.rotate(ang(k)); ctx.font = `${s}px Andika, "Trebuchet MS", sans-serif`;
     k.lines.forEach((t, i) => {
       const b = s * (BASE + (i - (k.lines.length - 1) / 2) * PITCH);

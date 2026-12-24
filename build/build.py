@@ -148,6 +148,7 @@ def extra(k,G,main,coast):
     hit=[i for i,(n,p) in enumerate(G) if n in arcs]
     # an exclave folds onto one continuous stretch of border; if its borders are apart on the poster, use the longest only
     if len(hit)>1 and any(math.dist(arcs[G[i][0]][-1],arcs[G[j][0]][0])>1 or j!=i+1 for i,j in zip(hit,hit[1:])): hit=[max(hit,key=lambda i:len(G[i][1]))]
+    if len(hit)==len(G): hit=[]     # wholly landlocked piece: nothing to fold back along, so shrink it to a point
     if hit:
         G=G[hit[0]:]+G[:hit[0]]; hit={i-hit[0] for i in hit}; g2,t2,a2,b2=[],[],[],[]
         path=[arcs[G[i][0]] for i in sorted(hit)]; i=0
