@@ -1,0 +1,36 @@
+:root{--sea:#2c4c8f;--land:#a0c887;--ink:#0b1020;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;--bg:var(--sea);background:var(--bg);color:var(--land);font:16px/1.5 Andika,"Trebuchet MS",sans-serif;overflow:hidden}
+header,footer{position:relative;z-index:1;pointer-events:none}header button,fieldset,#scrub{pointer-events:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px 0}
+h1{font-weight:400;font-size:clamp(26px,4.2vw,46px);line-height:1.1;margin:0}
+main{flex:1;position:relative;min-height:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}
+button{font:inherit;color:var(--land);background:none;border:1.5px solid currentColor;min-height:44px;padding:4px 14px;border-radius:6px;cursor:pointer}
+button:hover{background:#ffffff1c}
+button[aria-pressed=true]{background:var(--land);color:var(--ink);border-color:var(--land)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+a{color:inherit}
+#blurb{position:absolute;left:20px;bottom:12px;width:min(25%,290px);margin:0;pointer-events:none;transition:opacity .4s}
+#zoom{position:absolute;right:16px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+#zoom button{background:var(--bg);min-width:44px;padding:4px 10px}
+#tip{position:fixed;z-index:3;left:0;top:0;max-width:270px;padding:8px 12px;border-radius:6px;background:var(--ink);color:#fff;font-size:14px;line-height:1.4;pointer-events:none}
+#tip b{display:block;font-size:17px;color:var(--land)}
+#about{z-index:2;position:absolute;right:16px;top:8px;width:min(470px,calc(100% - 32px));max-height:calc(100% - 16px);overflow:auto;background:var(--land);color:var(--ink);padding:18px 22px;border-radius:8px}
+#about h2{margin:0 0 8px;font-size:22px;line-height:1.2}#about p{margin:0 0 10px}#about ul{margin:0 0 10px;padding-left:20px}
+#about button{color:var(--ink)}
+footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 28px;padding:10px 16px max(12px,env(safe-area-inset-bottom))}
+fieldset{border:0;margin:0;padding:0;display:flex}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset button{border-radius:0;margin-left:-1.5px}
+fieldset button:first-of-type{border-radius:6px 0 0 6px;margin:0}fieldset button:last-of-type{border-radius:0 6px 6px 0}
+#scrub{display:flex;align-items:center;gap:10px;flex:0 1 420px}
+#scrub span{flex:none;width:5.2em;white-space:nowrap;font-size:14px}#scrub #from{text-align:right}
+input[type=range]{flex:1;height:44px;accent-color:var(--land);margin:0}
+@media(max-width:900px),(max-aspect-ratio:13/10){#blurb{display:none}}
+@media(max-width:600px){header,footer{position:relative;z-index:1;pointer-events:none}header button,fieldset,#scrub{pointer-events:auto}
+header{padding:10px 16px 0}footer{gap:6px;padding-top:4px}fieldset,#scrub{flex:1 0 100%}fieldset button{flex:1;padding:4px 6px}#zfit{font-size:13px;padding:4px}}
+.zoomed header,.zoomed footer{background:var(--bg);padding-bottom:10px}.zoomed #blurb{opacity:0!important}
