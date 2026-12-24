@@ -2961,7 +2961,12 @@
    "source": "https://commonslibrary.parliament.uk/research-briefings/cbp-10427/",
    "checked": "2026-12-24",
    "confidence": "low",
-   "conflict": null
+   "conflict": {
+    "years": "2016–2026",
+    "active": true,
+    "what": "Saudi forces and the Houthis, who hold northern Yemen; the recognised government sides with Riyadh",
+    "source": "https://www.aljazeera.com/news/2026/9/8/saudi-houthi-fighting-in-yemen-escalates-what-happened-and-whats-next"
+   }
   },
   "SDN-SSD": {
    "rating": 3,
