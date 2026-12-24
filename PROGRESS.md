@@ -19,6 +19,7 @@ Source of truth between sessions. Update at the end of each phase.
 - Alliances (our calls): bilateral treaties between countries sharing no other listed pact get one shared colour. Arab League, GCC, AU, EU and SADC defence clauses are not counted as defence pacts. Venezuela and Cuba (Rio Treaty), Armenia (CSTO), New Zealand (US) and Saudi Arabia (BRICS) are hatched. Official pages for ASEAN, Mercosur and BRICS could not be read, so those lists are from Wikipedia.
 - Relations (settled with the user): hostile, tense, mixed (solid yellow), good, close. Conflict means state forces clashing, or one striking or fighting on the other's territory without consent; proxy backing does not count. Active ones pulse, except with reduced motion.
 - Relations: Saudi Arabia-Yemen is a deliberate exception with a zigzag, treating the Houthis as a party; the hover text says the recognised government sides with Riyadh.
+- Rim order on the topology differs from the poster at the user's request: Japan, Taiwan, Philippines beside Sri Lanka (`SPIN` in `build/build.py`). Pieces past the map's left edge are wrapped to its right (`wrap()` in `docs/main.js`).
 - Push updates to the live site without asking.
 - Relations: the six real borders the poster leaves out (Kaliningrad, Cabinda, Gaza-Egypt, Croatia-Montenegro, Nakhchivan-Turkey) are rated too and appear on the map and globe.
 

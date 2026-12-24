@@ -36,6 +36,7 @@ function equalEarth(lon, lat) {
     -K * t * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))];
 }
 const unit = (lon, lat) => { const c = Math.cos(lat * RAD); return [c * Math.cos(lon * RAD), c * Math.sin(lon * RAD), Math.sin(lat * RAD)]; };
+const wrap = g => { for (let j = 0; j < g.length; j += 2) if (g[j] >= LON0 - 180) return 0; return 360; };   // pieces wholly past the map's left edge belong on its right
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const undelta = (a, q) => { const o = new Float64Array(a.length); let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) { o[i] = (x += a[i]) / q; o[i + 1] = (y += a[i + 1]) / q; } return o; };
 
@@ -51,16 +52,16 @@ function load(d) {
   P = { topology: new Float32Array(2 * N), map: new Float32Array(2 * N), globe: new Float32Array(2 * N) };
   XYZ = new Float32Array(3 * N); Z = new Float32Array(N); X = new Float32Array(N); Y = new Float32Array(N); bits = new Uint8Array(N); facing = { ge: new Uint8Array(N), tp: new Uint8Array(N) };
   let i = 0;
-  for (const c of [...C, ...SEAS]) { c.gxy = equalEarth(c.gl[0], c.gl[1]); c.gu = unit(c.gl[0], c.gl[1]); }
+  for (const c of [...C, ...SEAS]) { c.gxy = equalEarth(c.gl[0] + wrap([c.gl[0]]), c.gl[1]); c.gu = unit(c.gl[0], c.gl[1]); }
   for (const c of C) {
     byId[c.id] = c; c.lines = c.t.split('\n');
     for (const r of c.r) {
-      const g = undelta(r.g, 1e4), t = undelta(r.t, 20), n = t.length / 2; r.i0 = i; r.i1 = i + n;
+      const g = undelta(r.g, 1e4), t = undelta(r.t, 20), cut = wrap(g), n = t.length / 2; r.i0 = i; r.i1 = i + n;
       for (let j = 0, a = i; j < r.n.length; j += 3) for (let c = r.n[j]; c--; a++) { facing.ge[a] = r.n[j + 1]; facing.tp[a] = r.n[j + 2]; bits[a] = (r.n[j + 1] > 0) + 2 * (r.n[j + 2] > 0); }
       for (let j = 0; j < n; j++, i++) {
         const lon = g[2 * j], lat = g[2 * j + 1];
         P.topology[2 * i] = t[2 * j]; P.topology[2 * i + 1] = t[2 * j + 1];   // the poster, turned so that north is up
-        P.map.set(equalEarth(lon, lat), 2 * i); XYZ.set(unit(lon, lat), 3 * i);
+        P.map.set(equalEarth(lon + cut, lat), 2 * i); XYZ.set(unit(lon, lat), 3 * i);
       }
       r.g = r.t = r.n = null;
     }

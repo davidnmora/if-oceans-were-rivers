@@ -37,11 +37,11 @@ def cc(r):   # normalise orientation: positive shoelace in (lon,-lat) for outers
 okey=lambda p:(round(p[0],6),round(p[1],6))
 size={k:math.sqrt(max(area(ee(p.exterior.coords)) for p in v)) for k,v in polys.items()}
 # keep polygons
-OV={'MYS':(102,4),'IDN':(114,-1),'DNK':(9.3,56)}
+OV={'MYS':(102,4),'IDN':(114,-1),'DNK':(9.3,56),'KIR':(173.1,1.4)}   # which piece is the main one, when it is not the largest
 keep=[]
 for k,v in polys.items():
     v=sorted(v,key=lambda p:-area(ee(p.exterior.coords)))
-    if k in OV: v.sort(key=lambda p:p.distance(Point(OV[k])))
+    if k in OV: m=min(v,key=lambda p:p.distance(Point(OV[k]))); v=[m]+[p for p in v if p is not m]
     lim=.5 if size[k]>6 else 0
     for n,p in enumerate(v):
         if n==0 or (area(ee(p.exterior.coords))>lim and n<(400 if size[k]>6 else 14)): keep.append((k,n,p))
@@ -175,6 +175,11 @@ def rle(a,b):
         if o and o[-2:]==[x,y]: o[-3]+=1
         else: o+=[1,x,y]
     return o
+# Rim tiles sit in even slots. The poster has Japan, Taiwan and the Philippines at the top; here they sit next to Sri Lanka and the Pacific islands move up to close the gap.
+RIM='PLW FSM MHL NRU KIR TUV WSM TON FJI VUT SLB NZL AUS JPN TWN PHL'.split(); OLD='JPN TWN PHL PLW FSM MHL NRU KIR TUV WSM TON FJI VUT SLB NZL AUS'.split()
+def spin(P,d): c,s=math.cos(math.radians(d)),math.sin(math.radians(d)); P=np.asarray(P,float); return np.c_[P[:,0]*c-P[:,1]*s,P[:,0]*s+P[:,1]*c]
+mid={k:math.degrees(math.atan2(*rotT(flat(T[k][0])[0]).mean(0)[::-1])) for k in OLD}
+SPIN={k:mid[OLD[i]]-mid[k] for i,k in enumerate(RIM)}
 out=[];npt=0
 for k in ALL:
     main=geo[k][0]; Tk=sorted(T[k],key=lambda r:-area(flat(r)[0])); T[k]=Tk; rs=[]
@@ -208,10 +213,11 @@ for k in ALL:
     P=np.array(flat(main[0])[0]); lo,la=P[:,0].mean(),P[:,1].mean()
     for _ in range(60):
         e=ee([(lo,la)])[0]; J=np.array([(ee([(lo+1e-3,la)])[0]-e)/1e-3,(ee([(lo,la+1e-3)])[0]-e)/1e-3]).T; d=np.linalg.solve(J,[c.x-e[0],c.y-e[1]]); lo+=d[0]*.8; la=max(-89,min(89,la+d[1]*.8))
+    if k in SPIN: (tx,ty),=spin([(tx,ty)],SPIN[k]); ta=(ta+SPIN[k]+90)%180-90
     nb=sorted({n for r in Tk for n,_ in r}-{'sea'}); 
     out.append(dict(id=k,name={'GUF':'French Guiana (France)'}.get(k,name),iso='fr' if k=='GUF' else iso.lower(),cont=CONT.get(k) or CL[cont],nb=nb,
         t=txt,tl=[round(tx,1),round(ty,1),round(ta,1),round(ts,2)],gl=[round(lo,4),round(la,4),round(f,3)],
-        r=[dict(g=enc(g,1e4),t=enc(rotT(t),20),n=rle(a,b)) for g,t,a,b in rs]))
+        r=[dict(g=enc(g,1e4),t=enc(spin(rotT(t),SPIN.get(k,0)),20),n=rle(a,b)) for g,t,a,b in rs]))
     npt+=sum(len(r[0]) for r in rs)
 # Antarctica: not on the poster, a plain backdrop for the map and globe. Reopen its ring at the map's edge meridian.
 q=[p for p in ata.exterior.coords if p[1]>-89.9 and abs(p[0])<179.99]; q=sorted({(round(a,2),round(b,2)):i for i,(a,b) in enumerate(q)}.items(),key=lambda e:e[1]); q=[p for p,_ in q]
