@@ -9,10 +9,10 @@ const INK = '#0b1020';
 // The look: everything that is not map data. Each preset gives [sea, around the map, text and buttons, land in Relations]
 const PRESETS = { Slate: ['#3a4250', '#2a303b', '#d5d9e0', '#15181f'], Charcoal: ['#2f3135', '#1d1e21', '#dadad6', '#0f1012'], Mist: ['#c3c9d1', '#dfe3e8', '#2b3038', '#20242c'], Paper: ['#d8d2c4', '#ebe7dc', '#38342c', '#26231d'], Blue: ['#2c4c8f', '#1c3266', '#a0c887', '#1c2338'] };
 const CONTROLS = [['sea', 'Sea'], ['deep', 'Around the map'], ['ui', 'Text and buttons'], ['dark', 'Land in Relations'],
-  ['glowW', 'Glow width', .3, 2.5], ['glowA', 'Glow strength', .2, 1.6], ['stripe', 'Stripe width', .4, 2.5], ['line', 'Border width', 0, 3], ['jag', 'Zigzag depth', 0, 3], ['flySize', 'Flying icon size', .5, 2], ['flySpeed', 'Flying speed', .2, 3], ['veil', 'Dim map under arcs', 0, .8],
+  ['glowW', 'Glow width', .3, 2.5], ['glowA', 'Glow strength', .2, 1.6], ['stripe', 'Stripe width', .4, 2.5], ['line', 'Border width', 0, 3], ['jag', 'Zigzag depth', 0, 3], ['flySize', 'Flying icon size', .5, 2], ['missile', 'Missile size', .4, 3], ['flySpeed', 'Flying speed', .2, 3], ['veil', 'Dim map under arcs', 0, .8], ['dim', 'Dim unconnected on hover', 0, .9], ['rest', 'Unselected arcs', 0, 1],
   ['names', 'Country names', true], ['seaNames', 'Sea names', true], ['grid', 'Grid lines', true], ['pulse', 'Pulse active conflicts', true], ['pulseRate', 'Pulse speed', .3, 3]];
 const preset = n => { const [sea, deep, ui, dark] = PRESETS[n]; return { sea, deep, ui, dark }; };
-const START = { ...preset('Slate'), glowW: 1, glowA: 1, stripe: 1, line: 1, jag: 1, flySize: 1, flySpeed: 1, veil: .3, names: true, seaNames: true, grid: true, pulse: true, pulseRate: 1 };
+const START = { ...preset('Slate'), glowW: 1, glowA: 1, stripe: 1, line: 1, jag: 1, flySize: 1, flySpeed: 1, veil: .3, dim: .35, rest: .4, missile: 1, names: true, seaNames: true, grid: true, pulse: true, pulseRate: 1 };
 let look = { ...START }; try { look = { ...START, ...JSON.parse(localStorage.getItem('look') || '{}') }; } catch {}
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), bright = h => { const [r, g, b] = rgb(h); return r * .299 + g * .587 + b * .114 > 140; };
 // Seas: name, place on the topology [x, y, degrees, size, radius of the river's curve], place on the map [lon, lat, size]
@@ -270,11 +270,11 @@ function relText(k, o) {
 
 // ---------- exchanges: attacks and support flying between countries, on a canvas of their own
 const KINDS = {
-  attack: { name: 'Attack', c: '#ff4a3d', out: 'Attacked', in: 'Attacked by', turn: true, d: 'M-8-2.3H3Q7.5-2 9 0Q7.5 2 3 2.3H-8ZM-8-2.3L-11-5.4H-7.4L-4-2.3ZM-8 2.3L-11 5.4H-7.4L-4 2.3Z' },
-  weapons: { name: 'Weapons', c: '#ffb233', out: 'Weapons to', in: 'Weapons from', d: 'M-7-6H7V6H-7Z', ink: 'M-7-2H7M-7 2H7M-3-6V6M3-6V6' },
-  milfund: { name: 'Military funding', c: '#cf9bff', out: 'Military funding to', in: 'Military funding from', d: 'M0-8L7-5.5V0Q6 6 0 9Q-6 6-7 0V-5.5Z', t: '$' },
+  attack: { name: 'Attack', c: '#ff2f2f', size: .55, out: 'Attacked', in: 'Attacked by', turn: true, d: 'M-8-2.3H3Q7.5-2 9 0Q7.5 2 3 2.3H-8ZM-8-2.3L-11-5.4H-7.4L-4-2.3ZM-8 2.3L-11 5.4H-7.4L-4 2.3Z' },
+  weapons: { name: 'Weapons', c: '#ff8a5e', out: 'Weapons to', in: 'Weapons from', d: 'M-11-2.4L-5.5-2.8L-4.5-4H3.5V-2.8H11V-1H3.5V.8H1.6L2.8 6H-.6L-1.8.8H-3.2L-4.4 5H-7L-5.8.8L-11 2.8Z' },
+  milfund: { name: 'Military funding', c: '#ffa3b8', out: 'Military funding to', in: 'Military funding from', d: 'M0-8L7-5.5V0Q6 6 0 9Q-6 6-7 0V-5.5Z', t: '$' },
   fund: { name: 'Other funding', c: '#6fe08f', out: 'Funding to', in: 'Funding from', d: 'M7.5 0A7.5 7.5 0 1 1-7.5 0A7.5 7.5 0 1 1 7.5 0Z', t: '$' },
-  troops: { name: 'Troops', c: '#6fcbff', out: 'Troops to', in: 'Troops from', d: 'M-7 3Q-7.5-6.5 0-6.5Q7.5-6.5 7 3H9.5V5.5H-9.5V3Z' },
+  troops: { name: 'Troops', c: '#d8465f', out: 'Troops to', in: 'Troops from', d: 'M-7 3Q-7.5-6.5 0-6.5Q7.5-6.5 7 3H9.5V5.5H-9.5V3Z' },
 };
 for (const k in KINDS) { const q = KINDS[k]; q.path = new Path2D(q.d); if (q.ink) q.lines = new Path2D(q.ink); }
 let ex = null, near = [], exWait = false, arcs = [], arc = null, flying = 0; const over = { attack: false, support: false }, shown = { attack: true, weapons: true, milfund: true, fund: true, troops: true, past: true };
@@ -314,21 +314,27 @@ function drawFly(now) {
   if (over.attack || over.support) fx.globalAlpha = look.veil, fx.fillStyle = look.sea, fx.fillRect(0, 0, W, H);
   const S = look.flySize * clamp(small() * 1.15, .65, 1) * clamp(Math.sqrt(view.k), 1, 1.6), lit = q => arc ? q.e === arc : !hover || q.e.a === hover || q.e.b === hover;
   for (const q of arcs) {
-    q.al = q.z * (lit(q) ? (q.e.active ? 1 : .5) : .07); const p = new Path2D; p.moveTo(q.a[0], q.a[1]); p.quadraticCurveTo(q.c[0], q.c[1], q.b[0], q.b[1]);
+    q.lit = lit(q); q.al = q.z * (q.e.active ? 1 : .5) * (q.lit ? 1 : look.rest); const p = new Path2D; p.moveTo(q.a[0], q.a[1]); p.quadraticCurveTo(q.c[0], q.c[1], q.b[0], q.b[1]);
     fx.setLineDash(q.e.group ? [5, 5] : []); fx.globalAlpha = q.al * .5; fx.strokeStyle = INK; fx.lineWidth = 3.4; fx.stroke(p); fx.globalAlpha = q.al * .85; fx.strokeStyle = KINDS[q.e.kind].c; fx.lineWidth = q.e === arc ? 2.6 : 1.4; fx.stroke(p);
   }
   fx.setLineDash([]);
   arcs.forEach((q, i) => {
-    if (q.al < .1) return; const life = clamp(q.L * 9, 1800, 5200) / look.flySpeed, t = reduce.matches ? .6 : ((now / life + i * .37) % 1), f = clamp(t * 1.12), p = along(q, f);
-    fx.save(); fx.translate(p[0], p[1]); fx.globalAlpha = Math.min(1, q.al * 1.3) * clamp(t * 14) * (f < 1 ? 1 : 0); if (KINDS[q.e.kind].turn) fx.rotate(p[2]); fx.scale(S * .85, S * .85); drawIcon(fx, q.e.kind); fx.restore();
-    if (f >= 1 && !reduce.matches) { const g = (t - 1 / 1.12) / (1 - 1 / 1.12); fx.globalAlpha = q.al * (1 - g); fx.strokeStyle = KINDS[q.e.kind].c; fx.lineWidth = 2; fx.beginPath(); fx.arc(q.b[0], q.b[1], 3 + g * 13 * S, 0, 7); fx.stroke(); }
+    if (!q.lit) return; const K = KINDS[q.e.kind], sz = S * (K.size ? K.size * look.missile : 1), life = clamp(q.L * 9, 1800, 5200) / look.flySpeed, t = reduce.matches ? .6 : ((now / life + i * .37) % 1), f = clamp(t * 1.12), p = along(q, f);
+    fx.save(); fx.translate(p[0], p[1]); fx.globalAlpha = Math.min(1, q.al * 1.3) * clamp(t * 14) * (f < 1 ? 1 : 0); if (KINDS[q.e.kind].turn) fx.rotate(p[2]); fx.scale(sz * .85, sz * .85); drawIcon(fx, q.e.kind); fx.restore();
+    if (f >= 1 && !reduce.matches) { const g = (t - 1 / 1.12) / (1 - 1 / 1.12); fx.globalAlpha = q.al * (1 - g); fx.strokeStyle = KINDS[q.e.kind].c; fx.lineWidth = 2; fx.beginPath(); fx.arc(q.b[0], q.b[1], 2 + g * 13 * sz, 0, 7); fx.stroke(); }
   });
 }
 function fleet() {                                                                // one loop while anything is shown; a single frame when motion is reduced
   cancelAnimationFrame(flying); const on = flies(); if (!on || reduce.matches) return drawFly(0);
   (function loop(now) { drawFly(now); flying = requestAnimationFrame(loop); })(performance.now());
 }
-function arcAt(p) { let best = 6, hit = null; for (const q of arcs) if (q.al > .1 || arc) for (let i = 0; i <= 40; i++) { const s = along(q, i / 40), d = Math.hypot(s[0] - p[0], s[1] - p[1]) - Math.min(4, q.L / 90); if (d < best && i > 2 && i < 38) { best = d; hit = q.e; } } return hit; }
+function linked() {                                                                // what stays bright while a country or an arc is pointed at
+  if (arc) return new Set([arc.a, arc.b]); if (!hover) return null; const s = new Set([hover, ...hover.nb.map(i => byId[i])]);
+  if (flies()) for (const e of [...ex || [], ...near]) if (isOn(e)) { if (e.a === hover) s.add(e.b); if (e.b === hover) s.add(e.a); }
+  if (fill === 'ally' && hover.in) { const mine = new Set([...hover.in, ...hover.out].map(x => x.b)); for (const k of C) if ([...k.in, ...k.out].some(x => mine.has(x.b))) s.add(k); }
+  return s;
+}
+function arcAt(p) { let best = 6, hit = null; for (const q of arcs) if (q.lit || arc) for (let i = 0; i <= 40; i++) { const s = along(q, i / 40), d = Math.hypot(s[0] - p[0], s[1] - p[1]) - Math.min(4, q.L / 90); if (d < best && i > 2 && i < 38) { best = d; hit = q.e; } } return hit; }
 function arcText(e) {
   const p = (x, c) => { const d = document.createElement('div'); d.textContent = x; if (c) d.style.color = c; return d; }, b = document.createElement('b'); b.textContent = `${e.a.name} to ${e.b.name}`;
   return [b, p(`${KINDS[e.kind].name}${e.group ? ` (${e.group})` : ''}, ${e.years}${e.active && e.years.endsWith('2026') ? ', ongoing' : ''}`, KINDS[e.kind].c), p(e.what), p(`Checked ${new Date(e.checked + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}. Source: ${new URL(e.source).hostname.replace(/^www\./, '')}`, '#b9c3da')];
@@ -363,7 +369,7 @@ function paint() {
     ctx.globalAlpha = 1;
   }
   seaLabels(wt, wg);
-  const near = hover && new Set(hover.nb), ang = k => k.tl[2] * RAD * wt;
+  const lit = linked(), ang = k => k.tl[2] * RAD * wt;
   for (const k of C) {
     const f = fill === 'flags' && flag[k.id]; ctx.fillStyle = f ? f.avg : fill === 'ally' ? blocFill(k, wt) : fill === 'rel' ? look.dark : CONT[k.cont];
     if (k.far) { ctx.globalAlpha = 1 - wg; ctx.fill(k.far); ctx.globalAlpha = 1; }
@@ -373,7 +379,8 @@ function paint() {
       ctx.save(); ctx.clip(i ? ringPath(r) : k.path); drawFlag(f, r, ang(k), k, i ? 0 : wt); ctx.restore();
     });
     if (fill === 'rel' && rel) glow(k, wt, wg);
-    if (hover) { if (k === hover) { ctx.fillStyle = fill === 'rel' ? '#ffffff2e' : '#ffffffb8'; ctx.fill(k.path); } else if (fill !== 'ally' && fill !== 'rel' && near.has(k.id)) { ctx.fillStyle = '#ffffff5c'; ctx.fill(k.path); } }
+    if (lit && !lit.has(k)) { ctx.globalAlpha = look.dim; ctx.fillStyle = look.sea; ctx.fill(k.path); ctx.globalAlpha = 1; }
+    if (hover) { if (k === hover) { ctx.fillStyle = fill === 'rel' ? '#ffffff2e' : '#ffffffb8'; ctx.fill(k.path); } }
   }
   const lw = lerp(clamp(.55 * Math.sqrt(view.k), .55, 1.4), 1.9 * T.s, wt) * look.line; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineWidth = lw || 1e-3;
   ctx.stroke(paths.both); if (wt > 0) { ctx.globalAlpha = wt; ctx.stroke(paths.tp); } if (wt < 1) { ctx.globalAlpha = 1 - wt; ctx.stroke(paths.ge); }
@@ -407,11 +414,12 @@ function seaLabels(wt, wg) {
   }
 }
 function labels(wt, wg, ang) {
+  const lit = linked();
   if (!look.names) return;
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
   for (const k of C) {
     const p = spot(k, wt, wg, 26); if (!p) continue; const { q, s, al } = p;
-    ctx.save(); ctx.globalAlpha = al; ctx.translate(...q); ctx.rotate(ang(k)); ctx.font = `${s}px Andika, "Trebuchet MS", sans-serif`;
+    ctx.save(); ctx.globalAlpha = al * (lit && !lit.has(k) ? 1 - look.dim * .8 : 1); ctx.translate(...q); ctx.rotate(ang(k)); ctx.font = `${s}px Andika, "Trebuchet MS", sans-serif`;
     k.lines.forEach((t, i) => {
       const b = s * (BASE + (i - (k.lines.length - 1) / 2) * PITCH);
       if (fill === 'flags' || fill === 'ally' || fill === 'rel') { ctx.strokeStyle = fill === 'rel' && !bright(look.dark) ? look.dark : '#fff'; ctx.lineWidth = s * .26; ctx.strokeText(t, 0, b); }
@@ -499,12 +507,13 @@ $('zin').onclick = () => zoomAt(1.6); $('zout').onclick = () => zoomAt(1 / 1.6);
 function inspect(p) {
   if (anim || !N) return; let k = null; ctx.setTransform(1, 0, 0, 1, 0, 0);
   for (let i = C.length; i-- && !k;) if (C[i].path && ctx.isPointInPath(C[i].path, p[0], p[1])) k = C[i];
-  const t = $('tip'), on = flies(), hit = on ? arcAt(p) : null;
-  if (hit) { setHover(null); arc = hit; t.hidden = false; t.replaceChildren(...(hit.near ? relText(hit.a, hit.b) : arcText(hit))); if (reduce.matches) drawFly(0); } else { arc = null; setHover(k, p); if (!k) return; }
+  const t = $('tip'), on = flies(), was = arc, hit = on ? arcAt(p) : null;
+  if (hit) { setHover(null); arc = hit; t.hidden = false; t.replaceChildren(...(hit.near ? relText(hit.a, hit.b) : arcText(hit))); if (reduce.matches) drawFly(0); } else { arc = null; setHover(k, p); }
+  if (arc !== was) draw(); if (!hit && !k) return;
   t.style.transform = `translate(${clamp(p[0] + 16, 0, Math.max(0, W - t.offsetWidth - 8))}px,${clamp(p[1] + 18 + t.offsetHeight > H ? p[1] - t.offsetHeight - 12 : p[1] + 18, 0, H)}px)`;
 }
 function setHover(k, p) {
-  const t = $('tip'); t.hidden = !k; if (!k) arc = null;
+  const t = $('tip'); t.hidden = !k; if (!k && arc) { arc = null; draw(); }
   if (k && p && fill === 'rel' && rel) t.replaceChildren(...relText(k, borderAt(k, p)), ...exText(k));
   if (k === hover) return; hover = k; draw(); if (!k || (fill === 'rel' && rel)) return;
   const b = document.createElement('b'); b.textContent = k.name; if (fill === 'ally' && k.in) return t.replaceChildren(b, ...allyText(k), ...exText(k));

@@ -7,7 +7,7 @@ Source of truth between sessions. Update at the end of each phase.
 - Fills: continents (default), flags. The poster-green fill was removed at the user's request. Sea names. Hover lists neighbours. About panel lists changes from the poster.
 - Alliances colouring: striped by bloc, hatched where suspended or disputed, with a key and memberships on hover. Data in `docs/alliances.json` (checked 2026-12-24).
 - Relations colouring: borders glow on a five-level scale, zigzag for armed conflict since December 2016, missiles if active, reason on hover. Data in `docs/relations.json` (323 pairs, checked 2026-12-24).
-- Attacks and Support overlay (two switches, any colouring): missiles for attacks between non-neighbours since December 2016 and for active fighting between neighbours; crates, shields, coins and helmets for weapons, military funding, other funding and troops. Data in `docs/exchanges.json` (35 attacks, 87 support flows).
+- Attacks and Support overlay (two switches, any colouring): missiles for attacks between non-neighbours since December 2016 and for active fighting between neighbours; rifles, shields, coins and helmets for weapons, military funding, other funding and troops. Data in `docs/exchanges.json` (35 attacks, 87 support flows).
 - Look panel: neutral presets and live controls for sea, surround, text, glow, stripes, borders and labels. Saved in the browser. The user is trying these out; ask which settings to keep, then make them the default (`START` in `docs/main.js`).
 - Live on GitHub Pages from `docs/` on `main`.
 
@@ -23,7 +23,8 @@ Source of truth between sessions. Update at the end of each phase.
 - Rim order on the topology differs from the poster at the user's request: Japan, Taiwan, Philippines beside Sri Lanka (`SPIN` in `build/build.py`). Pieces past the map's left edge are wrapped to its right (`wrap()` in `docs/main.js`).
 - Push updates to the live site without asking.
 - Relations: the six real borders the poster leaves out (Kaliningrad, Cabinda, Gaza-Egypt, Croatia-Montenegro, Nakhchivan-Turkey) are rated too and appear on the map and globe.
-- Exchanges (settled with the user): major support flows only; support to an armed group flies to the territory where it operates, dashed, with the group named. Relations always shows missiles for active neighbour conflicts.
+- Exchanges (settled with the user): major support flows only; support to an armed group flies to the territory where it operates, dashed, with the group named. Relations always shows missiles for active neighbour conflicts. Weapons, military funding and troops are all shades of red, as a related group; other funding is green.
+- Hovering a country dims every country not linked to it (`linked()`: neighbours, shown arcs, shared blocs in Alliances). Unselected arcs stay faintly visible but carry no icons.
 - Exchanges (our calls): left out a UAE attack on Sudan (one side's denied accusation) and strikes made with the host's consent. Kiel Institute military-aid figures came through a third-party copy of its tracker.
 
 ## How the code fits together
