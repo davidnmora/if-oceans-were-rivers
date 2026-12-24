@@ -37,7 +37,10 @@ Source of truth between sessions. Update at the end of each phase.
     node work/shot.mjs "$PWD/work/shots" "$PWD/docs" "$PWD/work/shot-example.mjs"   # headless screenshots
     node work/shot.mjs "$PWD/work/shots" "$PWD/docs" "$PWD/work/check-label-jumps.mjs"   # last run: under 3% per step
 
-## Next: "Exchanges" between countries that need not share a border (requested 2026-12-24, no rush)
-- Conflicts between non-neighbours in the last 10 years or so (for example US attacks on Venezuela and Iran), shown as missiles flying between the two.
-- Support: weapons supply, military funding and other funding, each with its own flying icon (for example US to Egypt, Israel and Ukraine; Iran to Hamas in Palestine).
-- Integrate with existing features as seems best. Settle scope and sources with the user first: what size of support counts, how to show armed groups, and whether it is an overlay on any colouring.
+## In progress: "Exchanges" overlay
+Settled with the user:
+- Two switches, Attacks and Support, that work over any colouring.
+- Attacks: armed attacks between states that do not share a border, since December 2016, as flying missiles. Neighbours already have the zigzag in Relations.
+- Support: major flows only (about 60 to 80), since December 2016. Four kinds, each with its own icon: weapons, military funding, other funding, troops.
+- Support to an armed group flies to the territory where the group operates, on a dashed line; hover names the group.
+- Data: `docs/exchanges.json`, hand-editable, every entry with a source and date checked. Research brief and raw batches in `work/research/ex/`.
